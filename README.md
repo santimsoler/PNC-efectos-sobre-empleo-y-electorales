@@ -1,6 +1,6 @@
-# Pensiones no contributivas por invalidez: ¿discapacidad o pobreza?
+# Pensiones no contributivas por invalidez: ¿menos empleo registrado y más votos?
 
-Cómo se repartieron, y su asociación con el empleo registrado y el voto. Evidencia por departamento con los censos 2001, 2010 y 2022 y las elecciones nacionales 2005-2023.
+Evidencia por departamento con los censos 2001, 2010 y 2022 y las elecciones nacionales 2005-2023.
 
 Lic. Santiago Martínez Soler · Desarrollo Económico Aplicado · Maestría en Economía Aplicada (FCE-UBA)
 
