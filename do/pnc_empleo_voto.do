@@ -7,7 +7,9 @@
 *
 * Unidad: departamento (CABA = una sola unidad). Exposicion: cambio entre los
 * censos 2010 y 2022 en la proporcion de personas de 18 a 59 anios que cobran
-* solo una PNC (sin las mujeres con 7 hijos o mas, para aproximar invalidez).
+* solo una PNC, sin las mujeres con 7 hijos o mas (para aproximar invalidez) y
+* sin quienes declaran un empleo registrado (incompatible con la pension).
+* Robustez: la misma exposicion contando a todos los pensionados.
 * Todas las regresiones comparan departamentos de la misma provincia
 * (efectos fijos de provincia) con errores agrupados por provincia.
 *
@@ -37,11 +39,15 @@ foreach a in 2001 2010 2022 {
     replace dpto = 2000 if floor(dpto/1000) == 2          // CABA como un departamento
     capture confirm variable pnc_inv18_59
     if _rc gen pnc_inv18_59 = pnc18_59                    // 2001: solo se usa el empleo
-    collapse (sum) pob18_59 pnc_inv18_59 pob18_64 formal18_64, by(dpto)
-    gen pnc_`a'    = 100 * pnc_inv18_59 / pob18_59        // PNC cada 100 personas de 18-59
+    capture confirm variable pnc_inv_formal
+    if _rc gen pnc_inv_formal = 0
+    gen pnc_noreg = pnc_inv18_59 - pnc_inv_formal         // sin los que declaran empleo registrado
+    collapse (sum) pob18_59 pnc_noreg pnc_inv18_59 pob18_64 formal18_64, by(dpto)
+    gen pnc_`a'    = 100 * pnc_noreg / pob18_59           // PNC cada 100 personas de 18-59
+    gen pnct_`a'   = 100 * pnc_inv18_59 / pob18_59        // robustez: todos los pensionados
     gen formal_`a' = 100 * formal18_64 / pob18_64         // empleo registrado / poblacion 18-64
     rename pob18_64 pob_`a'
-    keep dpto pnc_`a' formal_`a' pob_`a'
+    keep dpto pnc_`a' pnct_`a' formal_`a' pob_`a'
     tempfile c`a'
     save `c`a''
 }
@@ -61,6 +67,7 @@ merge 1:1 dpto using `base', keep(using match) nogen
 
 gen prov        = floor(dpto/1000)
 gen d_pnc       = pnc_2022 - pnc_2010
+gen d_pnct      = pnct_2022 - pnct_2010
 gen d_formal    = formal_2022 - formal_2010
 gen pre_formal  = formal_2010 - formal_2001
 gen dk_2007_2011 = voto_k_2011 - voto_k_2007
@@ -74,8 +81,8 @@ label var d_pnc "Cambio PNC 2010-2022 (pp de la poblacion 18-59)"
 
 * P1. ¿Cuanto crecieron las PNC?
 summarize pnc_2010 pnc_2022 d_pnc [aw = pob_2010]
-* R1. 505 departamentos. Las PNC pasan de 2,7% a 4,6% de la poblacion de 18 a
-*     59 (promedio ponderado). El aumento tiene un desvio de 2,1 puntos entre
+* R1. 505 departamentos. Las PNC pasan de 2,2% a 4,2% de la poblacion de 18 a
+*     59 (promedio ponderado). El aumento tiene un desvio de 2,2 puntos entre
 *     departamentos: esa es la variacion que se usa.
 
 * ------------------------------------------------------------------------------
@@ -84,18 +91,18 @@ summarize pnc_2010 pnc_2022 d_pnc [aw = pob_2010]
 * P2a. ¿Donde mas crecieron las PNC, cayo mas el empleo registrado?
 reg d_formal d_pnc formal_2010 i.prov [aw = pob_2010], vce(cluster prov)
 estimates store lab
-* R2a. Una PNC mas cada 100 personas: -1,79 pp de empleo registrado (p < 0,001).
+* R2a. Una PNC mas cada 100 personas: -2,01 pp de empleo registrado (p < 0,001).
 
 * P2b. Placebo: ¿esos departamentos ya venian perdiendo empleo registrado
 *      entre 2001 y 2010, antes de la expansion?
 reg pre_formal d_pnc formal_2001 i.prov [aw = pob_2010], vce(cluster prov)
 estimates store lab_placebo
-* R2b. No: -0,04 (p = 0,87).
+* R2b. No: +0,25 (p = 0,45).
 
 * P2c. Controlando por la tendencia previa de cada departamento
 reg d_formal d_pnc formal_2010 pre_formal i.prov [aw = pob_2010], vce(cluster prov)
 estimates store lab_pre
-* R2c. El efecto baja a -0,63 pp (p = 0,003) pero se mantiene.
+* R2c. El efecto baja a -0,75 pp (p < 0,001) pero se mantiene.
 
 * ------------------------------------------------------------------------------
 * ETAPA 3. Plano electoral: PNC y voto al kirchnerismo
@@ -108,25 +115,25 @@ estimates store lab_pre
 reg dk_2011_2015 d_pnc voto_k_2011 pnc_2010 formal_2010 i.prov ///
     [aw = positivos_2011], vce(cluster prov)
 estimates store voto
-* R3a. +0,66 pp de voto K por cada punto de PNC (p = 0,023).
+* R3a. +0,79 pp de voto K por cada punto de PNC (p = 0,003).
 
 * P3b. Placebo: cambio de voto 2007-2011, antes de la suba
 reg dk_2007_2011 d_pnc voto_k_2007 pnc_2010 formal_2010 i.prov ///
     [aw = positivos_2011], vce(cluster prov)
 estimates store voto_placebo
-* R3b. -0,08 (p = 0,78): no habia tendencia previa.
+* R3b. +0,23 (p = 0,42): no habia tendencia previa.
 
 * P3c. ¿Persiste despues? Cambio 2015-2019
 reg dk_2015_2019 d_pnc voto_k_2015 pnc_2010 formal_2010 i.prov ///
     [aw = positivos_2011], vce(cluster prov)
 estimates store voto_post
-* R3c. -0,17 (p = 0,57): el efecto se concentra en 2011-2015.
+* R3c. -0,06 (p = 0,85): el efecto se concentra en 2011-2015.
 
 * P3d. 2023: ¿la amenaza de quitar pensiones movio el voto hacia Union por la Patria?
 reg dk_2019_2023 d_pnc voto_k_2019 pnc_2010 formal_2010 i.prov ///
     [aw = positivos_2011], vce(cluster prov)
 estimates store voto_2023
-* R3d. -0,46 (p = 0,12). Sin controles da -1,33 (p < 0,001): donde mas
+* R3d. -0,49 (p = 0,13). Sin controles da -1,33 (p < 0,001): donde mas
 *      crecieron las PNC, UxP perdio mas respecto del Frente de Todos 2019,
 *      pero deja de ser significativo al controlar por el voto de 2019 y la
 *      situacion de partida: no hay un efecto propio de las PNC en 2023.
@@ -142,12 +149,32 @@ estimates store dip
 reg dd_2013_2017 d_pnc dip_k_2013 pnc_2010 formal_2010 i.prov ///
     [aw = positivos_2011], vce(cluster prov)
 estimates store dip_post
-* R3e. 2005-2009: +0,65 (p = 0,22). 2009-2013: +1,33 (p < 0,001).
-*      2013-2017: +0,18 (p = 0,70). Mismo patron que en las presidenciales:
-*      el efecto aparece solo en el periodo de mayor expansion.
+* R3e. 2005-2009: +1,20 (p = 0,017). 2009-2013: +1,52 (p < 0,001).
+*      2013-2017: +0,53 (p = 0,17). El efecto se concentra en los anios de
+*      expansion; 2005-2009 no es un placebo limpio porque la expansion ya
+*      habia comenzado en 2008-2009.
+
+* Robustez: exposicion contando a todos los pensionados (incluye a los que
+* declaran un empleo registrado), en los tres resultados principales.
+preserve
+replace d_pnc    = d_pnct
+replace pnc_2010 = pnct_2010
+reg d_formal d_pnc formal_2010 i.prov [aw = pob_2010], vce(cluster prov)
+estimates store rob_lab
+reg dk_2011_2015 d_pnc voto_k_2011 pnc_2010 formal_2010 i.prov ///
+    [aw = positivos_2011], vce(cluster prov)
+estimates store rob_voto
+reg dd_2009_2013 d_pnc dip_k_2009 pnc_2010 formal_2010 i.prov ///
+    [aw = positivos_2011], vce(cluster prov)
+estimates store rob_dip
+restore
+* Rob. Empleo -1,79 (p < 0,001); presidente 2011-15 +0,66 (p = 0,023);
+*      diputados 2009-13 +1,33 (p < 0,001).
 
 estimates table lab lab_placebo lab_pre voto voto_placebo voto_post voto_2023 ///
     dip_pre dip dip_post, ///
+    keep(d_pnc) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
+estimates table rob_lab rob_voto rob_dip, ///
     keep(d_pnc) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 
 log close

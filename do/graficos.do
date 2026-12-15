@@ -14,6 +14,7 @@ foreach a in 2010 2022 {
     use "$datos/censo`a'_dpto_aglo.dta", clear
     keep if dpto > 0
     gen prov = floor(dpto/1000)
+    replace pnc_inv18_59 = pnc_inv18_59 - pnc_inv_formal   // sin los que declaran empleo registrado
     collapse (sum) pnc_inv18_59 pob18_59, by(prov)
     gen pnc_`a' = 100 * pnc_inv18_59 / pob18_59
     keep prov pnc_`a'

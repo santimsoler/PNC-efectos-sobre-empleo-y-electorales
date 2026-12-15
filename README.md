@@ -14,30 +14,31 @@ Este repositorio pone las dos afirmaciones a prueba con el mismo diseño: ¿los 
 ## Estrategia
 
 - **Unidad:** departamento (505 departamentos de 23 provincias; la Ciudad de Buenos Aires es una unidad; Tierra del Fuego queda afuera porque sus departamentos cambiaron de código entre censos).
-- **Exposición:** cambio 2010-2022 en la proporción de personas de 18 a 59 años que cobran solo una PNC (sin las mujeres con 7 hijos o más, para aproximar las pensiones por invalidez).
+- **Exposición:** cambio 2010-2022 en la proporción de personas de 18 a 59 años que cobran solo una PNC, sin las mujeres con 7 hijos o más (para aproximar las pensiones por invalidez) y sin quienes declaran un empleo registrado (incompatible con la pensión; son el 17% de los pensionados en 2010 y el 8% en 2022). Como robustez se usa la misma medida contando a todos los pensionados.
+- **Por qué censos y no la EPH:** la EPH solo cubre los grandes aglomerados urbanos, donde las PNC pesan menos (en 2022, 3,6% de la población de 18 a 59 años frente a 6,7% en el resto del país); hasta 2023 no distingue las pensiones no contributivas de las contributivas, y hay pocos pensionados por aglomerado y trimestre.
 - **Diferencias largas con efectos fijos de provincia:** se compara el cambio de cada departamento con el de otros de su misma provincia. Lo que le pasó a toda la provincia (incluido su producto bruto geográfico) queda absorbido por el efecto fijo.
 - **Placebos:** el mismo modelo con el cambio anterior a la expansión (empleo 2001-2010; voto presidencial 2007-2011).
 - Errores estándar agrupados por provincia; ponderación por población (empleo) o por votos positivos de 2011 (voto).
 
 ## Resultados
 
-| Resultado | Coeficiente de ΔPNC | p |
-|---|---|---|
-| Empleo registrado 2010-2022 | −1,79 | < 0,001 |
-| Placebo: empleo registrado 2001-2010 | −0,04 | 0,87 |
-| Empleo registrado 2010-2022, con tendencia previa | −0,63 | 0,003 |
-| Voto presidencial K 2007 → 2011 (placebo) | −0,08 | 0,78 |
-| **Voto presidencial K 2011 → 2015** | **+0,66** | **0,023** |
-| Voto presidencial K 2015 → 2019 | −0,17 | 0,57 |
-| Voto presidencial K 2019 → 2023 | −0,46 | 0,12 |
-| Voto K a diputados 2005 → 2009 | +0,65 | 0,22 |
-| **Voto K a diputados 2009 → 2013** | **+1,33** | **< 0,001** |
-| Voto K a diputados 2013 → 2017 | +0,18 | 0,70 |
+| Resultado | Principal | p | Robustez (todos los pensionados) | p |
+|---|---|---|---|---|
+| Empleo registrado 2010-2022 | −2,01 | < 0,001 | −1,79 | < 0,001 |
+| Placebo: empleo registrado 2001-2010 | +0,25 | 0,45 | −0,04 | 0,87 |
+| Empleo registrado 2010-2022, con tendencia previa | −0,75 | < 0,001 | −0,63 | 0,003 |
+| Voto presidencial K 2007 → 2011 (placebo) | +0,23 | 0,42 | −0,08 | 0,78 |
+| **Voto presidencial K 2011 → 2015** | **+0,79** | **0,003** | +0,66 | 0,023 |
+| Voto presidencial K 2015 → 2019 | −0,06 | 0,85 | −0,17 | 0,57 |
+| Voto presidencial K 2019 → 2023 | −0,49 | 0,13 | −0,46 | 0,12 |
+| Voto K a diputados 2005 → 2009 | +1,20 | 0,017 | +0,65 | 0,22 |
+| **Voto K a diputados 2009 → 2013** | **+1,52** | **< 0,001** | +1,33 | < 0,001 |
+| Voto K a diputados 2013 → 2017 | +0,53 | 0,17 | +0,18 | 0,70 |
 
-Las estimaciones electorales controlan por el voto inicial, el nivel de PNC de 2010 y el empleo registrado de 2010. Esta tabla sirve también para comprobar que el dofile da lo mismo en cada computadora.
+Las estimaciones electorales controlan por el voto inicial, el nivel de PNC de 2010 y el empleo registrado de 2010. El dofile reproduce todas las columnas de la principal y, de la robustez, el empleo 2010-2022, presidente 2011-2015 y diputados 2009-2013; sirven para comprobar que da lo mismo en cada computadora.
 
 - **Empleo:** donde más crecieron las PNC cayó más el empleo registrado, sin que esos departamentos vinieran peor antes de la expansión.
-- **Voto:** el kirchnerismo ganó (o perdió menos) votos donde más crecieron las PNC, pero solo en el período de mayor expansión (presidenciales 2011-2015 y diputados 2009-2013). No hay tendencia previa ni efecto en 2023.
+- **Voto:** el kirchnerismo ganó (o perdió menos) votos donde más crecieron las PNC, concentrado en los años de expansión (presidenciales 2011-2015 y diputados 2009-2013, y en menor medida 2005-2009, cuando la expansión ya había empezado). En las presidenciales no hay tendencia previa, y en 2023 no hay efecto.
 - **Límites:** el efecto electoral es compatible con clientelismo y también con voto retrospectivo (premio a una política que benefició al votante); puede haber causalidad inversa (donde cae el empleo, más gente califica para la pensión); la exposición 2010-2022 mezcla varios gobiernos.
 
 El informe completo, con la explicación del problema, la estrategia y los gráficos, está en [`informe/PNC_empleo_y_voto.pdf`](informe/PNC_empleo_y_voto.pdf).
