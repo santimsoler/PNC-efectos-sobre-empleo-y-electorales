@@ -26,22 +26,22 @@ Las pensiones no contributivas (PNC) por invalidez laboral exigen una incapacida
 
 Las encuestas de discapacidad de INDEC (2002-03 y 2018) muestran una discapacidad pareja entre regiones antes y después de la expansión (el Noreste, la región con más PNC, estaba por debajo del promedio en 2002-03), y también es parecida la proporción con certificado de discapacidad. En los menores de 6 a 17 años, donde la PNC es casi seguro por invalidez, los pensionados por persona con discapacidad casi no cambian con la pobreza (0,47 a 0,52), mientras en los adultos se duplican (0,30 a 0,61).
 
-**2 y 3. Empleo registrado y voto** (con todos los controles de 2001):
+**2 y 3. Empleo registrado y voto** (con todos los controles de 2001). FdT: Frente para la Victoria (2005-2015), Frente de Todos (2019) y Unión por la Patria (2023).
 
 | Resultado | Coeficiente de ΔPNC | p |
 |---|---|---|
 | Empleo registrado 2010-2022 | −0,98 | 0,004 |
 | Placebo: empleo registrado 2001-2010 | +0,74 | 0,21 |
 | Empleo registrado 2010-2022, con tendencia previa | −0,72 | < 0,001 |
-| Voto presidencial K 2007 → 2011 | +0,22 | 0,56 |
-| Voto presidencial K 2011 → 2015 | +0,42 | 0,051 |
-| Voto presidencial K 2015 → 2019 | −0,20 | 0,40 |
-| Voto presidencial K 2019 → 2023 | +0,07 | 0,67 |
-| Voto K a diputados 2005 → 2009 | −0,03 | 0,94 |
-| **Voto K a diputados 2009 → 2013** | **+1,34** | **0,014** |
-| Voto K a diputados 2013 → 2017 | −0,33 | 0,34 |
+| Voto presidencial al FdT 2007 → 2011 | +0,22 | 0,56 |
+| Voto presidencial al FdT 2011 → 2015 | +0,42 | 0,051 |
+| Voto presidencial al FdT 2015 → 2019 | −0,20 | 0,40 |
+| Voto presidencial al FdT 2019 → 2023 | +0,07 | 0,67 |
+| Voto al FdT a diputados 2005 → 2009 | −0,03 | 0,94 |
+| **Voto al FdT a diputados 2009 → 2013** | **+1,34** | **0,014** |
+| Voto al FdT a diputados 2013 → 2017 | −0,33 | 0,34 |
 
-La asociación con el empleo registrado se mantiene en todas las especificaciones de robustez (sin controles de 2001, solo NBI, NBI y educación, contando a todos los pensionados, double machine learning), con magnitudes entre −0,4 y −2,0. La de diputados 2009-2013 también (entre 1,0 y 1,7). La presidencial de 2011-2015 es frágil. Esta tabla sirve para comprobar que el dofile da lo mismo en cada computadora.
+En el empleo registrado el signo negativo se repite en todas las especificaciones de robustez (sin controles de 2001, solo NBI, NBI y educación, contando a todos los pensionados, double machine learning), con magnitudes entre −0,4 y −2,0; es significativo al 5% en todas salvo con NBI y educación (p = 0,057). El placebo no es significativo, lo que no prueba que no haya tendencias previas distintas. La de diputados 2009-2013 también (entre 1,0 y 1,7). La presidencial de 2011-2015 es frágil. Esta tabla sirve para comprobar que el dofile da lo mismo en cada computadora.
 
 El informe completo está en [`informe/PNC_empleo_y_voto.pdf`](informe/PNC_empleo_y_voto.pdf).
 
@@ -71,6 +71,7 @@ data/
   controles2001_dpto.dta (y .csv)       educacion, rama, empleo publico y ruralidad 2001
   pnc_edades_dpto.dta (y .csv)          pensionados y poblacion por edad 2010 y 2022; discapacidad por edad 2010
   discapacidad_regiones_indec.dta (y .csv)  discapacidad por region 2002-03 y 2018 y certificado 2018 (INDEC)
+  pnc_invalidez_provincias_2006.dta (y .csv)  PNC por invalidez por provincia, 2006 (Cuenta de Inversion 2006)
   votos_presidente_dpto_2007_2023.dta (y .csv)
   votos_diputados_dpto_2005_2017.dta (y .csv)
   listas_elegidas.csv                   lista kirchnerista usada en cada provincia y año (diputados)
@@ -97,6 +98,7 @@ resultados/                             log de Stata y salidas de 48_ml_robustez
 - **Censos 2001, 2010 y 2022 (INDEC):** https://www.indec.gob.ar . Microdatos en formato abierto: https://github.com/pachadotdev/redatam-microdata (versión 2.0.2). Los archivos `censo*_dpto_aglo` se construyen con el script `37a_censos_procesar.py` de https://github.com/santimsoler/replica-auh-informalidad ; los de discapacidad, controles y edades, con `src/46`, `src/47` y `src/49`.
 - **Encuesta Nacional de Personas con Discapacidad 2002-2003 (INDEC):** prevalencia por región en *Aquí se cuenta* 14: https://www.indec.gob.ar/micro_sitios/webcenso/aquisecuenta/aqui14.pdf
 - **Estudio Nacional sobre el Perfil de las Personas con Discapacidad 2018 (INDEC):** https://www.indec.gob.ar/ftp/cuadros/poblacion/estudio_discapacidad_12_18.pdf
+- **PNC por provincia 2006 (Cuenta de Inversión 2006, Ministerio de Desarrollo Social):** https://www.economia.gob.ar/hacienda/cgn/cuenta/2006/tomoii/16jur85.htm
 - **Elecciones presidenciales 2007-2019 y diputados 2005-2017 (DINE, provisorios por mesa):** https://github.com/PoliticaArgentina/data_warehouse/tree/master/electorAr/data/escrutinios_provisorios
 - **Elección presidencial 2023 (DINE, provisorios por mesa):** https://github.com/cnavarreteliz/atlas-elections-data/blob/main/data_output/Argentina/2023_first_round_polling_station.csv.gz
 
@@ -105,3 +107,5 @@ resultados/                             log de Stata y salidas de 48_ml_robustez
 - Araújo, V. (2021). Do anti-poverty policies sway voters? Evidence from a meta-analysis of Conditional Cash Transfers. *Research & Politics*, 8.
 - Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W. y Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1-C68.
 - De La O, A. L. (2013). Do Conditional Cash Transfers Affect Electoral Behavior? Evidence from a Randomized Experiment in Mexico. *American Journal of Political Science*, 57(1), 1-14.
+- Garganta, S. y Gasparini, L. (2015). The impact of a social program on labor informality: The case of AUH in Argentina. *Journal of Development Economics*, 115, 99-110.
+- Mareño Sempertegui, M. y Britos, N. (2020). Transformaciones normativas recientes en el derecho a la seguridad social de las personas con discapacidad en Argentina. *GAPP*, 24, 86-105.

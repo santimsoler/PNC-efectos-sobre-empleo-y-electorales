@@ -89,7 +89,7 @@ end
 binres d_formal "formal_2010 $C01" pob_2010 ///
     "Cambio del empleo registrado 2010-2022 (residuo, pp)" "$raiz/figuras/fig3_empleo.png"
 binres dd_2009_2013 "dip_k_2009 pnc_2010 formal_2010 $C01" positivos_2011 ///
-    "Cambio del voto K a diputados 2009-2013 (residuo, pp)" "$raiz/figuras/fig4_voto.png"
+    "Cambio del voto al FdT a diputados 2009-2013 (residuo, pp)" "$raiz/figuras/fig4_voto.png"
 
 * ------------------------------------------------------------------------------
 * Figura 5. Coeficientes de PNC con intervalo de confianza del 95%
@@ -117,11 +117,11 @@ twoway (rcap lo hi orden, lcolor(navy)) (scatter b orden, mcolor(navy)) if panel
     xlabel(1 "Placebo 2001-10" 2 "2010-22" 3 "Con tend. previa", labsize(small)) xscale(range(0.5 3.5)) ///
     xtitle("") ytitle("Coeficiente de PNC e IC 95%") name(gA, replace)
 twoway (rcap lo hi orden, lcolor(maroon)) (scatter b orden, mcolor(maroon)) if panel == 2, ///
-    yline(0, lcolor(gs8)) legend(off) title("B. Voto K: presidente", size(medium) position(11)) ///
+    yline(0, lcolor(gs8)) legend(off) title("B. FdT: presidente", size(medium) position(11)) ///
     xlabel(1 "2007-11" 2 "2011-15" 3 "2015-19" 4 "2019-23", labsize(small)) xscale(range(0.5 4.5)) ///
     xtitle("") ytitle("") name(gB, replace)
 twoway (rcap lo hi orden, lcolor(dkgreen)) (scatter b orden, mcolor(dkgreen)) if panel == 3, ///
-    yline(0, lcolor(gs8)) legend(off) title("C. Voto K: diputados", size(medium) position(11)) ///
+    yline(0, lcolor(gs8)) legend(off) title("C. FdT: diputados", size(medium) position(11)) ///
     xlabel(1 "2005-09" 2 "2009-13" 3 "2013-17", labsize(small)) xscale(range(0.5 3.5)) ///
     xtitle("") ytitle("") name(gC, replace)
 graph combine gA gB gC, rows(1) xsize(10) ysize(4)

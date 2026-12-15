@@ -4,7 +4,8 @@
 *
 * Pregunta: ¿las pensiones no contributivas (PNC) por invalidez crecieron donde
 * habia mas discapacidad o donde habia mas pobreza? ¿Y como se asocia su
-* expansion con el empleo registrado y con el voto al kirchnerismo?
+* expansion con el empleo registrado y con el voto al Frente para la Victoria
+* y sus sucesores (Frente de Todos, Union por la Patria; en adelante, FdT)?
 *
 * Unidad: departamento (CABA = una sola unidad). PNC: proporcion de personas de
 * 18 a 59 anios que cobran solo una PNC, sin las mujeres con 7 hijos o mas (para
@@ -20,6 +21,8 @@
 *     2010: discapacidad por edad)
 *   discapacidad_regiones_indec.dta (INDEC: discapacidad por region 2002-03 y
 *     2018, y certificado de discapacidad 2018; cifras publicadas)
+*   pnc_invalidez_provincias_2006.dta (Cuenta de Inversion 2006: PNC por
+*     invalidez por provincia, promedio anual)
 *   votos_presidente_dpto_2007_2023.dta, votos_diputados_dpto_2005_2017.dta
 *
 * Uso: abrir Stata en la carpeta raiz del repositorio y correr
@@ -159,9 +162,10 @@ reg gap nbi01 i.prov [aw = pob_2010], vce(cluster prov)
 *      adultos-menores crece con la pobreza pero no es significativa (p = 0,15).
 
 * P2e. Discapacidad por region antes (ENDI 2002-03) y despues (INDEC 2018) de la
-*      expansion, frente a las PNC de 18 a 59 (censos 2010 y 2022)
+*      expansion, frente a las PNC por invalidez de 2006 (registro, por cada 100
+*      habitantes) y de 18 a 59 anios (censos 2010 y 2022)
 preserve
-foreach a in 2010 2022 {
+foreach a in 2001 2010 2022 {
     use "$datos/censo`a'_dpto_aglo.dta", clear
     keep if dpto > 0
     gen prov = floor(dpto/1000)
@@ -173,22 +177,50 @@ foreach a in 2010 2022 {
     replace region = "Cuyo"      if region == "" & inlist(prov, 50, 70, 74)
     replace region = "Pampeana"  if region == "" & inlist(prov, 6, 14, 30, 42, 82)
     replace region = "Patagonia" if region == "" & inlist(prov, 26, 58, 62, 78, 94)
-    gen pnc_noreg = pnc_inv18_59 - pnc_inv_formal
-    collapse (sum) pnc_noreg pob18_59, by(region)
-    gen pnc_`a' = 100 * pnc_noreg / pob18_59
-    keep region pnc_`a'
+    if `a' == 2001 {
+        collapse (sum) pob, by(region)
+        rename pob pob_2001
+    }
+    else {
+        gen pnc_noreg = pnc_inv18_59 - pnc_inv_formal
+        if `a' == 2010 {                                   // parte de las PNC bonaerenses en los 24 partidos
+            quietly summarize pnc_noreg if prov == 6 & region == "GBA"
+            local g = r(sum)
+            quietly summarize pnc_noreg if prov == 6
+            global sh_gba = `g' / r(sum)
+        }
+        collapse (sum) pnc_noreg pob18_59 pob, by(region)
+        gen pnc_`a' = 100 * pnc_noreg / pob18_59
+        rename pob pob_`a'
+        keep region pnc_`a' pob_`a'
+    }
     tempfile r`a'
     save `r`a''
 }
-use "$datos/discapacidad_regiones_indec.dta", clear
-merge 1:1 region using `r2010', nogen
-merge 1:1 region using `r2022', nogen
-list region disc_2003 disc_2018 cud_2018 pnc_2010 pnc_2022, noobs sep(0)
+use "$datos/pnc_invalidez_provincias_2006.dta", clear      // Cuenta de Inversion 2006
+expand 2 if prov == 6, gen(copia)
+replace pnc_invalidez_2006 = pnc_invalidez_2006 * $sh_gba       if prov == 6 & copia == 0
+replace pnc_invalidez_2006 = pnc_invalidez_2006 * (1 - $sh_gba) if prov == 6 & copia == 1
+gen str9 region = "Pampeana" if prov == 6 & copia == 1
+replace region = "GBA"       if prov == 2 | (prov == 6 & copia == 0)
+replace region = "Noroeste"  if region == "" & inlist(prov, 10, 38, 46, 66, 86, 90)
+replace region = "Noreste"   if region == "" & inlist(prov, 18, 22, 34, 54)
+replace region = "Cuyo"      if region == "" & inlist(prov, 50, 70, 74)
+replace region = "Pampeana"  if region == "" & inlist(prov, 14, 30, 42, 82)
+replace region = "Patagonia" if region == "" & inlist(prov, 26, 58, 62, 78, 94)
+collapse (sum) pnc_invalidez_2006, by(region)
+merge 1:1 region using "$datos/discapacidad_regiones_indec.dta", nogen
+foreach a in 2001 2010 2022 {
+    merge 1:1 region using `r`a'', nogen
+}
+gen pnc_2006 = 100 * pnc_invalidez_2006 / (pob_2001 + 5/9 * (pob_2010 - pob_2001))
+list region disc_2003 disc_2018 cud_2018 pnc_2006 pnc_2010 pnc_2022, noobs sep(0)
 restore
 * R2e. La discapacidad es pareja entre regiones en 2002-03 (6,0% a 8,9%) y en
 *      2018 (9,0% a 11,0%), y tambien la proporcion con certificado (31% a 40%).
-*      Las PNC no: en 2022, 2,8% en GBA y 9,0% en el Noreste, que en 2002-03
-*      tenia menos discapacidad que el promedio del pais (6,6% contra 7,1%).
+*      Las PNC no: ya en 2006 eran 0,85 cada 100 habitantes en el Noreste y 0,25
+*      en GBA; en 2022, 9,0% y 2,8% de la poblacion de 18 a 59. El Noreste tenia
+*      en 2002-03 menos discapacidad que el promedio del pais (6,6% contra 7,1%).
 
 * ------------------------------------------------------------------------------
 * ETAPA 3. Asociacion con el empleo registrado y con el voto
@@ -203,10 +235,12 @@ reg pre_formal d_pnc formal_2001 $C01 i.prov [aw = pob_2010], vce(cluster prov)
 estimates store lab_placebo
 reg d_formal d_pnc formal_2010 pre_formal $C01 i.prov [aw = pob_2010], vce(cluster prov)
 estimates store lab_pre
-* R3a. -0,98 (p = 0,004); placebo 2001-2010 +0,74 (p = 0,21); con la
-*      tendencia previa, -0,72 (p < 0,001).
+* R3a. -0,98 (p = 0,004); con la tendencia previa, -0,72 (p < 0,001). El
+*      placebo 2001-2010 (+0,74; p = 0,21) no es significativo, pero eso no
+*      prueba que no haya tendencias previas distintas: un solo periodo previo
+*      largo tiene poca capacidad para detectarlas.
 
-* P3b. Voto presidencial al kirchnerismo, por pares de elecciones
+* P3b. Voto presidencial al FdT, por pares de elecciones
 foreach p in 2007_2011 2011_2015 2015_2019 2019_2023 {
     local a = substr("`p'", 1, 4)
     reg dk_`p' d_pnc voto_k_`a' pnc_2010 formal_2010 $C01 i.prov ///
@@ -216,7 +250,7 @@ foreach p in 2007_2011 2011_2015 2015_2019 2019_2023 {
 * R3b. 2007-11 +0,22 (p = 0,56); 2011-15 +0,42 (p = 0,051);
 *      2015-19 -0,20 (p = 0,40); 2019-23 +0,07 (p = 0,67).
 
-* P3c. Voto a diputados nacionales
+* P3c. Voto al FdT a diputados nacionales
 foreach p in 2005_2009 2009_2013 2013_2017 {
     local a = substr("`p'", 1, 4)
     reg dd_`p' d_pnc dip_k_`a' pnc_2010 formal_2010 $C01 i.prov ///
