@@ -1,0 +1,14 @@
+analisis,coef,p,N
+R2 del modelo de necesidad,0.6095,,505
+Exceso provincial vs voto K 2007 (correlacion),-0.008,0.971,23
+Exceso dentro de provincia vs voto_k_2007,0.0023,0.6386,504
+Exceso dentro de provincia vs dip_k_2005,-0.0008,0.8744,472
+DML: Empleo registrado 2010-2022,-1.1349,0.0,505
+DML: Placebo empleo 2001-2010,0.6967,0.1544,505
+DML: Presidente 2007-2011,0.0253,0.923,504
+DML: Presidente 2011-2015,0.3415,0.156,504
+DML: Presidente 2015-2019,-0.1302,0.6724,505
+DML: Presidente 2019-2023,0.1923,0.4897,505
+DML: Diputados 2005-2009,0.2138,0.6956,458
+DML: Diputados 2009-2013,0.9701,0.0125,485
+DML: Diputados 2013-2017,-0.6187,0.3729,499

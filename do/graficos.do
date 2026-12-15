@@ -1,8 +1,7 @@
 * ==============================================================================
-* graficos.do - Figuras del informe "PNC, empleo registrado y voto"
+* graficos.do - Figuras del informe "PNC, discapacidad, empleo registrado y voto"
 * Correr despues de pnc_empleo_voto.do: usa la base y las estimaciones que
-* quedan en memoria (lab, lab_placebo, lab_pre, voto_placebo, voto, voto_post,
-* voto_2023, dip_pre, dip, dip_post). Las figuras se guardan en figuras/.
+* quedan en memoria. Las figuras se guardan en figuras/.
 * ==============================================================================
 set scheme s1color
 
@@ -36,7 +35,26 @@ graph export "$raiz/figuras/fig1_pnc_provincias.png", replace width(2000)
 restore
 
 * ------------------------------------------------------------------------------
-* Figuras 2 y 3. Diagrama de dispersion por grupos (20 grupos) de los residuos:
+* Figura 2. Pensionados 2022 frente a personas con discapacidad 2010, por
+* departamento y nivel de pobreza (terciles de NBI 2001)
+* ------------------------------------------------------------------------------
+preserve
+xtile tnbi = nbi01, nq(3)
+quietly summarize disc_2010
+local m = ceil(max(r(max), 25))
+twoway (scatter pnc_2022 disc_2010 if tnbi == 1, mcolor(eltblue) msize(small)) ///
+       (scatter pnc_2022 disc_2010 if tnbi == 2, mcolor(ebblue) msize(small)) ///
+       (scatter pnc_2022 disc_2010 if tnbi == 3, mcolor(maroon) msize(small)) ///
+       (function y = x, range(0 `m') lcolor(gs6) lpattern(dash)), ///
+    xtitle("Personas de 18 a 59 años con alguna discapacidad, censo 2010 (%)") ///
+    ytitle("Personas de 18 a 59 años que cobran solo una PNC, 2022 (%)") ///
+    legend(order(1 "Pobreza baja" 2 "Pobreza media" 3 "Pobreza alta" ///
+        4 "Tantos pensionados como personas con discapacidad") rows(2) size(small))
+graph export "$raiz/figuras/fig2_pnc_discapacidad.png", replace width(2000)
+restore
+
+* ------------------------------------------------------------------------------
+* Figuras 3 y 4. Diagrama de dispersion por grupos (20 grupos) de los residuos:
 * lo que queda de cada variable despues de sacar los efectos fijos de provincia
 * y los controles. La recta tiene la pendiente de la regresion principal.
 * ------------------------------------------------------------------------------
@@ -68,20 +86,21 @@ program define binres
     restore
 end
 
-binres d_formal "formal_2010" pob_2010 ///
-    "Cambio del empleo registrado 2010-2022 (residuo, pp)" "$raiz/figuras/fig2_empleo.png"
-binres dk_2011_2015 "voto_k_2011 pnc_2010 formal_2010" positivos_2011 ///
-    "Cambio del voto K 2011-2015 (residuo, pp)" "$raiz/figuras/fig3_voto.png"
+binres d_formal "formal_2010 $C01" pob_2010 ///
+    "Cambio del empleo registrado 2010-2022 (residuo, pp)" "$raiz/figuras/fig3_empleo.png"
+binres dd_2009_2013 "dip_k_2009 pnc_2010 formal_2010 $C01" positivos_2011 ///
+    "Cambio del voto K a diputados 2009-2013 (residuo, pp)" "$raiz/figuras/fig4_voto.png"
 
 * ------------------------------------------------------------------------------
-* Figura 4. Coeficientes de PNC con intervalo de confianza del 95%
+* Figura 5. Coeficientes de PNC con intervalo de confianza del 95%
 * ------------------------------------------------------------------------------
 preserve
 tempname h
 tempfile coefs
 postfile `h' panel orden b lo hi using `coefs'
 local i = 0
-foreach m in lab_placebo lab lab_pre voto_placebo voto voto_post voto_2023 dip_pre dip dip_post {
+foreach m in lab_placebo lab lab_pre pres_2007_2011 pres_2011_2015 pres_2015_2019 ///
+    pres_2019_2023 dip_2005_2009 dip_2009_2013 dip_2013_2017 {
     local ++i
     if `i' <= 3      local panel = 1
     else if `i' <= 7 local panel = 2
@@ -99,12 +118,12 @@ twoway (rcap lo hi orden, lcolor(navy)) (scatter b orden, mcolor(navy)) if panel
     xtitle("") ytitle("Coeficiente de PNC e IC 95%") name(gA, replace)
 twoway (rcap lo hi orden, lcolor(maroon)) (scatter b orden, mcolor(maroon)) if panel == 2, ///
     yline(0, lcolor(gs8)) legend(off) title("B. Voto K: presidente", size(medium) position(11)) ///
-    xlabel(1 "2007-11 (placebo)" 2 "2011-15" 3 "2015-19" 4 "2019-23", labsize(small)) xscale(range(0.5 4.5)) ///
+    xlabel(1 "2007-11" 2 "2011-15" 3 "2015-19" 4 "2019-23", labsize(small)) xscale(range(0.5 4.5)) ///
     xtitle("") ytitle("") name(gB, replace)
 twoway (rcap lo hi orden, lcolor(dkgreen)) (scatter b orden, mcolor(dkgreen)) if panel == 3, ///
     yline(0, lcolor(gs8)) legend(off) title("C. Voto K: diputados", size(medium) position(11)) ///
     xlabel(1 "2005-09" 2 "2009-13" 3 "2013-17", labsize(small)) xscale(range(0.5 3.5)) ///
     xtitle("") ytitle("") name(gC, replace)
 graph combine gA gB gC, rows(1) xsize(10) ysize(4)
-graph export "$raiz/figuras/fig4_coeficientes.png", replace width(2800)
+graph export "$raiz/figuras/fig5_coeficientes.png", replace width(2800)
 restore
