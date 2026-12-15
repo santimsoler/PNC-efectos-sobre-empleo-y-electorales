@@ -24,6 +24,8 @@ Las pensiones no contributivas (PNC) por invalidez laboral exigen una incapacida
 
 **1. Las PNC siguieron a la pobreza, no a la discapacidad.** Comparando departamentos de la misma provincia, el aumento de PNC 2010-2022 se asocia con la pobreza de 2001 (+0,09 pp por punto de NBI, p = 0,010) y no con la discapacidad de 2010 (+0,03, p = 0,41). En 249 de 505 departamentos los pensionados de 2022 superan a las personas con discapacidad que en 2010 no cobraban pensión ni tenían empleo registrado; en 14, a todas las personas de 18 a 59 años con alguna discapacidad declarada. El crecimiento no explicado por la situación previa se concentra en pocas provincias y no se relaciona con el voto kirchnerista.
 
+Las encuestas de discapacidad de INDEC (2002-03 y 2018) muestran una discapacidad pareja entre regiones antes y después de la expansión (el Noreste, la región con más PNC, estaba por debajo del promedio en 2002-03), y también es parecida la proporción con certificado de discapacidad. En los menores de 6 a 17 años, donde la PNC es casi seguro por invalidez, los pensionados por persona con discapacidad casi no cambian con la pobreza (0,47 a 0,52), mientras en los adultos se duplican (0,30 a 0,61).
+
 **2 y 3. Empleo registrado y voto** (con todos los controles de 2001):
 
 | Resultado | Coeficiente de ΔPNC | p |
@@ -67,6 +69,8 @@ data/
   censo2001_dpto_aglo.dta, censo2010_dpto_aglo.dta, censo2022_dpto_aglo.dta
   discapacidad_dpto.dta (y .csv)        discapacidad 2010 y NBI 2001 por departamento
   controles2001_dpto.dta (y .csv)       educacion, rama, empleo publico y ruralidad 2001
+  pnc_edades_dpto.dta (y .csv)          pensionados y poblacion por edad 2010 y 2022; discapacidad por edad 2010
+  discapacidad_regiones_indec.dta (y .csv)  discapacidad por region 2002-03 y 2018 y certificado 2018 (INDEC)
   votos_presidente_dpto_2007_2023.dta (y .csv)
   votos_diputados_dpto_2005_2017.dta (y .csv)
   listas_elegidas.csv                   lista kirchnerista usada en cada provincia y año (diputados)
@@ -80,15 +84,19 @@ src/
   46_discapacidad_censos.py             discapacidad 2010 y NBI 2001 desde los microdatos censales
   47_controles_2001.py                  controles de 2001 desde los microdatos censales
   48_ml_robustez.py                     crecimiento no explicado y double machine learning
+  49_pnc_edades_censos.py               pensionados por edad (2010 y 2022) y discapacidad por edad (2010)
 informe/
   PNC_empleo_y_voto.pdf
+  PNC_empleo_y_voto.md
 figuras/
 resultados/                             log de Stata y salidas de 48_ml_robustez.py
 ```
 
 ## Fuentes de datos
 
-- **Censos 2001, 2010 y 2022 (INDEC):** https://www.indec.gob.ar . Microdatos en formato abierto: https://github.com/pachadotdev/redatam-microdata (versión 2.0.2). Los archivos `censo*_dpto_aglo` se construyen con el script `37a_censos_procesar.py` de https://github.com/santimsoler/replica-auh-informalidad ; los de discapacidad y controles, con `src/46` y `src/47`.
+- **Censos 2001, 2010 y 2022 (INDEC):** https://www.indec.gob.ar . Microdatos en formato abierto: https://github.com/pachadotdev/redatam-microdata (versión 2.0.2). Los archivos `censo*_dpto_aglo` se construyen con el script `37a_censos_procesar.py` de https://github.com/santimsoler/replica-auh-informalidad ; los de discapacidad, controles y edades, con `src/46`, `src/47` y `src/49`.
+- **Encuesta Nacional de Personas con Discapacidad 2002-2003 (INDEC):** prevalencia por región en *Aquí se cuenta* 14: https://www.indec.gob.ar/micro_sitios/webcenso/aquisecuenta/aqui14.pdf
+- **Estudio Nacional sobre el Perfil de las Personas con Discapacidad 2018 (INDEC):** https://www.indec.gob.ar/ftp/cuadros/poblacion/estudio_discapacidad_12_18.pdf
 - **Elecciones presidenciales 2007-2019 y diputados 2005-2017 (DINE, provisorios por mesa):** https://github.com/PoliticaArgentina/data_warehouse/tree/master/electorAr/data/escrutinios_provisorios
 - **Elección presidencial 2023 (DINE, provisorios por mesa):** https://github.com/cnavarreteliz/atlas-elections-data/blob/main/data_output/Argentina/2023_first_round_polling_station.csv.gz
 

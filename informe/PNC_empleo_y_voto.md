@@ -28,6 +28,8 @@ La unidad de análisis es el departamento (partido en Buenos Aires; la Ciudad de
 
 - **Censos 2010 y 2022 (INDEC):** proporción de personas de 18 a 59 años que cobran solo una PNC y proporción de personas de 18 a 64 con empleo registrado (asalariados con descuento jubilatorio y cuentapropistas que aportan). La PNC se aproxima sin las mujeres con 7 hijos o más (que pueden cobrar la pensión a madres de 7 hijos) y sin quienes declaran un empleo registrado: son el 17% de los pensionados en 2010 y el 8% en 2022 y, como la pensión es incompatible con ese empleo, lo más probable es que sean errores de declaración o pensiones mal clasificadas.
 - **Discapacidad (censo 2010):** personas de 18 a 59 años con alguna dificultad o limitación permanente para ver, oír, caminar, agarrar objetos o entender. Es una medida amplia, que incluye dificultades leves; la pensión exige una incapacidad mucho más severa.
+- **Pensionados por edad (censos 2010 y 2022) y discapacidad por edad (censo 2010):** para comparar a los menores con los adultos. La PNC por invalidez también se otorga a menores: son el 17% de quienes cobran solo una PNC en 2010 y el 15% en 2022.
+- **Discapacidad por región (INDEC):** prevalencia de la Encuesta Nacional de Personas con Discapacidad 2002-2003 y del Estudio Nacional sobre el Perfil de las Personas con Discapacidad 2018, y proporción con certificado de discapacidad en 2018. Las dos encuestas relevan localidades de 5.000 habitantes y más, y publican resultados por región, no por departamento.
 - **Situación de cada departamento en 2001 (censo 2001):** personas en hogares con necesidades básicas insatisfechas (NBI), proporción de adultos de 25 a 59 años con secundario completo, de ocupados en el sector agropecuario y en el sector público, y de población rural. Son anteriores a la expansión de las PNC.
 - **Elecciones presidenciales 2007-2023 y de diputados nacionales 2005-2017 (DINE):** resultados provisorios por mesa, agregados por departamento. Voto K: porcentaje de votos positivos del Frente para la Victoria, el Frente de Todos y Unión por la Patria; en diputados, la lista kirchnerista de cada provincia.
 
@@ -75,6 +77,37 @@ La figura 2 compara, departamento por departamento, los pensionados de 2022 con 
 **Figura 2.** Pensionados (2022) y personas con alguna discapacidad (2010) de 18 a 59 años, por departamento. Los puntos por encima de la línea tienen más pensionados que personas con discapacidad. Color: terciles de pobreza de 2001.
 
 Dos cuidados: entre 2010 y 2022 aparecen discapacidades nuevas y la población envejece, así que la comparación de cantidades es aproximada; y la discapacidad del censo es autodeclarada. Ninguno de los dos afecta el resultado de la tabla 1, que compara cambios entre departamentos.
+
+### Antes y después: la discapacidad por región
+
+Las encuestas de discapacidad de INDEC no llegan al departamento, pero permiten ver si las regiones con más pensiones tenían más discapacidad antes de la expansión (tabla 1b). No la tenían. En 2002-2003 la discapacidad iba de 6,0% a 8,9% según la región, y el Noreste estaba por debajo del promedio del país (6,6% contra 7,1%); en 2018 iba de 9,0% a 11,0%, con una definición distinta. La proporción de personas con discapacidad que tienen el certificado, que exige la evaluación de una junta, también es parecida (de 31% a 40%). Las pensiones, en cambio, eran en 2022 tres veces más frecuentes en el Noreste que en el Gran Buenos Aires.
+
+| Región | Discapacidad 2002-03 | Discapacidad 2018 | Con certificado 2018 | PNC 2010 | PNC 2022 |
+|---|---|---|---|---|---|
+| Gran Buenos Aires | 6,0 | 10,3 | 31,0 | 1,4 | 2,8 |
+| Noroeste | 7,6 | 9,6 | 35,4 | 3,8 | 7,0 |
+| Noreste | 6,6 | 10,0 | 34,2 | 5,3 | 9,0 |
+| Cuyo | 8,9 | 11,0 | 35,8 | 2,2 | 4,5 |
+| Pampeana | 7,9 | 10,3 | 34,2 | 1,9 | 3,6 |
+| Patagonia | 6,9 | 9,0 | 39,5 | 1,2 | 2,9 |
+
+**Tabla 1b.** Porcentajes. Discapacidad: población con discapacidad en localidades de 5.000 habitantes y más (2002-03: toda la población, ENDI; 2018: 6 años y más, con mucha dificultad o que no puede hacerlo). Certificado: personas con discapacidad con certificado vigente. PNC: personas de 18 a 59 años que cobran solo una PNC (censos). Fuentes: INDEC (2003, 2018) y censos 2010 y 2022.
+
+A nivel nacional, la ENDI encontró que en 2002-2003 solo el 7,2% de las personas con discapacidad cobraba una pensión por su discapacidad; en el censo 2010, el 23,7% cobraba una PNC por invalidez (INDEC, 2006 y 2014). Las dos fuentes miden la discapacidad de manera distinta, pero la cobertura se triplicó en siete años mientras la discapacidad seguía siendo pareja entre regiones.
+
+### Los menores como comparación
+
+En los menores no hay pensión a madres de 7 hijos ni empleo, así que quien cobra solo una PNC es casi seguro un pensionado por invalidez. Entre los chicos de 6 a 17 años, las PNC pasaron de 1,9% en 2010 a 2,7% en 2022. Ese aumento también sigue a la pobreza y no a la discapacidad infantil (0,020 por punto de NBI, p = 0,002; discapacidad 0,015, p = 0,660), pero con una magnitud chica: un desvío de pobreza equivale a 0,19 puntos, sobre un aumento medio de 0,8.
+
+La diferencia con los adultos está en la relación entre pensionados y personas con discapacidad (tabla 1c). En los adultos se duplica al pasar de los departamentos menos pobres a los más pobres; en los menores casi no cambia. En los 14 departamentos con más pensionados adultos que adultos con discapacidad, la relación en los menores es 0,50, igual que en el resto del país (0,49). La desviación respecto de la norma se concentra en la pensión de adultos en edad de trabajar. Comparando dentro de cada provincia, la brecha entre adultos y menores crece con la pobreza, pero no es significativa (p = 0,149): el contraste es sobre todo entre provincias.
+
+| Pobreza 2001 (terciles de NBI) | Adultos 18-59 | Menores 6-17 |
+|---|---|---|
+| Baja | 0,30 | 0,47 |
+| Media | 0,37 | 0,51 |
+| Alta | 0,61 | 0,52 |
+
+**Tabla 1c.** Pensionados en 2022 por cada persona con alguna discapacidad en 2010, en el mismo grupo de edad. Promedio de los departamentos de cada tercil, ponderado por población.
 
 ### ¿Un reparto dirigido políticamente?
 
@@ -134,7 +167,7 @@ La asociación con el empleo registrado se mantiene en todas las especificacione
 
 ## 8. Qué dice y qué no dice la evidencia
 
-- **Reparto:** es el resultado más claro. Las pensiones por invalidez crecieron donde había más pobreza, no donde había más discapacidad, y en algunos departamentos hay más pensionados que personas con discapacidad. El reparto no siguió el criterio que fija la norma.
+- **Reparto:** es el resultado más claro. Las pensiones por invalidez crecieron donde había más pobreza, no donde había más discapacidad, y en algunos departamentos hay más pensionados que personas con discapacidad. El reparto no siguió el criterio que fija la norma. Las regiones con más pensiones no tenían más discapacidad antes de la expansión, y la desviación se concentra en los adultos: en los menores, las pensiones siguen a la discapacidad de manera pareja.
 - **Empleo:** donde más crecieron las PNC cayó más el empleo registrado, también comparando departamentos con la misma situación en 2001 y sin tendencia previa. La magnitud es moderada y sensible a los controles.
 - **Voto:** hay una asociación positiva en los años de expansión, nítida en diputados (2009-2013) y débil en las presidenciales (2011-2015). No hay asociación antes ni después, ni en 2023.
 - **Quién y por qué:** el exceso de pensiones no sigue la afinidad partidaria con el gobierno nacional. Es compatible con una gestión local del acceso a la pensión, pero los datos no permiten atribuirla.
@@ -146,4 +179,8 @@ La asociación con el empleo registrado se mantiene en todas las especificacione
 - Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W. y Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1-C68.
 - De La O, A. L. (2013). Do Conditional Cash Transfers Affect Electoral Behavior? Evidence from a Randomized Experiment in Mexico. *American Journal of Political Science*, 57(1), 1-14.
 - INDEC. Censos Nacionales de Población, Hogares y Viviendas 2001, 2010 y 2022.
+- INDEC (2003). Primeros resultados de la Encuesta Nacional de Personas con Discapacidad 2002-2003. *Aquí se cuenta*, 14.
+- INDEC (2006). *Principales resultados de la primera Encuesta Nacional de Personas con Discapacidad (ENDI), complementaria del Censo 2001*.
+- INDEC (2014). *Censo Nacional de Población, Hogares y Viviendas 2010. Población con dificultad o limitación permanente*.
+- INDEC (2018). *Estudio Nacional sobre el Perfil de las Personas con Discapacidad. Resultados definitivos 2018*.
 - Dirección Nacional Electoral. Resultados provisorios por mesa, elecciones presidenciales 2007-2023 y de diputados nacionales 2005-2017 (vía PoliticaArgentina/data_warehouse y cnavarreteliz/atlas-elections-data).

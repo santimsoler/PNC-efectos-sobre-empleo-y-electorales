@@ -16,6 +16,10 @@
 *   censo2001_dpto_aglo.dta, censo2010_dpto_aglo.dta, censo2022_dpto_aglo.dta
 *   discapacidad_dpto.dta (censo 2010: discapacidad; censo 2001: NBI)
 *   controles2001_dpto.dta (censo 2001: educacion, rama, empleo publico, rural)
+*   pnc_edades_dpto.dta (censos 2010 y 2022: pensionados y poblacion por edad;
+*     2010: discapacidad por edad)
+*   discapacidad_regiones_indec.dta (INDEC: discapacidad por region 2002-03 y
+*     2018, y certificado de discapacidad 2018; cifras publicadas)
 *   votos_presidente_dpto_2007_2023.dta, votos_diputados_dpto_2005_2017.dta
 *
 * Uso: abrir Stata en la carpeta raiz del repositorio y correr
@@ -52,7 +56,7 @@ foreach a in 2001 2010 2022 {
     tempfile c`a'
     save `c`a''
 }
-foreach b in discapacidad controles2001 {
+foreach b in discapacidad controles2001 pnc_edades {
     use "$datos/`b'_dpto.dta", clear
     replace dpto = 2000 if floor(dpto/1000) == 2
     ds dpto, not
@@ -66,6 +70,7 @@ merge 1:1 dpto using `c2001', keep(master match) nogen
 keep if pob_2010 > 500
 merge 1:1 dpto using `discapacidad', keep(master match) nogen
 merge 1:1 dpto using `controles2001', keep(master match) nogen
+merge 1:1 dpto using `pnc_edades', keep(master match) nogen
 merge 1:1 dpto using "$datos/votos_presidente_dpto_2007_2023.dta", keep(master match) nogen
 merge 1:1 dpto using "$datos/votos_diputados_dpto_2005_2017.dta", keep(master match) nogen
 
@@ -128,6 +133,62 @@ count if ratio > 1 & !missing(ratio)
 list dpto pnc_2022 disc_2010 ratio nbi01 if ratio > 1 & !missing(ratio), noobs
 * R2c. En 249 departamentos los pensionados de 2022 superan a los elegibles de
 *      2010; en 14, a todas las personas de 18 a 59 con alguna discapacidad.
+
+* P2d. Los menores como comparacion. En menores no hay pension a madres de 7
+*      hijos ni empleo: quien cobra solo una PNC es casi seguro por invalidez.
+gen pnc617_10 = 100 * pnc6_17_2010 / pob6_17_2010
+gen pnc617_22 = 100 * pnc6_17_2022 / pob6_17_2022
+gen disc617   = 100 * disc6_17_2010 / pob6_17_2010
+gen d617      = pnc617_22 - pnc617_10
+gen r617      = pnc617_22 / disc617                       // pensionados por chico con discapacidad
+gen gap       = ratio - r617                              // adultos menos menores
+reg d617 disc617 nbi01 i.prov [aw = pob6_17_2010], vce(cluster prov)
+estimates store pnc_menores
+xtile tnbi = nbi01, nq(3)
+tabstat ratio [aw = pob_2010], by(tnbi) stat(mean)
+tabstat r617 [aw = pob6_17_2010], by(tnbi) stat(mean)
+summarize r617, detail
+summarize r617 if ratio > 1 & !missing(ratio), detail
+reg gap nbi01 i.prov [aw = pob_2010], vce(cluster prov)
+* R2d. Menores de 6 a 17: el aumento sigue a la pobreza (+0,020; p = 0,002) y
+*      no a la discapacidad infantil (+0,015; p = 0,66), pero 1 desvio de
+*      pobreza = +0,19 pp sobre un aumento medio de 0,8. Pensionados por persona
+*      con discapacidad, de menor a mayor pobreza: adultos 0,30 / 0,37 / 0,61;
+*      menores 0,47 / 0,51 / 0,52. En los 14 departamentos de P2c la mediana de
+*      los menores es 0,50 (pais: 0,49). Dentro de provincia, la brecha
+*      adultos-menores crece con la pobreza pero no es significativa (p = 0,15).
+
+* P2e. Discapacidad por region antes (ENDI 2002-03) y despues (INDEC 2018) de la
+*      expansion, frente a las PNC de 18 a 59 (censos 2010 y 2022)
+preserve
+foreach a in 2010 2022 {
+    use "$datos/censo`a'_dpto_aglo.dta", clear
+    keep if dpto > 0
+    gen prov = floor(dpto/1000)
+    gen str9 region = ""
+    replace region = "GBA" if prov == 2 | inlist(dpto, 6028, 6035, 6091, 6260, 6270, 6274, 6371, 6408, 6410, 6412) ///
+        | inlist(dpto, 6427, 6434, 6490, 6515, 6539, 6560, 6568, 6658, 6749, 6756, 6760, 6805, 6840, 6861)
+    replace region = "Noroeste"  if region == "" & inlist(prov, 10, 38, 46, 66, 86, 90)
+    replace region = "Noreste"   if region == "" & inlist(prov, 18, 22, 34, 54)
+    replace region = "Cuyo"      if region == "" & inlist(prov, 50, 70, 74)
+    replace region = "Pampeana"  if region == "" & inlist(prov, 6, 14, 30, 42, 82)
+    replace region = "Patagonia" if region == "" & inlist(prov, 26, 58, 62, 78, 94)
+    gen pnc_noreg = pnc_inv18_59 - pnc_inv_formal
+    collapse (sum) pnc_noreg pob18_59, by(region)
+    gen pnc_`a' = 100 * pnc_noreg / pob18_59
+    keep region pnc_`a'
+    tempfile r`a'
+    save `r`a''
+}
+use "$datos/discapacidad_regiones_indec.dta", clear
+merge 1:1 region using `r2010', nogen
+merge 1:1 region using `r2022', nogen
+list region disc_2003 disc_2018 cud_2018 pnc_2010 pnc_2022, noobs sep(0)
+restore
+* R2e. La discapacidad es pareja entre regiones en 2002-03 (6,0% a 8,9%) y en
+*      2018 (9,0% a 11,0%), y tambien la proporcion con certificado (31% a 40%).
+*      Las PNC no: en 2022, 2,8% en GBA y 9,0% en el Noreste, que en 2002-03
+*      tenia menos discapacidad que el promedio del pais (6,6% contra 7,1%).
 
 * ------------------------------------------------------------------------------
 * ETAPA 3. Asociacion con el empleo registrado y con el voto
@@ -194,6 +255,7 @@ restore
 *      +1,52 / +1,67 / +1,49 / +1,16 (todos p < 0,02).
 
 estimates table pnc_ambas pnc_elig, keep(disc_2010 elig_2010 nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
+estimates table pnc_menores, keep(disc617 nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table lab lab_placebo lab_pre pres_2007_2011 pres_2011_2015 pres_2015_2019 ///
     pres_2019_2023 dip_2005_2009 dip_2009_2013 dip_2013_2017, ///
     keep(d_pnc) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
