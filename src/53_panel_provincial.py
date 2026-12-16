@@ -3,8 +3,9 @@ Panel provincial 2003-2023: las tres preguntas con la serie anual de PNC por inv
 
   P1 Reparto: aumento de PNC por invalidez por 100 habitantes 2003-2015 vs pobreza (NBI 2001)
      y discapacidad (censo 2010), corte transversal de 24 provincias.
-  P2 Empleo: requiere el empleo registrado anual por provincia (SIPA/OEDE); se agrega cuando
-     esté data/sipa_provincias_anual.csv (columnas: anio, prov_id, asal_priv_reg).
+  P2 Empleo: no se analiza a nivel provincial. El SIPA por provincia cubre solo asalariados
+     privados y deja afuera a los cuentapropistas con aportes, que forman parte de la medida de
+     empleo registrado del trabajo.
   P3 Voto: cambio del voto al FdT entre elecciones vs cambio de PNC por 100 habitantes en el
      mismo período, con efectos fijos de período; placebo con el cambio de PNC del período siguiente.
 
@@ -140,49 +141,6 @@ for nom, df in [("pres", PV), ("dip", DV)]:
         R[f"p3_{nom}_{per}"] = hc1(s, "dv", ["dp", "v0"])["dp"]
 for nom, df in [("pres_rel", PVr), ("dip_rel", DVr)]:
     R[f"p3_{nom}"] = ols(df, "dv", ["dp", "v0"], fe="periodo", w="w")
-
-# ---------------------------------------------------------------- P2 empleo (SIPA/OEDE, asalariados privados registrados)
-f = D + "sipa_provincias_anual.csv"
-if os.path.exists(f):
-    s = pd.read_csv(f)
-    SECT = [c for c in s.columns if c not in ("anio", "prov_id", "asal_priv_reg")]
-    s = s.merge(pop, on=["prov_id", "anio"])
-    s["emp100"] = 100 * s["asal_priv_reg"] / s["pob"]
-    E = s.pivot(index="prov_id", columns="anio", values="emp100")
-    # Bartik: empleo que la provincia habría ganado si cada sector creciera como en el resto del país
-    S = s.set_index(["prov_id", "anio"])[SECT]
-    nat = S.groupby("anio").sum()
-    bart = {}
-    for (pr, a), row in S.iterrows():
-        if (pr, a - 1) not in S.index:
-            continue
-        prev = S.loc[(pr, a - 1)]
-        g = (nat.loc[a] - S.loc[(pr, a)]) / (nat.loc[a - 1] - prev) - 1      # crecimiento sin la provincia
-        bart[(pr, a)] = 100 * (prev * g).sum() / s.set_index(["prov_id", "anio"]).loc[(pr, a), "pob"]
-    BART = pd.Series(bart).unstack()
-    filas = []
-    for a in range(2004, 2016):
-        for p in P.index:
-            filas.append(dict(prov_id=p, anio=a, de=E.loc[p, a] - E.loc[p, a - 1],
-                              de_sig=E.loc[p, a + 1] - E.loc[p, a],
-                              dp=P.loc[p, a] - P.loc[p, a - 1],
-                              dp_sig=P.loc[p, a + 1] - P.loc[p, a] if a + 1 in P.columns else np.nan,
-                              bart=BART.loc[p, a], bart_sig=BART.loc[p, a + 1]))
-    EP = pd.DataFrame(filas)
-    R["p2_contemp"] = ols(EP, "de", ["dp"], fe="anio")
-    R["p2_contemp_bartik"] = ols(EP, "de", ["dp", "bart"], fe="anio")
-    R["p2_pnc_antes"] = ols(EP, "de_sig", ["dp", "bart_sig"], fe="anio")     # PNC hoy -> empleo el año siguiente
-    R["p2_empleo_antes"] = ols(EP, "dp_sig", ["de", "bart"], fe="anio")      # empleo hoy -> PNC el año siguiente
-    R["p2_bartik_antes"] = ols(EP, "dp_sig", ["bart"], fe="anio")            # shock de demanda hoy -> PNC el año siguiente
-    # diferencia larga 2003-2015
-    ld = pd.DataFrame({"de": E[2015] - E[2003], "dp": P[2015] - P[2003],
-                       "bart": BART.loc[:, 2004:2015].sum(axis=1)}).join(cs.set_index("prov_id")[["nbi"]]).reset_index()
-    R["p2_largo"] = hc1(ld, "de", ["dp"])
-    R["p2_largo_bartik"] = hc1(ld, "de", ["dp", "bart"])
-    R["p2_largo_bartik_nbi"] = hc1(ld, "de", ["dp", "bart", "nbi"])
-    R["p2_placebo_9603"] = hc1(ld.assign(de_pre=(E[2003] - E[1996]).values), "de_pre", ["dp"])
-    EP.to_csv(D + "presupuesto/panel_empleo.csv", index=False)
-    ld.to_csv(D + "presupuesto/largo_empleo.csv", index=False)
 
 cs.to_csv(D + "presupuesto/corte_provincial.csv", index=False)
 pd.concat([PV.assign(tipo="pres"), DV.assign(tipo="dip")]).to_csv(D + "presupuesto/panel_voto.csv", index=False)
