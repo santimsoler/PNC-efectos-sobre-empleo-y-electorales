@@ -66,11 +66,12 @@ El informe completo está en [`informe/PNC_empleo_y_voto.pdf`](informe/PNC_emple
 En Stata (versión 16 o posterior), con la carpeta raíz del repositorio como directorio de trabajo:
 
 ```stata
-do do/pnc_empleo_voto.do    // modelos: reparto, empleo y voto (3 etapas)
+do do/pnc_empleo_voto.do    // entrega: una etapa por pregunta (reparto, empleo, voto nacional)
+do do/pnc_robustez.do       // opcional: todas las verificaciones del informe
 do do/graficos.do           // figuras en figuras/
 ```
 
-`pnc_empleo_voto.do` usa `data/base_modelos.dta`, `data/panel_gobernador.dta` y `data/regiones.dta`, que ya están en el repositorio. Para reconstruirlas desde las bases de origen: `do do/00_construir_bases.do` (la base de modelos) y `python src/66_base_modelos.py` (el panel de gobernador). El dofile de modelos usa los comandos `boottest` (Roodman y otros, 2019) y `rlasso` (lassopack; Ahrens, Hansen y Schaffer, 2020); si no están instalados, los instala con `ssc install`. La salida queda en `resultados/pnc_empleo_voto.log`. Las figuras de `figuras/` y del informe se hicieron en Python con el mismo diseño; `graficos.do` las reemplaza por las de Stata.
+`pnc_empleo_voto.do` usa `data/base_modelos.dta`; `pnc_robustez.do` usa además `data/panel_gobernador.dta`. Ambas están en el repositorio. Para reconstruirlas desde las bases de origen: `do do/00_construir_bases.do` (la base de modelos) y `python src/66_base_modelos.py` (el panel de gobernador). El dofile de modelos usa los comandos `boottest` (Roodman y otros, 2019) y `rlasso` (lassopack; Ahrens, Hansen y Schaffer, 2020); si no están instalados, los instala con `ssc install`. La salida queda en `resultados/pnc_empleo_voto.log` (y `resultados/pnc_robustez.log`). Las figuras de `figuras/` y del informe se hicieron en Python con el mismo diseño; `graficos.do` las reemplaza por las de Stata.
 
 Los complementos están en Python (requieren pandas, numpy, scipy y scikit-learn; el LASSO y los resultados de referencia de los números R# del dofile):
 
@@ -114,7 +115,8 @@ data/
   dpto2022.csv                          nombres y códigos de departamentos del INDEC
 do/
   00_construir_bases.do                 construye base_analisis.dta, base_modelos.dta y regiones.dta
-  pnc_empleo_voto.do                    dofile de modelos (el que se presenta): 3 etapas
+  pnc_empleo_voto.do                    dofile de la entrega: 3 etapas, especificación principal y verificaciones clave
+  pnc_robustez.do                       verificaciones complementarias (proporcionalidad, educación, gobernador, controles fijos)
   graficos.do                           figuras 1 a 5
 src/
   44_votos_departamento.py              voto presidencial por departamento desde los datos por mesa
