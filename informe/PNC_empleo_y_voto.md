@@ -6,7 +6,7 @@ Datos y código: [github.com/santimsoler/PNC-efectos-sobre-empleo-y-electorales]
 
 ## 1. De dónde viene la pregunta
 
-Las pensiones no contributivas (PNC) por invalidez laboral, creadas por el artículo 9 de la Ley 13.478 y reglamentadas por el Decreto 432/97, se pagan a personas sin cobertura previsional que tienen una incapacidad total y permanente y que no cuentan con ingresos suficientes. Durante el período estudiado, el Decreto 432/97 presumía total la incapacidad cuando reducía la capacidad laborativa en 76% o más; el Decreto 843/2024 fijó ese umbral en 66%. La pensión era incompatible con un empleo registrado, con una excepción parcial desde 2020 (Resolución ANDIS 34/2020).
+Las pensiones no contributivas (PNC) por invalidez laboral, creadas por el artículo 9 de la Ley 13.478 y reglamentadas por el Decreto 432/97, se pagan a personas sin cobertura previsional que tienen una incapacidad total y permanente y que no cuentan con ingresos suficientes. Durante el período estudiado, el Decreto 432/97 presumía total la incapacidad cuando reducía la capacidad laborativa en 76% o más; el Decreto 843/2024 fijó ese umbral en 66%. La pensión era incompatible con un empleo registrado. Hubo intentos de compatibilizarla con el trabajo, con escaso sustento normativo, y la compatibilidad recién quedó establecida por ley en 2026.
 
 Según los registros administrativos, las PNC por invalidez pasaron de 80.593 en 2003 a 504.946 en 2010 y a 1.058.835 en 2015 (Mareño Sempertegui y Britos, 2020). El mayor aumento ocurrió entre 2009 y 2013, cuando pasaron de 372.715 a 917.394. En los censos se observa la misma expansión: en 2010, 2,2% de las personas de 18 a 59 años cobraba solo una PNC; en 2022, 4,2%.
 
@@ -240,6 +240,5 @@ En el empleo registrado, el signo negativo se repite en todas las columnas, con 
 
 - Ley 13.478, artículo 9 (pensiones a la vejez y por invalidez).
 - Decreto 432/1997, reglamentario del artículo 9 de la Ley 13.478.
-- Resolución ANDIS 34/2020.
 - Decreto 843/2024, modificatorio del Decreto 432/1997.
 - Ley de Fortalecimiento, Sostenibilidad y Eficiencia Permanente del Sistema de Discapacidad (sancionada el 19 de noviembre de 2026).
