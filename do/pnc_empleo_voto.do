@@ -207,6 +207,36 @@ modelo pnc_2022, trat(z_disc_2010) otros(z_nbi01) cand($CQ1n) w(pob_2010) nombre
 count if ratio > 1 & !missing(ratio)
 * R2d. 14 departamentos (rurales del norte, ~40% de NBI).
 
+* P2e. Proporcionalidad: la pension exige dificultad Y falta de recursos, asi que
+*      las pensiones deberian crecer con el grupo elegible (dificultad x pobreza)
+gen zdzn  = z_dif_sinpen * z_nbi01
+gen zdzn0 = z_disc_2010 * z_nbi01
+reg pnc_2022 zdzn z_dif_sinpen z_nbi01 edu01 agro01 pub01 rural01 formal_2001 log_pob i.prov [aw = pob_2010], vce(cluster prov)
+boottest zdzn, $B
+reg pnc_2022 zdzn0 z_disc_2010 z_nbi01 edu01 agro01 pub01 rural01 formal_2001 log_pob i.prov [aw = pob_2010], vce(cluster prov)
+boottest zdzn0, $B
+gen l_pnc22 = ln(pnc_2022)
+gen l_elig  = ln(dif_sinpen * nbi01 / 100)
+reg l_pnc22 l_elig edu01 agro01 pub01 rural01 formal_2001 log_pob i.prov [aw = pob_2010], vce(cluster prov)
+boottest l_elig, $B
+* R2e. Interaccion +0,20 (wild 0,29); con la medida total, +0,61 (wild 0,030).
+*      Elasticidad al grupo elegible 0,08 (wild 0,28): dentro de cada provincia
+*      las pensiones crecen mucho menos que en proporcion al grupo elegible.
+
+* P2f. Entre provincias: pensiones observadas / esperadas por dificultades y pobreza
+gen l_dif = ln(dif_sinpen)
+gen l_nbi = ln(nbi01)
+reg l_pnc22 l_dif l_nbi [aw = pob_2010]
+predict res_prov, resid
+preserve
+collapse (mean) res_prov [aw = pob_2010], by(prov)
+gen exceso = exp(res_prov)              // exp del residuo medio de la provincia
+sort exceso
+list prov exceso, noobs sep(0)
+restore
+* R2f. De 0,72 (Neuquen) a 1,73 (Santiago del Estero): con iguales dificultades y
+*      pobreza, las pensiones difieren en mas del doble entre provincias.
+
 * ------------------------------------------------------------------------------
 * ETAPA 3. P2: empleo registrado. P3: voto. Robustez
 * ------------------------------------------------------------------------------

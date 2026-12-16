@@ -139,6 +139,7 @@ src/
   69_regularizadores_q1.py              reparto: LASSO, ridge y elastic net por validacion cruzada (exploratorio)
   70_gobernador_repite_o_cambia.py      gobernador: ¿cambia la asociacion si cambia el candidato oficialista?
   71_q1_dificultad_sin_pension.py       reparto con la medida de dificultades sin pensionados (principal)
+  72_q1_proporcionalidad.py             reparto: proporcionalidad al grupo elegible (dificultad x pobreza) y diferencias entre provincias
   66_base_modelos.py, 67_figuras_principal.py, 68_construir_informe.py
 informe/
   PNC_empleo_y_voto.pdf

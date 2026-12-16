@@ -6,7 +6,7 @@ Datos y código: [github.com/santimsoler/PNC-efectos-sobre-empleo-y-electorales]
 
 ## 1. Introducción
 
-Las pensiones no contributivas (PNC) por invalidez, creadas por el artículo 9 de la Ley 13.478 y reglamentadas por el Decreto 432/97, se pagan a personas sin cobertura previsional ni ingresos suficientes que tienen una incapacidad total y permanente. En el período estudiado la incapacidad se presumía total cuando reducía la capacidad laborativa en 76% o más (el Decreto 843/2024 bajó el umbral a 66%), y la pensión era incompatible con un empleo registrado. La compatibilidad recién quedó establecida por ley en noviembre de 2026.
+Las pensiones no contributivas (PNC) por invalidez, creadas por el artículo 9 de la Ley 13.478 y reglamentadas por el Decreto 432/97, se pagan a personas sin cobertura previsional ni ingresos suficientes que tienen una incapacidad total y permanente. En el período estudiado la incapacidad se presumía total cuando reducía la capacidad laborativa en 76% o más (el Decreto 843/2024 bajó el umbral a 66%), y la pensión era incompatible con un empleo registrado: quien conseguía uno perdía la pensión y, para recuperarla, debía iniciar un nuevo trámite y pasar por una nueva evaluación. Hubo intentos de hacerla compatible con el trabajo, pero sin un sustento legal estable: el Decreto 566/2023 permitió cobrarla con un empleo registrado por debajo de un tope de ingresos y el Decreto 843/2024 volvió a la incompatibilidad; la ley de emergencia en discapacidad de 2025 la restableció hasta dos salarios mínimos, con vigencia hasta diciembre de 2026. Recién la Ley 27.829 (sancionada el 19 de noviembre de 2026 y publicada el 16 de diciembre) la establece de forma permanente: por encima de dos salarios mínimos la pensión se suspende y, cuando el ingreso baja o termina el empleo, puede rehabilitarse de inmediato, sin un nuevo trámite.
 
 Según los registros administrativos, las PNC por invalidez pasaron de 80.593 en 2003 a 504.946 en 2010 y a 1.058.835 en 2015; el mayor aumento ocurrió entre 2009 y 2013 (Mareño Sempertegui y Britos, 2020). En los censos, la proporción de personas de 18 a 59 años que cobra solo una PNC pasó de 2,2% en 2010 a 4,2% en 2022. La expansión fue muy desigual (figura 1): en 2022 la proporción va de 1,3% en la Ciudad de Buenos Aires a 11,1% en Formosa y Santiago del Estero, y entre departamentos, de 1,2% a 24,9%.
 
@@ -14,7 +14,7 @@ Según los registros administrativos, las PNC por invalidez pasaron de 80.593 en
 
 **Figura 1.** Proporción de personas de 18 a 59 años que cobran solo una pensión no contributiva, por provincia (sin las mujeres con 7 hijos o más y sin quienes declaran un empleo registrado). Fuente: censos 2010 y 2022 (INDEC).
 
-En el debate público circulan tres críticas a esta expansión. La primera es que las pensiones se habrían repartido más por la situación social de cada lugar que por la incapacidad, que es el requisito legal. La segunda es que desalentarían el empleo registrado, entendido como el empleo con aportes a la seguridad social. Garganta y Gasparini (2015) estudian un desincentivo de este tipo para la Asignación Universal por Hijo; en las PNC sería más fuerte, porque la AUH se recupera si el trabajador vuelve a la informalidad, mientras que la pensión dada de baja por un empleo registrado no se recuperaba sin un nuevo trámite y una nueva evaluación. La tercera es que la expansión habría servido para ganar votos.
+En el debate público circulan tres críticas a esta expansión. La primera es que las pensiones se habrían repartido más por la situación social de cada lugar que por la incapacidad, que es el requisito legal. La segunda es que desalentarían el empleo registrado, entendido como el empleo con aportes a la seguridad social. Garganta y Gasparini (2015) estudian un desincentivo de este tipo para la Asignación Universal por Hijo; en las PNC sería más fuerte, porque la AUH se recupera si el trabajador vuelve a la informalidad, mientras que la pensión dada de baja por un empleo registrado no se recuperaba, hasta la ley de 2026, sin un nuevo trámite y una nueva evaluación. La tercera es que la expansión habría servido para ganar votos.
 
 La literatura sobre las PNC por invalidez es principalmente normativa: describe la expansión de 2003-2015 y las bajas posteriores (Mareño Sempertegui y Britos, 2020), discute la tensión entre protección social y empleo (Danel y Gabrinetti, 2018) y debate si el número de pensiones es excesivo (ACIJ, 2024), en el marco del crecimiento de las pensiones no contributivas en América Latina (Rofman, Apella y Vezza, 2013). No se encontraron estudios cuantitativos sobre su distribución territorial ni sobre su relación con el empleo registrado o el voto. Este trabajo busca responder tres preguntas:
 
@@ -47,9 +47,9 @@ Los controles no se eligen a mano. Se usa la doble selección con LASSO (Belloni
 
 ## 3. ¿Siguieron las pensiones a las dificultades o a la pobreza?
 
-Si el reparto siguió la norma, las PNC deberían ser más altas y crecer más donde hay más personas con dificultades, y la pobreza no debería agregar nada cuando se comparan departamentos con la misma proporción de dificultades.
+La pensión exige dos condiciones: una incapacidad de 76% o más y la falta de recursos. Que la pobreza se asocie con más pensiones es, por lo tanto, esperable: donde hay más pobreza, más personas con dificultades cumplen la condición de recursos, y la pobreza también podría generar más dificultades, algo que estos datos no permiten probar. Lo que la norma implica es **proporcionalidad**: las pensiones deberían crecer con el grupo que puede pedirlas, las personas con dificultades en hogares pobres. Un punto más de pobreza debería sumar más pensiones donde hay más personas con dificultades, y departamentos con dificultades y pobreza parecidas deberían tener cantidades parecidas de pensiones.
 
-**Por qué se corrige la medida.** La proporción de personas con alguna dificultad en 2010 incluye a los pensionados de 2010, y las pensiones de 2022 dependen mucho de las de 2010 (correlación 0,91). Si se usa esa proporción tal cual, se regresan en parte las pensiones sobre sí mismas. Con ella, el nivel de 2022 parece seguir a las dificultades (1,60 puntos por desvío estándar, wild p < 0,001, con los controles elegidos) y no a la pobreza (0,26). Ese resultado es un artefacto. La medida principal excluye a quienes cobran jubilación o pensión. Restar en cambio a todos los pensionados de 2010 da el mismo panorama.
+**Por qué se corrige la medida.** La proporción de personas con alguna dificultad en 2010 incluye a los pensionados de 2010, y las pensiones de 2022 dependen mucho de las de 2010 (correlación 0,91). Si se usa esa proporción tal cual, se regresan en parte las pensiones sobre sí mismas: con ella, el nivel de 2022 parece seguir a las dificultades (1,60 puntos por desvío estándar, wild p < 0,001, con los controles elegidos) y no a la pobreza (0,26). La medida principal excluye a quienes cobran jubilación o pensión; restar en cambio a todos los pensionados de 2010 da el mismo panorama.
 
 | Especificación | Nivel 2022: dificultades | Nivel 2022: pobreza | Aumento 2010-22: dificultades | Aumento 2010-22: pobreza |
 |---|---|---|---|---|
@@ -59,7 +59,21 @@ Si el reparto siguió la norma, las PNC deberían ser más altas y crecer más d
 
 **Tabla 1.** Puntos de PNC por desvío estándar de cada variable, con las dos variables juntas; p-valor de wild cluster bootstrap entre paréntesis. Dificultades: personas de 18 a 59 años con alguna dificultad y sin jubilación ni pensión (2010). Pobreza: NBI 2001. Efectos fijos de provincia, ponderado por población de 2010, 504 departamentos. Controles fijos: educación, sector agropecuario, empleo público, ruralidad, empleo registrado de 2001 y población, y la PNC de 2010 en el aumento. LASSO: elige sector agropecuario, empleo registrado de 2001 y ruralidad (nivel) o educación, sector agropecuario, empleo registrado de 2001 y PNC de 2010 (aumento).
 
-Las dificultades no se asocian con las pensiones en ninguna especificación, ni en el nivel ni en el aumento. La pobreza tiene signo positivo en todas y es significativa con controles fijos y sin controles: un desvío estándar más de NBI se asocia con 1,2 puntos más de PNC en 2022 y 0,7 puntos más de aumento. Con los controles elegidos el coeficiente se reduce a 0,5 y deja de ser significativo al 5% (0,059 en el aumento). El algoritmo elige el empleo registrado de 2001, que es otra cara de la pobreza: los departamentos pobres son también los de mayor informalidad, y los datos no separan bien una cosa de la otra.
+Con las dos variables juntas, las dificultades no se asocian con las pensiones en ninguna especificación. La pobreza tiene signo positivo en todas y es significativa con controles fijos y sin controles: un desvío estándar más de NBI se asocia con 1,2 puntos más de PNC en 2022 y 0,7 puntos más de aumento. Con los controles elegidos el coeficiente baja a 0,5 y deja de ser significativo al 5% (0,059 en el aumento), porque el algoritmo elige el empleo registrado de 2001, otra cara de la pobreza. Dificultades y pobreza están además correlacionadas (0,64), de modo que los datos no separan bien sus efectos.
+
+La tabla 2 pone a prueba la proporcionalidad. El grupo elegible de cada departamento se aproxima como el producto de la proporción con dificultades y la proporción con NBI, lo que supone que ambas se distribuyen en forma independiente dentro del departamento.
+
+| Prueba | Bajo proporcionalidad | Resultado |
+|---|---|---|
+| Interacción dificultades × pobreza (puntos de PNC por desvío estándar) | Positiva | 0,20 (0,294); con la medida total de dificultades, 0,61 (0,030) |
+| Elasticidad de las PNC al grupo elegible estimado | Cercana a 1 | 0,08 (0,282) con controles; 0,37 (0,118) sin controles |
+| PNC por elegible estimado, decil de menor y de mayor NBI | Pareja | 5,2 y 2,4 |
+| Pares de departamentos de la misma provincia con NBI a 3 puntos y dificultades a 1,5 puntos: pensiones del doble o más / del triple o más | Pocos | 6,5% / 0,3% (9 de 2.609 pares) |
+| Pensiones respecto de las esperadas por dificultades y pobreza, por provincia | Cercanas a 1 | De 0,72 (Neuquén) a 1,73 (Santiago del Estero) |
+
+**Tabla 2.** Pruebas de proporcionalidad, nivel de PNC de 2022. Dificultades: sin jubilación ni pensión, salvo donde se indica. Filas 1 y 2: efectos fijos de provincia, controles fijos de 2001 salvo donde se indica, p-valor de wild bootstrap. Fila 5: cociente entre las pensiones observadas y las predichas por una regresión de log PNC sobre log dificultades y log NBI sin efectos fijos, promedio ponderado por provincia.
+
+Dentro de cada provincia, las pensiones no crecen más que en proporción al grupo elegible: crecen bastante menos. La interacción tiene el signo esperado (un punto más de pobreza suma más pensiones donde hay más personas con dificultades), pero la elasticidad al grupo elegible es muy inferior a 1, y las pensiones por elegible estimado bajan con la pobreza en lugar de mantenerse. Que ese cociente supere 1 indica que el NBI capta solo una parte de la falta de ingresos que exige la norma, sobre todo en las ciudades. Entre departamentos parecidos de una misma provincia, que las pensiones se tripliquen es raro. La desproporción aparece **entre provincias**: con iguales dificultades y pobreza, Santiago del Estero, Formosa y La Pampa tienen entre 1,6 y 1,7 veces las pensiones esperadas, y Neuquén, Chubut y Santa Cruz entre 0,7 y 0,8, más del doble entre extremos. El 56% de la variación del logaritmo de las pensiones entre departamentos es entre provincias. Como el diseño compara departamentos dentro de cada provincia, esa diferencia queda absorbida por los efectos fijos. Es descriptiva y puede reflejar diferencias en la gestión del otorgamiento o en la medición de la pobreza.
 
 La brecha con la norma también se ve en cantidades. En 14 departamentos los pensionados de 2022 superan a *todas* las personas de 18 a 59 años que en 2010 declaraban alguna dificultad, aunque esa medida incluye dificultades leves (figura 2). Casi todos son departamentos rurales del norte, con alrededor de 40% de la población en hogares con NBI. Por regiones, las encuestas de discapacidad de INDEC (2002-2003 y 2018) muestran una prevalencia parecida en todo el país (de 6% a 9% en 2002-2003), mientras que las pensiones ya en 2006 eran más del triple en el Noreste que en el Gran Buenos Aires. Entre los menores de 6 a 17 años, para quienes la pensión es casi con seguridad por invalidez, las dificultades y la pobreza pesan de manera parecida (0,25 y 0,20 puntos por desvío estándar): la desviación respecto de la norma parece concentrarse en los adultos en edad de trabajar.
 
@@ -69,7 +83,7 @@ La brecha con la norma también se ve en cantidades. En 14 departamentos los pen
 
 ## 4. PNC y empleo registrado
 
-Comparando departamentos de la misma provincia, con controles elegidos por el algoritmo, donde más crecieron las PNC cayó más el empleo registrado: **−1,42 puntos por cada punto de PNC** (wild p = 0,001; figura 3). La tabla 2 muestra las verificaciones.
+Comparando departamentos de la misma provincia, con controles elegidos por el algoritmo, donde más crecieron las PNC cayó más el empleo registrado: **−1,42 puntos por cada punto de PNC** (wild p = 0,001; figura 3). La tabla 3 muestra las verificaciones.
 
 | Análisis | Coeficiente | p (wild) |
 |---|---|---|
@@ -84,7 +98,7 @@ Comparando departamentos de la misma provincia, con controles elegidos por el al
 | Double machine learning (bosque aleatorio) | −1,13 | < 0,001 (*) |
 | Brecha baja educación − universitarios | −0,61 | 0,712 |
 
-**Tabla 2.** Coeficiente de ΔPNC sobre el cambio del empleo registrado 2010-2022 (pp). Efectos fijos de provincia, ponderado por población de 2010, 505 departamentos (337 en la brecha educativa: departamentos con al menos 200 universitarios). (*) p-valor con errores agrupados por provincia.
+**Tabla 3.** Coeficiente de ΔPNC sobre el cambio del empleo registrado 2010-2022 (pp). Efectos fijos de provincia, ponderado por población de 2010, 505 departamentos (337 en la brecha educativa: departamentos con al menos 200 universitarios). (*) p-valor con errores agrupados por provincia.
 
 ![Figura 3](../figuras/fig3_empleo.png)
 
@@ -112,7 +126,7 @@ Para cada par de elecciones, la variable explicativa es el crecimiento de las PN
 | Diputados 2013 → 2017 | −1,51 | 0,335 | 499 |
 | Diputados 2017 → 2021 | −1,73 | 0,481 | 502 |
 
-**Tabla 3.** Cambio del porcentaje de votos positivos del FdT (pp) sobre el crecimiento de las PNC entre las dos elecciones. Controles elegidos por doble selección (incluye el voto inicial), efectos fijos de provincia, ponderado por votos positivos de 2011.
+**Tabla 4.** Cambio del porcentaje de votos positivos del FdT (pp) sobre el crecimiento de las PNC entre las dos elecciones. Controles elegidos por doble selección (incluye el voto inicial), efectos fijos de provincia, ponderado por votos positivos de 2011.
 
 ![Figura 4](../figuras/fig5_coeficientes.png)
 
@@ -132,7 +146,7 @@ El vínculo con los pensionados puede pasar por el gobierno provincial. Por eso 
 | PJ-FpV, se presenta el gobernador en ejercicio | 7 | 1,99 (0,037); 7 positivas | 1,32 (0,256); 5 positivas |
 | PJ-FpV, cambia el candidato | 9 | 4,22 (0,002); 9 positivas | 1,78 (0,080); 7 positivas |
 
-**Tabla 4.** Media del coeficiente de crecimiento de las PNC (efectos aleatorios), p-valor y estimaciones positivas. Modelo simple: crecimiento y voto inicial. Con controles elegidos: doble selección con LASSO. Errores robustos (HC3) en cada provincia y elección.
+**Tabla 5.** Media del coeficiente de crecimiento de las PNC (efectos aleatorios), p-valor y estimaciones positivas. Modelo simple: crecimiento y voto inicial. Con controles elegidos: doble selección con LASSO. Errores robustos (HC3) en cada provincia y elección.
 
 ![Figura 5](../figuras/fig6_gobernador.png)
 
@@ -144,7 +158,7 @@ Estos resultados son más claros que los nacionales, pero tienen tres límites: 
 
 ## 6. Conclusiones
 
-- **Reparto.** Las pensiones no siguen a la proporción de personas con dificultades, ni en su nivel ni en su aumento, una vez que se excluye a los propios pensionados de esa medida. Siguen a la pobreza: la asociación es positiva en todas las especificaciones y significativa salvo cuando se controla por el empleo registrado de 2001, otra dimensión de la pobreza. En 14 departamentos hay más pensionados que personas con alguna dificultad declarada.
+- **Reparto.** La pobreza, que es un requisito de la pensión, se asocia con más pensiones en todas las especificaciones; las dificultades, una vez excluidos los propios pensionados, no agregan. Dentro de cada provincia las pensiones crecen menos que en proporción al grupo elegible estimado. La desproporción está entre provincias: con iguales dificultades y pobreza, las pensiones difieren en más del doble. En 14 departamentos hay más pensionados que personas con alguna dificultad declarada.
 - **Empleo registrado.** Es el resultado más sólido: donde más crecieron las PNC cayó más el empleo registrado (−1,42; wild p = 0,001), con signo negativo en todas las verificaciones. No se puede afirmar que las pensiones hayan causado la caída, porque la relación puede ir en los dos sentidos.
 - **Voto.** En las elecciones nacionales no hay evidencia robusta: un solo período significativo, que no resiste la corrección por comparaciones múltiples. En las elecciones a gobernador hay una asociación positiva donde gobernaba el peronismo o el FpV, que no depende de que el candidato sea el gobernador en ejercicio, con los límites señalados.
 - **Límites generales.** Son asociaciones; la medida de dificultades no es una medida de incapacidad laboral; la categoría censal de la pensión cambia entre 2010 y 2022; la PNC departamental anual es una aproximación a partir de la serie provincial; los controles se eligieron con los mismos datos; y faltan Formosa, Santiago del Estero, Misiones y Catamarca en el voto a gobernador.
@@ -178,4 +192,4 @@ Estos resultados son más claros que los nacionales, pero tienen tres límites: 
 - Roodman, D., Nielsen, M. Ø., MacKinnon, J. G. y Webb, M. D. (2019). Fast and wild: Bootstrap inference in Stata using boottest. *The Stata Journal*, 19(1), 4-60.
 - Webb, M. D. (2023). Reworking wild bootstrap-based inference for clustered errors. *Canadian Journal of Economics*, 56(3), 839-858.
 
-**Normativa:** Ley 13.478, art. 9; Decreto 432/1997; Decreto 843/2024; Ley de Fortalecimiento, Sostenibilidad y Eficiencia Permanente del Sistema de Discapacidad (sancionada el 19 de noviembre de 2026).
+**Normativa:** Ley 13.478, art. 9; Decreto 432/1997; Decreto 566/2023; Decreto 843/2024; ley de emergencia en discapacidad (2025); Ley 27.829 (sancionada el 19 de noviembre de 2026, Boletín Oficial del 16 de diciembre de 2026).
