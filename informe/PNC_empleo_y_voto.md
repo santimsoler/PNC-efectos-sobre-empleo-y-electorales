@@ -10,13 +10,19 @@ Las pensiones no contributivas (PNC) por invalidez laboral se pagan a personas s
 
 Según los registros administrativos, las PNC por invalidez pasaron de 80.593 en 2003 a 504.946 en 2010 y a 1.058.835 en 2015 (Mareño Sempertegui y Britos, 2020). El mayor aumento ocurrió entre 2009 y 2013, cuando pasaron de 372.715 a 917.394. En los censos se ve la misma expansión y su concentración territorial (figura 1): en 2010, 2,2% de las personas de 18 a 59 años cobraba solo una PNC; en 2022, 4,2%. En Formosa y Santiago del Estero la proporción llega al 11%; en la Ciudad de Buenos Aires no llega al 2%.
 
-Alrededor de esta expansión hay tres críticas habituales en el debate público, sobre todo desde la oposición al kirchnerismo:
+La figura 1 muestra la proporción por provincia en los dos censos. Las diferencias son muy grandes: en 2022 va de 1,3% en la Ciudad de Buenos Aires a 11,1% en Formosa y en Santiago del Estero. El aumento tampoco fue parejo: en Santiago del Estero la proporción pasó de 4,7% a 11,1% (6,4 puntos más), mientras que en Santa Fe subió 1,4 puntos. Entre departamentos la dispersión es todavía mayor: en 2022 la proporción va de 1,2% a 24,9%, supera el 10% en 97 departamentos, y en 79 aumentó más de 5 puntos entre 2010 y 2022.
+
+Alrededor de esta expansión circulan en el debate público tres críticas, formuladas sobre todo desde la oposición a los gobiernos de ese período:
 
 - **Reparto.** Las pensiones se habrían otorgado más por la situación social de cada lugar que por la discapacidad, que es el requisito legal.
-- **Trabajo.** Como la pensión se pierde al conseguir un empleo registrado, desalentaría el trabajo formal. El mecanismo es el mismo que Garganta y Gasparini (2015) estudiaron para la Asignación Universal por Hijo, que también se pierde con un empleo registrado: encontraron que redujo el paso de la informalidad a la formalidad entre los trabajadores con hijos que podían cobrarla.
+- **Trabajo.** Como la pensión es incompatible con un empleo registrado, desalentaría la formalidad laboral, entendida como el empleo con aportes a la seguridad social. Garganta y Gasparini (2015) estudian un desincentivo de este tipo para la Asignación Universal por Hijo. En las PNC sería más fuerte: la AUH se vuelve a cobrar si el trabajador vuelve a la informalidad, mientras que la pensión dada de baja por un empleo registrado no se recupera sin un nuevo trámite y una nueva evaluación. Para el pensionado, pasar a la formalidad es un camino de ida.
 - **Voto.** La expansión habría servido para ganar votos donde más se repartieron.
 
-**Preguntas de investigación.** (1) ¿Las PNC por invalidez crecieron donde había más discapacidad o donde había más pobreza? (2) ¿Donde más crecieron, cayó más el empleo registrado? (3) ¿Donde más crecieron, mejoró más el voto del Frente para la Victoria y sus sucesores? Las tres se responden comparando departamentos de una misma provincia.
+Buscaremos responder estas preguntas:
+
+- ¿Las PNC por invalidez crecieron donde había más discapacidad o donde había más pobreza?
+- ¿Donde más crecieron, cayó más el empleo registrado?
+- ¿Donde más crecieron, mejoró más el voto del Frente para la Victoria, el Frente de Todos y Unión por la Patria (en adelante, FdT)?
 
 ![Figura 1](../figuras/fig1_pnc_provincias.png)
 
@@ -31,8 +37,8 @@ La unidad de análisis es el departamento (partido en Buenos Aires; la Ciudad de
 - **Discapacidad (censo 2010).** Personas con alguna dificultad o limitación permanente para ver, oír, caminar, agarrar objetos o entender. Es una medida amplia, que incluye dificultades leves; la pensión exige una incapacidad mucho más severa.
 - **Pensionados y discapacidad por edad (censos 2010 y 2022).** Para comparar a los menores con los adultos. La PNC por invalidez también se otorga a menores: son el 17% de quienes cobran solo una PNC en 2010 y el 15% en 2022.
 - **Discapacidad y pensiones por región antes de 2010.** Prevalencia de la discapacidad de la Encuesta Nacional de Personas con Discapacidad 2002-2003 (ENDI) y del Estudio Nacional sobre el Perfil de las Personas con Discapacidad 2018, y proporción con certificado de discapacidad en 2018 (INDEC). Las dos encuestas relevan localidades de 5.000 habitantes y más y publican resultados por región, no por departamento. Las PNC por invalidez de 2006 por provincia salen de la Cuenta de Inversión del Ministerio de Economía.
-- **Situación de cada departamento en 2001 (censo 2001).** Personas en hogares con necesidades básicas insatisfechas (NBI), proporción de adultos de 25 a 59 años con secundario completo, de ocupados en el sector agropecuario y en el sector público, y de población rural. Son anteriores a la expansión de las PNC y se usan como controles.
-- **Elecciones presidenciales 2007-2023 y de diputados nacionales 2005-2017 (Dirección Nacional Electoral).** Resultados provisorios por mesa, agregados por departamento. Se mide el porcentaje de votos positivos del Frente para la Victoria (2007-2015), el Frente de Todos (2019) y Unión por la Patria (2023); en adelante, **FdT** para los tres. En diputados se toma la lista de ese espacio en cada provincia.
+- **Situación de cada departamento en 2001 (censo 2001).** Se usan cinco indicadores, anteriores a la expansión de las PNC: la proporción de la población que vive en hogares con necesidades básicas insatisfechas (NBI); la proporción de adultos de 25 a 59 años con secundario completo (desde los 25 años la mayoría ya terminó de estudiar, y hasta los 59 se cubre la edad de trabajar); la proporción de ocupados en el sector agropecuario; la de asalariados del sector público; y la de población rural.
+- **Elecciones presidenciales 2007-2023 y de diputados nacionales 2005-2017 (Dirección Nacional Electoral).** Resultados provisorios por mesa, agregados por departamento. Se mide el porcentaje de votos positivos del FdT: Frente para la Victoria (2005-2015), Frente de Todos (2019) y Unión por la Patria (2023). En diputados se toma la lista de ese espacio en cada provincia. Se usan las elecciones legislativas sin elección presidencial simultánea (2005, 2009, 2013 y 2017); la base por mesa utilizada no incluye las de 2021.
 
 ### ¿Por qué no la Encuesta Permanente de Hogares?
 
@@ -46,18 +52,18 @@ Los censos cubren todos los departamentos del país, incluido el interior donde 
 
 ## 3. Estrategia
 
-La idea es comparar departamentos donde las PNC crecieron mucho con departamentos donde crecieron poco, y ver si en los primeros el empleo registrado o el voto evolucionaron distinto. Para que la comparación sea lo más justa posible se toman cuatro recaudos:
+Se realiza un estudio de heterogeneidad territorial con efectos fijos de provincia y controles. Para ello se comparan departamentos de una misma provincia con distinto aumento de las PNC entre 2010 y 2022, y se estima si el empleo registrado y el voto evolucionaron de manera distinta según ese aumento. La especificación tiene cuatro componentes:
 
-- **Diferencias largas.** No se compara el nivel de empleo o de voto sino su cambio entre censos o entre elecciones. Así, lo que hace distinto a un departamento y no cambia en el tiempo (su geografía, su historia, su estructura social estable) se cancela.
-- **Efectos fijos de provincia.** Cada departamento se compara solo con otros de su misma provincia. Lo que le pasó a toda la provincia (su gobierno, su economía, su producto bruto geográfico) queda afuera de la comparación.
-- **Controles de 2001.** Se comparan departamentos que antes de la expansión tenían la misma pobreza, educación, estructura productiva, empleo público y ruralidad.
-- **Placebos.** Si las pensiones están detrás de la asociación, el aumento de 2010-2022 no debería relacionarse con lo que pasó antes. Por eso se estima la misma regresión con el cambio previo: empleo 2001-2010, voto presidencial 2007-2011 y diputados 2005-2009.
+- **Diferencias largas.** La variable dependiente es el cambio del empleo registrado entre censos, o del voto entre elecciones, y no su nivel. Así se eliminan las características de cada departamento que no cambian en el tiempo.
+- **Efectos fijos de provincia.** La comparación se hace dentro de cada provincia, de modo que los shocks comunes a toda la provincia (su gobierno, su economía, su producto bruto geográfico) no inciden en la estimación.
+- **Controles de 2001.** Se condiciona en la pobreza, la educación, la estructura productiva, el empleo público y la ruralidad previos a la expansión, y en el nivel inicial de la variable dependiente.
+- **Placebos.** Se estima la misma regresión con el cambio de un período anterior (empleo 2001-2010, voto presidencial 2007-2011 y diputados 2005-2009). Si las pensiones explican la asociación, el aumento de 2010-2022 no debería relacionarse con lo ocurrido antes.
 
 $$\Delta Y_d = \alpha_p + \beta\,\Delta PNC_d^{2010\text{-}22} + \gamma\,X_d^{2001} + \delta\,Y_d^{\text{inicial}} + \varepsilon_d$$
 
 $\Delta Y_d$ es el cambio del empleo registrado o del voto en el departamento d; $\Delta PNC_d$, el aumento de las PNC entre 2010 y 2022, en puntos porcentuales; $\alpha_p$, los efectos fijos de provincia; $X^{2001}$, los controles de 2001; e $Y^{\text{inicial}}$, el nivel de partida. β se lee así: cuántos puntos más (o menos) cambió el empleo o el voto en un departamento donde las PNC crecieron un punto más que en otro de su provincia. Las regresiones de empleo se ponderan por la población de 2010 y las de voto por los votos positivos de 2011; los errores estándar se agrupan por provincia.
 
-El diseño no aísla un efecto causal. Muestra asociaciones que no se explican por la situación inicial de cada departamento ni por las diferencias entre provincias; cualquier otro cambio que haya ocurrido en los mismos departamentos y al mismo tiempo puede seguir influyendo.
+**Por qué no se estima un efecto causal.** Identificar un efecto causal exige una fuente de variación de las PNC que no dependa de cómo venía evolucionando cada departamento: por ejemplo, la apertura de oficinas locales de atención en distintas fechas, las bajas de 2017 o reglas de asignación que cambiaran según un umbral. Se buscó esa variación, pero no hay datos públicos por departamento de altas, bajas ni oficinas, y la norma que regula la pensión es nacional y no cambió de manera distinta entre departamentos. La discapacidad registrada en el censo tampoco sirve como fuente de variación, porque no predice el aumento de las pensiones (sección 4). Por eso los resultados se presentan como asociaciones: no se explican por la situación inicial de cada departamento ni por las diferencias entre provincias, pero cualquier otro cambio ocurrido en los mismos departamentos y al mismo tiempo puede seguir influyendo.
 
 ## 4. ¿Siguieron las pensiones a la discapacidad o a la pobreza?
 
@@ -120,7 +126,7 @@ Para ver dónde las pensiones crecieron más de lo que la situación de cada lug
 
 Comparando departamentos de la misma provincia y con la misma situación en 2001, donde más crecieron las PNC el empleo registrado cayó más: **−0,98 puntos por cada punto de PNC** (p = 0,004). Controlando además por la tendencia previa de cada departamento (el cambio del empleo registrado entre 2001 y 2010), la asociación es de −0,72 (p < 0,001).
 
-El placebo no encuentra una asociación significativa entre el aumento posterior de las PNC y el cambio del empleo registrado entre 2001 y 2010 (0,74; p = 0,214). Esto no demuestra que no hubiera tendencias previas distintas: el coeficiente es positivo y no es chico, y un solo período previo, largo, tiene poca capacidad para detectarlas. Por eso el control por la tendencia previa es importante, y el resultado se mantiene con él.
+El placebo no encuentra una asociación significativa entre el aumento posterior de las PNC y el cambio del empleo registrado entre 2001 y 2010 (0,74; p = 0,214). Esto no demuestra que no hubiera tendencias previas distintas: el coeficiente es positivo y no es chico, y un solo período previo, de nueve años, tiene poca capacidad para detectarlas. No es posible comparar varios períodos previos porque el censo es la única fuente con empleo registrado por departamento antes de 2010: la serie de puestos de trabajo registrados por departamento del CEP XXI empieza en 2014, cuando la expansión ya estaba avanzada. Por eso la especificación que controla por la tendencia 2001-2010 de cada departamento es importante, y el resultado se mantiene con ella.
 
 ![Figura 3](../figuras/fig3_empleo.png)
 
@@ -158,11 +164,11 @@ Que el oficialismo retenga más votos donde crecieron las pensiones es compatibl
 
 ## 7. Robustez
 
-La tabla 3 repite los cinco resultados principales cambiando, de a una, las decisiones de la especificación principal. Cada columna responde a una pregunta:
+La especificación principal incluye efectos fijos de provincia, el nivel inicial de la variable (empleo registrado de 2010, o voto al FdT en la elección inicial) y los cinco controles de 2001: proporción en hogares con NBI, con secundario completo, de ocupados agropecuarios, de asalariados públicos y de población rural. En las regresiones de voto se agregan además las PNC y el empleo registrado de 2010. La tabla 3 repite los cinco resultados principales cambiando, de a una, estas decisiones. Cada columna responde a una pregunta:
 
 - **Sin controles de 2001.** ¿Qué pasa si solo se compara dentro de provincia y con el nivel de partida, sin igualar la situación de 2001?
 - **Solo NBI** y **NBI y educación.** ¿Cuál de los controles de 2001 mueve el coeficiente?
-- **Todos los pensionados.** ¿Cambia algo si la PNC se mide contando también a quienes declaran un empleo registrado con descuento o aportes, en lugar de sacarlos? Era la medida principal de una versión anterior del trabajo.
+- **Todos los pensionados.** En el censo, una parte de quienes dicen cobrar solo una PNC declara a la vez un empleo con descuento jubilatorio o aportes, algo incompatible con la pensión (17% de los pensionados en 2010 y 8% en 2022). La medida principal los excluye, por considerarlos errores de declaración o pensiones mal clasificadas. Esta columna los incluye.
 - **Double machine learning** (Chernozhukov y otros, 2018). La especificación principal supone que los controles de 2001 influyen de forma lineal. Este método no lo supone: un bosque aleatorio predice, a partir de los controles, tanto el cambio del empleo (o del voto) como el aumento de las PNC; después se estima la relación entre lo que cada uno no logra predecir. Cada departamento se predice con un modelo entrenado sin él (validación cruzada en 5 partes), y todo se hace dentro de cada provincia. En el placebo se saca el empleo registrado de 2010 de los controles, porque forma parte de la variable a explicar.
 
 | Resultado | Principal | Sin controles 2001 | Solo NBI | NBI y educación | Todos los pensionados | Double ML |
@@ -183,7 +189,7 @@ En el empleo registrado, el signo negativo se repite en todas las columnas, con 
 - **Empleo:** donde más crecieron las PNC cayó más el empleo registrado, también comparando departamentos con la misma situación en 2001 y controlando por la tendencia previa. La magnitud es sensible a los controles, y el placebo, aunque no significativo, no descarta tendencias previas distintas.
 - **Voto:** hay una asociación positiva con el voto al FdT en los años de mayor expansión, nítida en diputados (2009-2013) y débil en las presidenciales (2011-2015). No aparece antes ni después, ni en 2023. La medida de expansión (2010-2022) no coincide exactamente con los períodos electorales.
 - **Quién y por qué:** el exceso de pensiones no sigue la afinidad partidaria con el gobierno nacional. Es compatible con una gestión local del acceso a la pensión, pero los datos no permiten atribuirla.
-- **Límites:** son asociaciones, no efectos causales; la PNC se mide entre 2010 y 2022, así que mezcla la expansión con los recortes de 2017 y lo ocurrido entre 2020 y 2022; y la discapacidad y la pensión del censo son autodeclaradas.
+- **Límites:** son asociaciones, no efectos causales, porque no hay datos públicos que permitan aislar una variación de las PNC ajena a la evolución de cada departamento (sección 3); la PNC se mide entre 2010 y 2022, así que mezcla la expansión con los recortes de 2017 y lo ocurrido entre 2020 y 2022; y la discapacidad y la pensión del censo son autodeclaradas.
 
 ## Bases de datos
 

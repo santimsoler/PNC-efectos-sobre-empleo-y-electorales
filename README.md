@@ -74,7 +74,7 @@ data/
   pnc_invalidez_provincias_2006.dta (y .csv)  PNC por invalidez por provincia, 2006 (Cuenta de Inversion 2006)
   votos_presidente_dpto_2007_2023.dta (y .csv)
   votos_diputados_dpto_2005_2017.dta (y .csv)
-  listas_elegidas.csv                   lista kirchnerista usada en cada provincia y año (diputados)
+  listas_elegidas.csv                   lista del FdT usada en cada provincia y año (diputados)
   dpto2022.csv                          nombres y códigos de departamentos del INDEC
 do/
   pnc_empleo_voto.do                    dofile principal
