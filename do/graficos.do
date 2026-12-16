@@ -39,12 +39,12 @@ restore
 * departamento y nivel de pobreza (terciles de NBI 2001)
 * ------------------------------------------------------------------------------
 preserve
-xtile tnbi = nbi01, nq(3)
+xtile tnbi_g = nbi01, nq(3)
 quietly summarize disc_2010
 local m = ceil(max(r(max), 25))
-twoway (scatter pnc_2022 disc_2010 if tnbi == 1, mcolor(eltblue) msize(small)) ///
-       (scatter pnc_2022 disc_2010 if tnbi == 2, mcolor(ebblue) msize(small)) ///
-       (scatter pnc_2022 disc_2010 if tnbi == 3, mcolor(maroon) msize(small)) ///
+twoway (scatter pnc_2022 disc_2010 if tnbi_g == 1, mcolor(eltblue) msize(small)) ///
+       (scatter pnc_2022 disc_2010 if tnbi_g == 2, mcolor(ebblue) msize(small)) ///
+       (scatter pnc_2022 disc_2010 if tnbi_g == 3, mcolor(maroon) msize(small)) ///
        (function y = x, range(0 `m') lcolor(gs6) lpattern(dash)), ///
     xtitle("Personas de 18 a 59 años con alguna discapacidad, censo 2010 (%)") ///
     ytitle("Personas de 18 a 59 años que cobran solo una PNC, 2022 (%)") ///
@@ -99,13 +99,13 @@ tempname h
 tempfile coefs
 postfile `h' panel orden b lo hi using `coefs'
 local i = 0
-foreach m in lab_placebo lab lab_pre pres_2007_2011 pres_2011_2015 pres_2015_2019 ///
+foreach m in lab_placebo lab lab_pre pres_2003_2007 pres_2007_2011 pres_2011_2015 pres_2015_2019 ///
     pres_2019_2023 dip_2005_2009 dip_2009_2013 dip_2013_2017 dip_2017_2021 {
     local ++i
     if `i' <= 3      local panel = 1
-    else if `i' <= 7 local panel = 2
+    else if `i' <= 8 local panel = 2
     else             local panel = 3
-    local orden = cond(`panel' == 1, `i', cond(`panel' == 2, `i' - 3, `i' - 7))
+    local orden = cond(`panel' == 1, `i', cond(`panel' == 2, `i' - 3, `i' - 8))
     estimates restore `m'
     local t = invttail(e(df_r), 0.025)
     post `h' (`panel') (`orden') (_b[d_pnc]) (_b[d_pnc] - `t'*_se[d_pnc]) (_b[d_pnc] + `t'*_se[d_pnc])
@@ -118,7 +118,7 @@ twoway (rcap lo hi orden, lcolor(navy)) (scatter b orden, mcolor(navy)) if panel
     xtitle("") ytitle("Coeficiente de PNC e IC 95%") name(gA, replace)
 twoway (rcap lo hi orden, lcolor(maroon)) (scatter b orden, mcolor(maroon)) if panel == 2, ///
     yline(0, lcolor(gs8)) legend(off) title("B. FdT: presidente", size(medium) position(11)) ///
-    xlabel(1 "2007-11" 2 "2011-15" 3 "2015-19" 4 "2019-23", labsize(small)) xscale(range(0.5 4.5)) ///
+    xlabel(1 "2003-07" 2 "2007-11" 3 "2011-15" 4 "2015-19" 5 "2019-23", labsize(small)) xscale(range(0.5 5.5)) ///
     xtitle("") ytitle("") name(gB, replace)
 twoway (rcap lo hi orden, lcolor(dkgreen)) (scatter b orden, mcolor(dkgreen)) if panel == 3, ///
     yline(0, lcolor(gs8)) legend(off) title("C. FdT: diputados", size(medium) position(11)) ///
