@@ -1,0 +1,85 @@
+"""Figuras 3 a 6 del informe con la especificación principal (controles elegidos por doble selección).
+fig3: empleo registrado 2010-22 y cambio de PNC (residuos de efectos fijos de provincia y controles elegidos).
+fig4: voto a diputados 2009-13 y crecimiento de PNC del período (ídem).
+fig5: coeficientes e intervalos del 95% (empleo; presidente; diputados).
+fig6: gobernador, estadístico t de cada provincia y elección (modelo con controles elegidos).
+"""
+import numpy as np, pandas as pd
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from scipy import stats
+s61 = open("src/61_stock_crecimiento_voto.py").read().split("R = []")[0]
+ns = {}; exec(s61, ns)
+doble_seleccion, PA, B, BASE = ns["doble_seleccion"], ns["PA"], ns["B"], ns["BASE"]
+NAVY, MAR, GR = "#1a476f", "#90353b", "#55752f"
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.grid": True, "grid.color": "#dddddd", "grid.linewidth": 0.6, "axes.axisbelow": True})
+O = "figuras/"
+
+def residuo(d, v, xs, w, fe="prov"):
+    X = np.column_stack([np.ones(len(d))] + [d[c] for c in xs] + [(d[fe] == p).astype(float) for p in sorted(d[fe].unique())[1:]])
+    sw = np.sqrt(d[w].values)
+    b = np.linalg.lstsq(X * sw[:, None], d[v].values * sw, rcond=None)[0]
+    return d[v].values - X @ b
+
+def binscatter(d, y, x, cand, w, fname, xlab, ylab, b):
+    d = d.dropna(subset=[y, x, w] + cand).copy()
+    d, sel = doble_seleccion(d, y, [x], cand, w, "prov")
+    d["ry"] = residuo(d, y, sel, w); d["rx"] = residuo(d, x, sel, w)
+    o = d.sort_values("rx"); cw = o[w].cumsum() / o[w].sum(); o["bin"] = np.minimum(np.ceil(cw * 20), 20)
+    g = o.groupby("bin").apply(lambda z: pd.Series({"rx": np.average(z.rx, weights=z[w]), "ry": np.average(z.ry, weights=z[w])}))
+    fig, ax = plt.subplots(figsize=(6.2, 4.2)); ax.scatter(g.rx, g.ry, s=34, color=NAVY, zorder=3)
+    xx = np.linspace(g.rx.min(), g.rx.max(), 50); ax.plot(xx, b * xx, color=MAR, lw=1.6)
+    ax.axhline(0, color="#999", lw=0.7); ax.axvline(0, color="#999", lw=0.7)
+    ax.set_xlabel(xlab); ax.set_ylabel(ylab)
+    ax.text(0.02, 0.95, f"Pendiente = {b:.2f}".replace(".", ","), transform=ax.transAxes, va="top", color=MAR)
+    fig.tight_layout(); fig.savefig(O + fname, dpi=200); plt.close()
+
+R = pd.read_csv("data/resultados_especificacion_principal.csv")
+E = pd.read_csv("data/resultados_empleo_controles_seleccionados.csv")
+b_emp = float(E.loc[E.analisis == "1. Principal 2010-2022", "b"].iloc[0])
+b_dip = float(R.loc[R.regresor == "diputados 2009-2013", "b"].iloc[0])
+B["log_pob"] = np.log(B.pob_2010)
+binscatter(B, "d_formal", "d_pnc", BASE, "pob_2010", "fig3_empleo.png",
+           "Cambio de PNC 2010-2022 (residuo, pp)", "Cambio del empleo registrado 2010-2022\n(residuo, pp)", b_emp)
+d = B.assign(y=B.dip_k_2013 - B.dip_k_2009, base=B.dip_k_2009, crec=B.dpto.map(PA[2013] - PA[2009]), w=B.positivos_2011)
+binscatter(d, "y", "crec", [c for c in BASE if c != "pnc_2010"] + ["base"], "w", "fig4_voto.png",
+           "Crecimiento de PNC 2009-2013 (residuo, pp)", "Cambio del voto al FdT a diputados 2009-2013\n(residuo, pp)", b_dip)
+
+# ---- fig5: coeficientes
+def ic(r):
+    g = r.G - 1
+    return r.b, r.b - stats.t.ppf(0.975, g) * r.se, r.b + stats.t.ppf(0.975, g) * r.se
+fig, axs = plt.subplots(1, 3, figsize=(9.8, 4.0), gridspec_kw={"width_ratios": [4, 5, 4]})
+def panel(ax, filas, titulo):
+    for i, (lab, r, col) in enumerate(filas):
+        b, lo, hi = ic(r); ax.plot([lo, hi], [i, i], color=col, lw=1.6); ax.plot(b, i, "o", color=col, ms=5)
+    ax.axvline(0, color="#777", lw=0.8); ax.set_yticks(range(len(filas))); ax.set_yticklabels([f[0] for f in filas], fontsize=8)
+    ax.invert_yaxis(); ax.set_title(titulo, fontsize=9.5, loc="left"); ax.grid(axis="y", visible=False)
+e = {k: E[E.analisis.str.startswith(k)].iloc[0] for k in ["1.", "2.", "3.", "4.", "5.", "6."]}
+panel(axs[0], [("Principal 2010-22", e["1."], NAVY), ("Placebo 2001-10", e["2."], "#888"), ("Con tendencia previa", e["3."], NAVY),
+               ("Todos los pensionados", e["4."], NAVY), ("Con Bartik", e["5."], NAVY), ("Pensiones a menores", e["6."], NAVY)],
+      "A. Empleo registrado")
+pr = [(f"{a0}-{a1}", R[R.regresor == f"presidente {a0}-{a1}"].iloc[0], "#888" if a0 == 2003 else NAVY)
+      for a0, a1 in [(2003, 2007), (2007, 2011), (2011, 2015), (2015, 2019), (2019, 2023)]]
+panel(axs[1], [("Presidente " + l, r, c) for l, r, c in pr], "B. Voto presidencial al FdT")
+dp = [(f"{a0}-{a1}", R[R.regresor == f"diputados {a0}-{a1}"].iloc[0], NAVY) for a0, a1 in [(2005, 2009), (2009, 2013), (2013, 2017), (2017, 2021)]]
+panel(axs[2], [("Diputados " + l, r, c) for l, r, c in dp], "C. Voto a diputados al FdT")
+for ax in axs: ax.set_xlabel("Coeficiente de PNC (pp)", fontsize=8.5)
+fig.tight_layout(); fig.savefig(O + "fig5_coeficientes.png", dpi=200); plt.close()
+
+# ---- fig6: gobernador por provincia y elección
+G = pd.read_csv("data/elecciones_provinciales/gobernador_por_eleccion.csv")
+G = G[(G.regresor == "crec") & G.modelo.str.startswith("B")].copy()
+G["t"] = G.b / G.se; G = G.sort_values(["pjfpv", "provincia", "a1"], ascending=[False, True, True]).reset_index(drop=True)
+fig, ax = plt.subplots(figsize=(6.6, 7.0))
+for i, r in G.iterrows():
+    ax.plot(r.t, i, "o", color=NAVY if r.pjfpv else "#999999", ms=5)
+ax.axvline(0, color="#777", lw=0.8)
+for v in (-1.96, 1.96): ax.axvline(v, color="#bbb", lw=0.8, ls="--")
+ax.set_yticks(range(len(G))); ax.set_yticklabels([f"{r.provincia} {r.a1}" for _, r in G.iterrows()], fontsize=7.5)
+ax.invert_yaxis(); ax.grid(axis="y", visible=False); ax.set_xlim(-4, 4)
+ax.set_xlabel("Estadístico t del crecimiento de PNC (controles elegidos)")
+ax.plot([], [], "o", color=NAVY, label="Gobernador PJ-FpV"); ax.plot([], [], "o", color="#999999", label="Otros")
+ax.legend(frameon=False, loc="lower right", fontsize=8)
+fig.tight_layout(); fig.savefig(O + "fig6_gobernador.png", dpi=200); plt.close()
+print("ok", b_emp, b_dip, len(G))

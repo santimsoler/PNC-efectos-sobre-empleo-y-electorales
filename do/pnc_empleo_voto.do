@@ -195,8 +195,9 @@ modelo pnc_2022, trat(z_nbi01) otros(z_disc_2010) cand($CQ1n) w(pob_2010) nombre
 *      +0,18 (wild 0,21) y NBI +0,33 (wild 0,31): ninguna es significativa; sin
 *      controles, NBI +1,17 (wild 0,002) y discapacidad +0,11 (wild 0,36). Nivel
 *      de 2022: discapacidad +1,60 (wild < 0,001) y NBI +0,26 (wild 0,56). El
-*      aumento depende mucho del nivel de partida (mas pensiones en 2010, menos
-*      aumento) y discapacidad y NBI estan muy correlacionadas (0,75).
+*      aumento depende del nivel de partida (+0,33 por punto de PNC de 2010,
+*      p = 0,001: donde habia mas pensiones en 2010 siguieron creciendo mas) y
+*      discapacidad y NBI estan muy correlacionadas (0,75).
 
 * P2b. Elegibles segun la ley en 2010 (discapacidad, sin pension ni empleo
 *      registrado) y PNC de 2010
