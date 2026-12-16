@@ -3,9 +3,12 @@
 * Desarrollo Economico Aplicado - Trabajo individual - Pablo Santiago Martinez Soler
 *
 * Integra los censos 2001, 2010 y 2022, los controles de 2001, la discapacidad,
-* los pensionados por edad y los votos, y guarda dos bases que usa el dofile de
+* los pensionados por edad y los votos, y guarda tres bases que usa el dofile de
 * modelos (pnc_empleo_voto.do):
 *   data/base_analisis.dta  una fila por departamento (505 departamentos)
+*   data/base_modelos.dta   base_analisis + PNC por departamento y anio, crecimiento
+*                           entre elecciones, shock de demanda censal (Bartik) y
+*                           empleo registrado por nivel educativo (seccion 3)
 *   data/regiones.dta       seis regiones: discapacidad (INDEC 2002-03 y 2018),
 *                           certificado (2018) y PNC (2006, 2010 y 2022)
 * Las dos bases ya estan en el repositorio; este dofile solo hace falta para
@@ -22,6 +25,12 @@
 *   pnc_invalidez_provincias_2006.dta (Cuenta de Inversion 2006)
 *   votos_presidente_dpto_2003.dta, votos_presidente_dpto_2007_2023.dta,
 *   votos_diputados_dpto_2005_2017.dta, votos_diputados_dpto_2021.dta
+*
+*   pnc_departamento_anual.csv (PNC por departamento y anio, src/57: serie anual
+*     provincial de la ejecucion presupuestaria, src/52, y censos)
+*   censo/bartik_dpto.csv (src/54) y censo/censo_educ_dpto.csv (microdatos censales)
+* data/panel_gobernador.dta (departamento x eleccion a gobernador, voto a la lista
+* alineada con el FpV/FdT; resultados de Datina, CC BY 4.0) lo arma src/66_base_modelos.py.
 *
 * Uso: desde la carpeta raiz del repositorio, do do/00_construir_bases.do
 * ==============================================================================
@@ -173,3 +182,75 @@ label var pnc_2006 "PNC por invalidez 2006 cada 100 habitantes (registro)"
 label var pnc_2010 "PNC 18-59 2010 (censo, %)"
 label var pnc_2022 "PNC 18-59 2022 (censo, %)"
 save "$datos/regiones.dta", replace
+
+* ------------------------------------------------------------------------------
+* 3. Base de modelos: base_analisis + PNC anual, Bartik y educacion
+* ------------------------------------------------------------------------------
+use "$datos/base_analisis.dta", clear
+gen log_pob = ln(pob_2010)
+gen d_men   = d617                                        // PNC de menores (6-17), cambio 2010-2022
+
+* PNC por departamento y anio (aproximacion con la serie provincial anual)
+preserve
+import delimited "$datos/pnc_departamento_anual.csv", clear
+reshape wide pnc, i(dpto) j(anio)
+foreach a of numlist 2003/2023 {
+    rename pnc`a' pa_`a'
+}
+tempfile pa
+save `pa'
+restore
+merge 1:1 dpto using `pa', keep(master match) nogen
+foreach par in 2003_2007 2007_2011 2011_2015 2015_2019 2019_2023 2005_2009 2009_2013 2013_2017 2017_2021 {
+    local a0 = substr("`par'", 1, 4)
+    local a1 = substr("`par'", 6, 4)
+    gen g_`par' = pa_`a1' - pa_`a0'                       // crecimiento de PNC entre elecciones
+}
+
+* Shock de demanda censal (Bartik): composicion sectorial de 2010 x crecimiento nacional del sector 2010-2022
+preserve
+import delimited "$datos/censo/bartik_dpto.csv", clear
+keep dpto bart_formal_pp bart_ocup_pp
+tempfile bt
+save `bt'
+restore
+merge 1:1 dpto using `bt', keep(master match) nogen
+
+* Empleo registrado por nivel educativo (poblacion de 18-64 de cada grupo)
+preserve
+import delimited "$datos/censo/censo_educ_dpto.csv", clear
+replace dpto = 2000 if floor(dpto/1000) == 2
+gen str5 grupo = ""
+replace grupo = "baja"  if anio == 2010 & inlist(mni, 1, 2, 3, 5)     // hasta secundario incompleto
+replace grupo = "media" if anio == 2010 & inlist(mni, 4, 6, 7, 9)
+replace grupo = "univ"  if anio == 2010 & mni == 8
+replace grupo = "baja"  if anio == 2022 & inlist(mni, 1, 2, 3, 4)
+replace grupo = "media" if anio == 2022 & inlist(mni, 5, 6, 7, 8)
+replace grupo = "univ"  if anio == 2022 & inlist(mni, 9, 10, 11)
+drop if grupo == ""
+collapse (sum) pob18_64 ocup18_64 formal18_64, by(dpto anio grupo)
+gen fp = 100 * formal18_64 / pob18_64                      // empleo registrado / poblacion del grupo
+gen fo = 100 * formal18_64 / ocup18_64                     // empleo registrado / ocupados del grupo
+gen n  = pob18_64
+gen str9 k = grupo + string(anio)
+keep dpto k fp fo n
+reshape wide fp fo n, i(dpto) j(k) string
+foreach g in baja media univ {
+    foreach a in 2010 2022 {
+        rename fp`g'`a' fp_`g'_`a'
+        rename fo`g'`a' fo_`g'_`a'
+        rename n`g'`a'  n_`g'_`a'
+    }
+}
+tempfile ed
+save `ed'
+restore
+merge 1:1 dpto using `ed', keep(master match) nogen
+foreach g in baja media univ {
+    gen d_fp_`g' = fp_`g'_2022 - fp_`g'_2010
+    gen d_fo_`g' = fo_`g'_2022 - fo_`g'_2010
+}
+gen brecha_fp = d_fp_baja - d_fp_univ                      // baja educacion - universitarios
+gen brecha_fo = d_fo_baja - d_fo_univ
+compress
+save "$datos/base_modelos.dta", replace
