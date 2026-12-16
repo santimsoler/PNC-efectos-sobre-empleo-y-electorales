@@ -1,0 +1,17 @@
+prov,provincia,a0,a1,candidato_oficialista,repite,ambiguo,gano_fpv,nota
+6,Buenos Aires,2003,2007,Daniel Scioli,0,0,1,Sola desistio de la reeleccion; Scioli candidato nuevo
+6,Buenos Aires,2007,2011,Daniel Scioli,1,0,1,Reeleccion del gobernador en ejercicio
+6,Buenos Aires,2011,2015,Anibal Fernandez,0,0,0,Scioli candidato presidencial; Fernandez pierde con Vidal
+22,Chaco,2011,2015,Domingo Peppo,0,0,1,Capitanich sin reeleccion; Peppo era su delfin
+30,Entre Rios,2011,2015,Gustavo Bordet,0,0,1,Urribarri sin reeleccion (clausula constitucional)
+38,Jujuy,2003,2007,Walter Barrionuevo,0,0,1,Era vice de Fellner; Fellner no pudo reformar la constitucion
+38,Jujuy,2007,2011,Eduardo Fellner,0,1,1,Vuelve Fellner (gobernador 1998-2007); el gobernador en ejercicio era Barrionuevo
+38,Jujuy,2011,2015,Eduardo Fellner,1,0,0,Gobernador en ejercicio busca la reeleccion y pierde con Morales
+42,La Pampa,2007,2011,Oscar Jorge,1,0,1,Gobernador en ejercicio; reemplazo a Verna como candidato en julio de 2011
+50,Mendoza,2007,2011,Francisco Perez,0,0,1,Jaque sin reeleccion (Mendoza no la permite); Perez era su ministro
+50,Mendoza,2011,2015,Adolfo Bermejo,0,0,0,Perez sin reeleccion; pierde con Cornejo
+66,Salta,2011,2015,Juan Manuel Urtubey,1,0,1,Tercer mandato consecutivo
+70,San Juan,2003,2007,Jose Luis Gioja,1,0,1,Reeleccion
+70,San Juan,2007,2011,Jose Luis Gioja,1,0,1,Segunda reeleccion habilitada por consulta popular
+90,Tucuman,2003,2007,Jose Alperovich,1,0,1,Reeleccion
+90,Tucuman,2007,2015,Juan Manzur,0,0,1,Alperovich sin reeleccion; intervalo de 8 anios porque falta 2011 en Datina

@@ -84,6 +84,8 @@ merge 1:1 dpto using "$datos/votos_presidente_dpto_2003.dta", keep(master match)
 gen prov      = floor(dpto/1000)
 gen disc_2010 = 100 * disc18_59 / pob18_59_10             // con alguna discapacidad, 18-59
 gen elig_2010 = 100 * disc_elig18_59 / pob18_59_10        // ademas sin pension ni empleo registrado
+gen dif_sinpen = 100 * disc_sinpen18_59 / pob18_59_10     // con alguna dificultad y sin jubilacion ni pension
+* disc_2010 incluye a los pensionados de 2010 (declaran la dificultad): para la P1 se usa dif_sinpen
 gen nbi01     = 100 * pob01_nbi / pob01_nbi_dato          // personas en hogares con NBI
 gen edu01     = 100 * edu_sec25_59 / pob25_59             // secundario completo o mas, 25-59
 gen agro01    = 100 * ocup_agro / ocup18_64               // ocupados en el sector agropecuario
@@ -118,7 +120,7 @@ gen gap       = ratio - r617
 label var ratio "Pensionados 2022 / personas con discapacidad 2010 (18-59)"
 label var r617  "Pensionados 2022 / personas con discapacidad 2010 (6-17)"
 
-keep dpto prov pnc_* pnct_* formal_* pob_2010 disc_2010 elig_2010 nbi01 edu01 agro01 ///
+keep dpto prov pnc_* pnct_* formal_* pob_2010 disc_2010 elig_2010 dif_sinpen nbi01 edu01 agro01 ///
     pub01 rural01 d_pnc d_pnct d_formal pre_formal voto_k_* positivos_2003 positivos_2011 ///
     dip_k_* dk_* dd_* ratio ratio_elig pnc617_10 pnc617_22 disc617 d617 r617 gap pob6_17_2010
 compress

@@ -6,6 +6,7 @@ base_modelos.dta = base_analisis.dta + variables que usa la especificación prin
   bart_*_pp      shock de demanda censal (Bartik, src/54)
   fp_*, fo_*, d_fp_*, d_fo_*, brecha_*   empleo registrado por nivel educativo (censos 2010 y 2022)
   log_pob        logaritmo de la población de 18-64 de 2010
+  dif_sinpen     % de 18-59 con alguna dificultad y sin jubilación ni pensión (censo 2010)
 Es el mismo armado que hace do/00_construir_bases.do (sección 3), para quien no vuelva a correr el dofile.
 panel_gobernador.dta: una fila por departamento, provincia y elección a gobernador (consecutiva), con el voto a la
 lista alineada con el FpV/FdT, el crecimiento de PNC del intervalo y el stock inicial.
@@ -34,6 +35,10 @@ for k in ["baja", "media", "univ"]:
 B["brecha_fp"] = B.d_fp_baja - B.d_fp_univ
 B["brecha_fo"] = B.d_fo_baja - B.d_fo_univ
 B["d_men"] = B["d617"]
+if "dif_sinpen" not in B:   # con alguna dificultad y sin jubilación ni pensión, 18-59 (2010); ver src/71
+    D = pd.read_stata("data/discapacidad_dpto.dta"); D["dpto"] = D.dpto.astype(int)
+    D["dif_sinpen"] = 100 * D.disc_sinpen18_59 / D.pob18_59_10
+    B["dpto"] = B.dpto.astype(int); B = B.merge(D[["dpto", "dif_sinpen"]], on="dpto", how="left")
 B.to_stata("data/base_modelos.dta", write_index=False, version=118)
 print("base_modelos:", B.shape)
 

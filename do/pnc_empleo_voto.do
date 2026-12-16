@@ -2,8 +2,8 @@
 * Desarrollo Economico Aplicado - Trabajo individual
 * Pablo Santiago Martinez Soler
 *
-* Preguntas: ¿las pensiones no contributivas (PNC) por invalidez crecieron donde
-* habia mas discapacidad o donde habia mas pobreza? ¿Como se asocia su expansion
+* Preguntas: ¿las pensiones no contributivas (PNC) por invalidez son mas altas y
+* crecieron mas donde habia mas personas con dificultades o mas pobreza? ¿Como se asocia su expansion
 * con el empleo registrado y con el voto al Frente para la Victoria, el Frente de
 * Todos y Union por la Patria (en adelante, FdT)?
 *
@@ -22,16 +22,15 @@
 *
 * Estructura (tres etapas):
 *   Etapa 1. Base de analisis y crecimiento de las PNC.
-*   Etapa 2. P1: ¿las PNC siguieron a la discapacidad o a la pobreza?
+*   Etapa 2. P1: ¿las PNC siguieron a las dificultades o a la pobreza?
 *   Etapa 3. P2: empleo registrado; P3: voto (nacional y gobernador); robustez.
 *
 * Bases (carpeta data/; se construyen con do/00_construir_bases.do):
 *   base_modelos.dta      una fila por departamento (base_analisis + PNC anual,
 *                         Bartik, educacion; ver 00_construir_bases.do, seccion 3)
 *   panel_gobernador.dta  departamento x eleccion a gobernador
-*   regiones.dta          discapacidad y PNC por region
 * Requiere: boottest (ssc install boottest) y lassopack (ssc install lassopack).
-* Los numeros R# son los de Python (src/65, src/64, src/62), con la misma
+* Los numeros R# son los de Python (src/71, src/65, src/64, src/62), con la misma
 * penalidad; Stata puede elegir algun control distinto y mover algo el coeficiente.
 *
 * Uso: desde la carpeta raiz del repositorio, do do/pnc_empleo_voto.do
@@ -162,75 +161,51 @@ summarize pnc_2010 pnc_2022 d_pnc [aw = pob_2010]
 *     percentiles 10 y 90 de los departamentos.
 
 * ------------------------------------------------------------------------------
-* ETAPA 2. ¿Siguieron las PNC a la discapacidad o a la pobreza?
+* ETAPA 2. ¿Siguieron las PNC a las dificultades o a la pobreza?
 * ------------------------------------------------------------------------------
-* P2a. Discapacidad (2010) y pobreza (NBI 2001), por separado y juntas
-reg d_pnc disc_2010 i.prov [aw = pob_2010], vce(cluster prov)
-reg d_pnc nbi01 i.prov [aw = pob_2010], vce(cluster prov)
-reg d_pnc disc_2010 nbi01 i.prov [aw = pob_2010], vce(cluster prov)
-estimates store pnc_ambas
-* R2a. Por separado importan las dos (+0,24 y +0,10). Juntas, la discapacidad
-*      deja de importar (+0,03; p = 0,41) y la pobreza sigue (+0,09; p = 0,010).
-
-* P2a'. Especificacion principal: discapacidad y NBI en desvios estandar, controles
-*      elegidos por el algoritmo, con las dos como variables de interes
-foreach v in disc_2010 nbi01 {
+* El censo 2010 pregunta por ALGUNA dificultad o limitacion permanente (ver aun
+* con anteojos, oir, caminar, entender): no es la incapacidad del 76% que exige
+* la pension. Ademas, quienes ya cobraban la PNC en 2010 declaran la dificultad,
+* de modo que disc_2010 contiene a los propios pensionados (y la PNC de 2022
+* depende mucho de la de 2010). Por eso se usa dif_sinpen: con alguna dificultad
+* y sin jubilacion ni pension. Dificultades y pobreza en desvios estandar.
+foreach v in dif_sinpen disc_2010 nbi01 {
     quietly summarize `v'
     gen z_`v' = (`v' - r(mean)) / r(sd)
 }
-global CQ1 ""
-foreach v in edu01 agro01 pub01 rural01 formal_2001 log_pob pnc_2010 {
-    global CQ1 "$CQ1 `v' sq_`v'"
-}
-modelo d_pnc, trat(z_disc_2010) otros(z_nbi01) cand($CQ1) w(pob_2010) nombre(q1_crec_d)
-modelo d_pnc, trat(z_nbi01) otros(z_disc_2010) cand($CQ1) w(pob_2010) nombre(q1_crec_n)
-* Nivel de PNC en 2022 (sin la PNC de 2010 entre los candidatos)
 global CQ1n ""
 foreach v in edu01 agro01 pub01 rural01 formal_2001 log_pob {
     global CQ1n "$CQ1n `v' sq_`v'"
 }
-modelo pnc_2022, trat(z_disc_2010) otros(z_nbi01) cand($CQ1n) w(pob_2010) nombre(q1_niv_d)
-modelo pnc_2022, trat(z_nbi01) otros(z_disc_2010) cand($CQ1n) w(pob_2010) nombre(q1_niv_n)
-* R2a'. Aumento 2010-22 (puntos por desvio): con los controles elegidos, discapacidad
-*      +0,18 (wild 0,21) y NBI +0,33 (wild 0,31): ninguna es significativa; sin
-*      controles, NBI +1,17 (wild 0,002) y discapacidad +0,11 (wild 0,36). Nivel
-*      de 2022: discapacidad +1,60 (wild < 0,001) y NBI +0,26 (wild 0,56). El
-*      aumento depende del nivel de partida (+0,33 por punto de PNC de 2010,
-*      p = 0,001: donde habia mas pensiones en 2010 siguieron creciendo mas) y
-*      discapacidad y NBI estan muy correlacionadas (0,75).
+global CQ1 "$CQ1n pnc_2010 sq_pnc_2010"
 
-* P2b. Elegibles segun la ley en 2010 (discapacidad, sin pension ni empleo
-*      registrado) y PNC de 2010
-reg d_pnc elig_2010 nbi01 pnc_2010 i.prov [aw = pob_2010], vce(cluster prov)
-estimates store pnc_elig
-* R2b. Elegibles -0,15 (p = 0,001); pobreza +0,08 (p = 0,001).
+* P2a. Nivel de PNC en 2022: controles elegidos (principal) y controles fijos
+modelo pnc_2022, trat(z_dif_sinpen) otros(z_nbi01) cand($CQ1n) w(pob_2010) nombre(q1_niv_d)
+modelo pnc_2022, trat(z_nbi01) otros(z_dif_sinpen) cand($CQ1n) w(pob_2010) nombre(q1_niv_n)
+reg pnc_2022 z_dif_sinpen z_nbi01 edu01 agro01 pub01 rural01 formal_2001 log_pob i.prov [aw = pob_2010], vce(cluster prov)
+estimates store q1_niv_fijos
+* R2a. Controles elegidos: dificultades +0,12 (wild 0,59), pobreza +0,47 (wild
+*      0,37). Controles fijos: dificultades +0,04 (0,90), pobreza +1,23 (0,004).
 
-* P2c. ¿Hay departamentos con mas pensionados que personas con discapacidad?
-count if ratio_elig > 1 & !missing(ratio_elig)
-list dpto pnc_2022 disc_2010 ratio nbi01 if ratio > 1 & !missing(ratio), noobs
-* R2c. En 249 departamentos los pensionados de 2022 superan a los elegibles de
-*      2010; en 14, a todas las personas de 18 a 59 con alguna discapacidad.
+* P2b. Aumento 2010-2022
+modelo d_pnc, trat(z_dif_sinpen) otros(z_nbi01) cand($CQ1) w(pob_2010) nombre(q1_crec_d)
+modelo d_pnc, trat(z_nbi01) otros(z_dif_sinpen) cand($CQ1) w(pob_2010) nombre(q1_crec_n)
+reg d_pnc z_dif_sinpen z_nbi01 edu01 agro01 pub01 rural01 formal_2001 log_pob pnc_2010 i.prov [aw = pob_2010], vce(cluster prov)
+estimates store q1_crec_fijos
+* R2b. Controles elegidos: dificultades +0,10 (wild 0,59), pobreza +0,46 (wild
+*      0,059). Controles fijos: dificultades +0,20 (0,32), pobreza +0,68 (0,003).
+*      La pobreza es positiva en todas las especificaciones; con los controles
+*      elegidos pierde significatividad porque el algoritmo elige el empleo
+*      registrado de 2001, otra cara de la pobreza.
 
-* P2d. Los menores (6 a 17) como comparacion
-reg d617 disc617 nbi01 i.prov [aw = pob6_17_2010], vce(cluster prov)
-estimates store pnc_menores
-xtile tnbi = nbi01, nq(3)
-tabstat ratio [aw = pob_2010], by(tnbi) stat(mean)
-tabstat r617 [aw = pob6_17_2010], by(tnbi) stat(mean)
-reg gap nbi01 i.prov [aw = pob_2010], vce(cluster prov)
-* R2d. Menores: el aumento sigue a la pobreza (+0,020; p = 0,002), con una
-*      magnitud chica. Pensionados por persona con discapacidad, de menor a
-*      mayor pobreza: adultos 0,30 / 0,37 / 0,61; menores 0,47 / 0,51 / 0,52.
-*      Dentro de provincia la brecha no es significativa (p = 0,15).
+* P2c. ¿Por que no la medida original? Con disc_2010 el nivel parece seguir a
+*      las dificultades: es el efecto de los pensionados dentro de la medida
+modelo pnc_2022, trat(z_disc_2010) otros(z_nbi01) cand($CQ1n) w(pob_2010) nombre(q1_niv_orig) noboot
+* R2c. disc_2010 +1,60, pobreza +0,26.
 
-* P2e. Discapacidad y PNC por region
-preserve
-use "$datos/regiones.dta", clear
-list, noobs sep(0)
-restore
-* R2e. Discapacidad pareja entre regiones en 2002-03 y 2018; PNC 2006 de 0,25
-*      (GBA) a 0,85 (Noreste) cada 100 habitantes. Descriptivo: seis regiones.
-
+* P2d. ¿Hay departamentos con mas pensionados que personas con dificultades?
+count if ratio > 1 & !missing(ratio)
+* R2d. 14 departamentos (rurales del norte, ~40% de NBI).
 
 * ------------------------------------------------------------------------------
 * ETAPA 3. P2: empleo registrado. P3: voto. Robustez
@@ -252,6 +227,9 @@ end
 cands $BASE
 modelo d_formal, trat(d_pnc) cand(`r(l)') w(pob_2010) nombre(emp_principal)
 * R3a. Principal: -1,42 (p = 0,004; wild 0,001).
+cands nbi01 edu01 agro01 pub01 rural01 formal_2001 formal_2010 pnc_2010 dif_sinpen log_pob
+modelo d_formal, trat(d_pnc) cand(`r(l)') w(pob_2010) nombre(emp_difsinpen)
+* R3a'. Con las dificultades sin pension entre los candidatos: -1,43 (wild 0,002).
 
 cands nbi01 edu01 agro01 pub01 rural01 formal_2001 disc_2010 log_pob     // sin variables de 2010
 modelo pre_formal, trat(d_pnc) cand(`r(l)') w(pob_2010) nombre(emp_placebo)
@@ -423,13 +401,11 @@ restore
 *     +0,79 / +0,67 / +0,72 / +0,28. Diputados 2009-13: +1,52 / +1,67 / +1,49 / +1,16.
 
 * ---- Tablas resumen
-estimates table q1_crec_d q1_crec_n q1_niv_d q1_niv_n, keep(z_disc_2010 z_nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
-estimates table emp_principal emp_placebo emp_tendencia emp_todos emp_bartik emp_menores ///
+estimates table q1_niv_d q1_niv_n q1_niv_fijos q1_crec_d q1_crec_n q1_crec_fijos, keep(z_dif_sinpen z_nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
+estimates table emp_principal emp_difsinpen emp_placebo emp_tendencia emp_todos emp_bartik emp_menores ///
     emp_baja emp_media emp_univ emp_brecha_p emp_brecha_o, keep(d_pnc d_pnct d_men) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table pres_2003_2007 pres_2007_2011 pres_2011_2015 pres_2015_2019 pres_2019_2023 ///
     dip_2005_2009 dip_2009_2013 dip_2013_2017 dip_2017_2021, ///
     keep(g_2003_2007 g_2007_2011 g_2011_2015 g_2015_2019 g_2019_2023 g_2005_2009 g_2009_2013 g_2013_2017 g_2017_2021) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
-estimates table pnc_ambas pnc_elig, keep(disc_2010 elig_2010 nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
-estimates table pnc_menores, keep(disc617 nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table r_lab r_lab_placebo r_lab_pre r_pres r_dip, keep(d_pnc) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 log close

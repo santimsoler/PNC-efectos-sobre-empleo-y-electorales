@@ -8,7 +8,7 @@ Lic. Santiago Martínez Soler · Desarrollo Económico Aplicado · Maestría en 
 
 Las pensiones no contributivas (PNC) por invalidez laboral exigen una incapacidad total y permanente (66% o más de la capacidad laboral) y no tener ingresos suficientes, y son incompatibles con un empleo registrado. Desde mediados de los 2000 se multiplicaron y se concentraron en el norte del país. Hay tres críticas habituales a esa expansión:
 
-1. **Reparto:** se habrían otorgado más por la situación social que por la discapacidad.
+1. **Reparto:** se habrían otorgado más por la situación social que por la incapacidad, que es el requisito legal.
 2. **Trabajo:** desalentarían el empleo registrado.
 3. **Voto:** habrían servido para ganar votos.
 
@@ -25,14 +25,15 @@ Las pensiones no contributivas (PNC) por invalidez laboral exigen una incapacida
 
 ## Resultados
 
-**1. Reparto: el nivel de pensiones sigue a la discapacidad; el aumento 2010-2022 reprodujo el punto de partida.** Coeficientes por desvío estándar (p de wild bootstrap), con las dos variables juntas y controles elegidos por el algoritmo:
+**1. Reparto: las pensiones siguen a la pobreza, no a las personas con dificultades.** El censo 2010 pregunta por *alguna* dificultad o limitación permanente (no por la incapacidad del 76% que exige la pensión), y quienes ya cobraban la pensión declaran la dificultad: la proporción total contiene a los propios pensionados. Por eso se usa la proporción de 18 a 59 años con alguna dificultad **y sin jubilación ni pensión** (`dif_sinpen`, `src/71`). Coeficientes por desvío estándar (p de wild bootstrap), con las dos variables juntas:
 
-| Pensiones no contributivas | Aumento 2010-22 (controles elegidos) | Aumento 2010-22 (sin controles) | Nivel 2022 (controles elegidos) |
-|---|---|---|---|
-| Discapacidad 2010 | +0,18 (0,209) | +0,11 (0,358) | +1,60 (< 0,001) |
-| Pobreza (NBI 2001) | +0,33 (0,306) | +1,17 (0,002) | +0,26 (0,558) |
+| Especificación | Nivel 2022: dificultades | Nivel 2022: pobreza | Aumento: dificultades | Aumento: pobreza |
+|---|---|---|---|---|
+| Controles elegidos (LASSO) | +0,12 (0,592) | +0,47 (0,373) | +0,10 (0,586) | +0,46 (0,059) |
+| Controles fijos de 2001 | +0,04 (0,896) | +1,23 (0,004) | +0,20 (0,320) | +0,68 (0,003) |
+| Sin controles | −0,77 (0,044) | +2,85 (< 0,001) | −0,37 (0,009) | +1,40 (< 0,001) |
 
-Sin controles, el aumento se asocia con la pobreza; con los controles elegidos, que incluyen el nivel de 2010 (+0,33 por punto, p = 0,001), con ninguna de las dos. En 249 de 505 departamentos los pensionados de 2022 superan a las personas con discapacidad que en 2010 no cobraban pensión ni tenían empleo registrado; en 14, a todas las personas de 18 a 59 años con alguna discapacidad declarada. Las encuestas de discapacidad de INDEC (2002-03 y 2018) muestran una discapacidad pareja entre regiones; en los menores de 6 a 17 años los pensionados por persona con discapacidad casi no cambian con la pobreza (0,47 a 0,52), mientras en los adultos se duplican (0,30 a 0,61).
+La pobreza es positiva en todas las especificaciones; con los controles elegidos pierde significatividad porque el algoritmo elige el empleo registrado de 2001, otra cara de la pobreza. Con la medida sin corregir, el nivel parecía seguir a las dificultades (+1,60): era el efecto de los pensionados dentro de la medida. En 14 departamentos los pensionados de 2022 superan a todas las personas de 18 a 59 años con alguna dificultad declarada en 2010.
 
 **2 y 3. Empleo registrado y voto** (controles elegidos por el algoritmo). FdT: Frente para la Victoria (2003-2015), Frente de Todos (2019 y 2021) y Unión por la Patria (2023). En el voto, la explicativa es el crecimiento de las PNC en el mismo período que cada elección.
 
@@ -76,7 +77,8 @@ Los complementos están en Python (requieren pandas, numpy, scipy y scikit-learn
 ```
 python src/48_ml_robustez.py                          # crecimiento no explicado y double machine learning
 python src/62_empleo_controles_seleccionados.py       # empleo: principal, placebo, Bartik, educacion
-python src/65_especificacion_principal.py             # reparto y voto nacional con controles elegidos
+python src/65_especificacion_principal.py             # voto nacional con controles elegidos
+python src/71_q1_dificultad_sin_pension.py           # reparto (dificultades sin pensionados y pobreza)
 python src/64_diagnostico_y_gobernador_por_eleccion.py  # gobernador por provincia y eleccion; diferencias con la especificacion anterior
 python src/63_voto_stock_crecimiento_completo.py      # stock y crecimiento (exploratorio)
 python src/68_construir_informe.py                    # informe en PDF desde el .md (pandoc y wkhtmltopdf)
@@ -134,6 +136,9 @@ src/
   62_empleo_controles_seleccionados.py  empleo con controles elegidos
   64_diagnostico_y_gobernador_por_eleccion.py  diferencias con la especificacion anterior; gobernador por eleccion
   65_especificacion_principal.py        reparto y voto nacional con controles elegidos
+  69_regularizadores_q1.py              reparto: LASSO, ridge y elastic net por validacion cruzada (exploratorio)
+  70_gobernador_repite_o_cambia.py      gobernador: ¿cambia la asociacion si cambia el candidato oficialista?
+  71_q1_dificultad_sin_pension.py       reparto con la medida de dificultades sin pensionados (principal)
   66_base_modelos.py, 67_figuras_principal.py, 68_construir_informe.py
 informe/
   PNC_empleo_y_voto.pdf

@@ -46,10 +46,10 @@ twoway (scatter pnc_2022 disc_2010 if tnbi_g == 1, mcolor(eltblue) msize(small))
        (scatter pnc_2022 disc_2010 if tnbi_g == 2, mcolor(ebblue) msize(small)) ///
        (scatter pnc_2022 disc_2010 if tnbi_g == 3, mcolor(maroon) msize(small)) ///
        (function y = x, range(0 `m') lcolor(gs6) lpattern(dash)), ///
-    xtitle("Personas de 18 a 59 años con alguna discapacidad, censo 2010 (%)") ///
+    xtitle("Personas de 18 a 59 años con alguna dificultad, censo 2010 (%)") ///
     ytitle("Personas de 18 a 59 años que cobran solo una PNC, 2022 (%)") ///
     legend(order(1 "Pobreza baja" 2 "Pobreza media" 3 "Pobreza alta" ///
-        4 "Tantos pensionados como personas con discapacidad") rows(2) size(small))
+        4 "Tantos pensionados como personas con alguna dificultad") rows(2) size(small))
 graph export "$raiz/figuras/fig2_pnc_discapacidad.png", replace width(2000)
 restore
 
