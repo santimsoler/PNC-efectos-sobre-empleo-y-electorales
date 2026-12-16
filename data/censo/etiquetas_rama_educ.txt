@@ -1,0 +1,63 @@
+
+===== 2010 actletra: sin archivo de etiquetas
+
+===== 2010 mni
+   mni                       mni_description
+0    1                               Inicial
+1    2                     Primario completo
+2    3                   Primario Incompleto
+3    4                   Secundario completo
+4    5                 Secundario incompleto
+5    6    Superior no universitario completo
+6    7  Superior no universitario incompleto
+7    8                Universtiario completo
+8    9              Universitario incompleto
+9   10                               MISSING
+10   0                         NOTAPPLICABLE
+
+===== 2022 letra
+   letra                                                                                                                                        letra_description
+0      1                                                                                                    A. Agricultura, Ganadería, Caza, Silvicultura Y Pesca
+1      2                                                                                                                       B. Explotación De Minas Y Canteras
+2      3                                                                                                                               C. Industria Manufacturera
+3      4                                                                                           D. Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado
+4      5                                                    E. Suministro De Agua; Cloacas; Gestión De Residuos, Recuperación De Materiales Y Saneamiento Publico
+5      6                                                                                                                                          F. Construcción
+6      7                                                              G. Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas
+7      8                                                                                                               H. Servicio De Transporte Y Almacenamiento
+8      9                                                                                                        I. Servicios De Alojamiento Y Servicios De Comida
+9     10                                                                                                                          J. Información Y Comunicaciones
+10    11                                                                                                      K. Intermediación Financiera Y Servicios De Seguros
+11    12                                                                                                                               L. Servicios Inmobiliarios
+12    13                                                                                                       M. Servicios Profesionales, Científicos Y Técnicos
+13    14                                                                                                      N. Actividades Administrativas Y Servicios De Apoyo
+14    15                                                                                        O. Administración Pública, Defensa Y Seguridad Social Obligatoria
+15    16                                                                                                                                             P. Enseñanza
+16    17                                                                                                                     Q. Salud Humana Y Servicios Sociales
+17    18                                                                                       R. Servicios Artísticos, Culturales, Deportivos Y De Esparcimiento
+18    19                                                                                                      S. Servicios De Asociaciones Y Servicios Personales
+19    20  T. Actividades De Los Hogares Como Empleadores De Personal Doméstico; Actividades De Los Hogares Como Productores De Bienes O Servicios Para Uso Propio
+20    21                                                                                              U. Servicios De Organizaciones Y Órganos Extraterritoriales
+21    22                                                                                                                                         V. Sin respuesta
+22    23                                                                                                               Z. Información insuficiente para codificar
+23     0                                                                                                                                                  MISSING
+24     0                                                                                                                                            NOTAPPLICABLE
+
+===== 2022 mni
+    mni           mni_description
+0     1           Sin instrucción
+1     2       Primario incompleto
+2     3         Primario completo
+3     4     Secundario incompleto
+4     5       Secundario completo
+5     6      Terciario incompleto
+6     7        Terciario completo
+7     8  Universitario incompleto
+8     9    Universitario completo
+9    10       Posgrado incompleto
+10   11         Posgrado completo
+11   99                  Ignorado
+12  100                   MISSING
+13    0             NOTAPPLICABLE
+14  100                   MISSING
+15    0             NOTAPPLICABLE
