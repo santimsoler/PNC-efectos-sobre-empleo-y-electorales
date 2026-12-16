@@ -100,7 +100,7 @@ tempfile coefs
 postfile `h' panel orden b lo hi using `coefs'
 local i = 0
 foreach m in lab_placebo lab lab_pre pres_2007_2011 pres_2011_2015 pres_2015_2019 ///
-    pres_2019_2023 dip_2005_2009 dip_2009_2013 dip_2013_2017 {
+    pres_2019_2023 dip_2005_2009 dip_2009_2013 dip_2013_2017 dip_2017_2021 {
     local ++i
     if `i' <= 3      local panel = 1
     else if `i' <= 7 local panel = 2
@@ -122,7 +122,7 @@ twoway (rcap lo hi orden, lcolor(maroon)) (scatter b orden, mcolor(maroon)) if p
     xtitle("") ytitle("") name(gB, replace)
 twoway (rcap lo hi orden, lcolor(dkgreen)) (scatter b orden, mcolor(dkgreen)) if panel == 3, ///
     yline(0, lcolor(gs8)) legend(off) title("C. FdT: diputados", size(medium) position(11)) ///
-    xlabel(1 "2005-09" 2 "2009-13" 3 "2013-17", labsize(small)) xscale(range(0.5 3.5)) ///
+    xlabel(1 "2005-09" 2 "2009-13" 3 "2013-17" 4 "2017-21", labsize(small)) xscale(range(0.5 4.5)) ///
     xtitle("") ytitle("") name(gC, replace)
 graph combine gA gB gC, rows(1) xsize(10) ysize(4)
 graph export "$raiz/figuras/fig5_coeficientes.png", replace width(2800)

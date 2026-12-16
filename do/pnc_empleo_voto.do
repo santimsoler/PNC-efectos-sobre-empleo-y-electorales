@@ -23,7 +23,8 @@
 *     2018, y certificado de discapacidad 2018; cifras publicadas)
 *   pnc_invalidez_provincias_2006.dta (Cuenta de Inversion 2006: PNC por
 *     invalidez por provincia, promedio anual)
-*   votos_presidente_dpto_2007_2023.dta, votos_diputados_dpto_2005_2017.dta
+*   votos_presidente_dpto_2007_2023.dta, votos_diputados_dpto_2005_2017.dta,
+*   votos_diputados_dpto_2021.dta
 *
 * Uso: abrir Stata en la carpeta raiz del repositorio y correr
 *   do do/pnc_empleo_voto.do
@@ -76,6 +77,7 @@ merge 1:1 dpto using `controles2001', keep(master match) nogen
 merge 1:1 dpto using `pnc_edades', keep(master match) nogen
 merge 1:1 dpto using "$datos/votos_presidente_dpto_2007_2023.dta", keep(master match) nogen
 merge 1:1 dpto using "$datos/votos_diputados_dpto_2005_2017.dta", keep(master match) nogen
+merge 1:1 dpto using "$datos/votos_diputados_dpto_2021.dta", keep(master match) nogen
 
 gen prov      = floor(dpto/1000)
 gen disc_2010 = 100 * disc18_59 / pob18_59_10             // con alguna discapacidad, 18-59
@@ -98,6 +100,7 @@ gen dk_2019_2023 = voto_k_2023 - voto_k_2019
 gen dd_2005_2009 = dip_k_2009 - dip_k_2005             // diputados nacionales
 gen dd_2009_2013 = dip_k_2013 - dip_k_2009
 gen dd_2013_2017 = dip_k_2017 - dip_k_2013
+gen dd_2017_2021 = dip_k_2021 - dip_k_2017
 label var d_pnc "Cambio PNC 2010-2022 (pp de la poblacion 18-59)"
 
 * P1. ¿Cuanto crecieron las PNC?
@@ -251,15 +254,15 @@ foreach p in 2007_2011 2011_2015 2015_2019 2019_2023 {
 *      2015-19 -0,20 (p = 0,40); 2019-23 +0,07 (p = 0,67).
 
 * P3c. Voto al FdT a diputados nacionales
-foreach p in 2005_2009 2009_2013 2013_2017 {
+foreach p in 2005_2009 2009_2013 2013_2017 2017_2021 {
     local a = substr("`p'", 1, 4)
     reg dd_`p' d_pnc dip_k_`a' pnc_2010 formal_2010 $C01 i.prov ///
         [aw = positivos_2011], vce(cluster prov)
     estimates store dip_`p'
 }
 * R3c. 2005-09 -0,03 (p = 0,94); 2009-13 +1,34 (p = 0,014);
-*      2013-17 -0,33 (p = 0,34). La asociacion aparece solo en los anios de
-*      mayor expansion.
+*      2013-17 -0,33 (p = 0,34); 2017-21 -0,06 (p = 0,87). La asociacion
+*      aparece solo en los anios de mayor expansion.
 
 * P3d. Robustez de los tres resultados principales: sin controles de 2001,
 *      solo NBI, NBI y educacion, y PNC contando a todos los pensionados
@@ -291,7 +294,7 @@ restore
 estimates table pnc_ambas pnc_elig, keep(disc_2010 elig_2010 nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table pnc_menores, keep(disc617 nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table lab lab_placebo lab_pre pres_2007_2011 pres_2011_2015 pres_2015_2019 ///
-    pres_2019_2023 dip_2005_2009 dip_2009_2013 dip_2013_2017, ///
+    pres_2019_2023 dip_2005_2009 dip_2009_2013 dip_2013_2017 dip_2017_2021, ///
     keep(d_pnc) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table r_base_lab r_nbi_lab r_nbiedu_lab r_todos_lab r_base_pres r_nbi_pres ///
     r_nbiedu_pres r_todos_pres r_base_dip r_nbi_dip r_nbiedu_dip r_todos_dip, ///

@@ -58,13 +58,14 @@ P = P.merge(dis[["dpto", "disc_2010", "elig_2010", "nbi01"]], on="dpto").merge(
     c1[["dpto", "edu01", "agro01", "pub01", "rural01"]], on="dpto")
 P = P.merge(pd.read_stata(os.path.join(D, "votos_presidente_dpto_2007_2023.dta")), on="dpto", how="left")
 P = P.merge(pd.read_stata(os.path.join(D, "votos_diputados_dpto_2005_2017.dta")), on="dpto", how="left")
+P = P.merge(pd.read_stata(os.path.join(D, "votos_diputados_dpto_2021.dta")), on="dpto", how="left")
 P["prov"] = P.dpto // 1000
 P["d_pnc"] = P.pnc_2022 - P.pnc_2010
 P["d_formal"] = P.formal_2022 - P.formal_2010
 P["pre_formal"] = P.formal_2010 - P.formal_2001
 for a, b in [(2007, 2011), (2011, 2015), (2015, 2019), (2019, 2023)]:
     P["dk_%d_%d" % (a, b)] = P["voto_k_%d" % b] - P["voto_k_%d" % a]
-for a, b in [(2005, 2009), (2009, 2013), (2013, 2017)]:
+for a, b in [(2005, 2009), (2009, 2013), (2013, 2017), (2017, 2021)]:
     P["dd_%d_%d" % (a, b)] = P["dip_k_%d" % b] - P["dip_k_%d" % a]
 P["lpob"] = np.log(P.pob_2010)
 X_COLS = ["disc_2010", "elig_2010", "nbi01", "edu01", "agro01", "pub01", "rural01", "formal_2001", "formal_2010",
@@ -141,7 +142,7 @@ casos = [("Empleo registrado 2010-2022", "d_formal", "pob_2010", (), ()),
 casos += [("Presidente %d-%d" % (a, b), "dk_%d_%d" % (a, b), "positivos_2011", ("voto_k_%d" % a,), ())
           for a, b in [(2007, 2011), (2011, 2015), (2015, 2019), (2019, 2023)]]
 casos += [("Diputados %d-%d" % (a, b), "dd_%d_%d" % (a, b), "positivos_2011", ("dip_k_%d" % a,), ())
-          for a, b in [(2005, 2009), (2009, 2013), (2013, 2017)]]
+          for a, b in [(2005, 2009), (2009, 2013), (2013, 2017), (2017, 2021)]]
 print("\nDouble machine learning (bosque aleatorio, dentro de provincia):")
 for nom, y, w, extra, excl in casos:
     b, pv, n = dml(y, w, extra, excl)

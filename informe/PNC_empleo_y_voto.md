@@ -38,7 +38,7 @@ La unidad de análisis es el departamento (partido en Buenos Aires; la Ciudad de
 - **Pensionados y discapacidad por edad (censos 2010 y 2022).** Para comparar a los menores con los adultos. La PNC por invalidez también se otorga a menores: son el 17% de quienes cobran solo una PNC en 2010 y el 15% en 2022.
 - **Discapacidad y pensiones por región antes de 2010.** Prevalencia de la discapacidad de la Encuesta Nacional de Personas con Discapacidad 2002-2003 (ENDI) y del Estudio Nacional sobre el Perfil de las Personas con Discapacidad 2018, y proporción con certificado de discapacidad en 2018 (INDEC). Las dos encuestas relevan localidades de 5.000 habitantes y más y publican resultados por región, no por departamento. Las PNC por invalidez de 2006 por provincia salen de la Cuenta de Inversión del Ministerio de Economía.
 - **Situación de cada departamento en 2001 (censo 2001).** Se usan cinco indicadores, anteriores a la expansión de las PNC: la proporción de la población que vive en hogares con necesidades básicas insatisfechas (NBI); la proporción de adultos de 25 a 59 años con secundario completo (desde los 25 años la mayoría ya terminó de estudiar, y hasta los 59 se cubre la edad de trabajar); la proporción de ocupados en el sector agropecuario; la de asalariados del sector público; y la de población rural.
-- **Elecciones presidenciales 2007-2023 y de diputados nacionales 2005-2017 (Dirección Nacional Electoral).** Resultados provisorios por mesa, agregados por departamento. Se mide el porcentaje de votos positivos del FdT: Frente para la Victoria (2005-2015), Frente de Todos (2019) y Unión por la Patria (2023). En diputados se toma la lista de ese espacio en cada provincia. Se usan las elecciones legislativas sin elección presidencial simultánea (2005, 2009, 2013 y 2017); la base por mesa utilizada no incluye las de 2021.
+- **Elecciones presidenciales 2007-2023 y de diputados nacionales 2005-2021 (Dirección Nacional Electoral).** Resultados provisorios por mesa, agregados por departamento. Se mide el porcentaje de votos positivos del FdT: Frente para la Victoria (2005-2015), Frente de Todos (2019) y Unión por la Patria (2023). En diputados se toma la lista de ese espacio en cada provincia. Se usan las elecciones legislativas sin elección presidencial simultánea (2005, 2009, 2013, 2017 y 2021).
 
 ### ¿Por qué no la Encuesta Permanente de Hogares?
 
@@ -136,7 +136,7 @@ La magnitud depende de los controles (sección 7): sin los controles de 2001 es 
 
 ## 6. PNC y voto
 
-El voto se mide en cada par de elecciones. Si la expansión generó apoyo, la asociación debería aparecer en los años de mayor crecimiento de las pensiones y no antes. En las elecciones de diputados aparece entre 2009 y 2013: **1,34 puntos de voto al FdT por cada punto de PNC** (p = 0,014), sin asociación en 2005-2009 ni en 2013-2017. En las presidenciales, la asociación de 2011-2015 es menor y está en el límite de la significación (0,42; p = 0,051); en 2007-2011, 2015-2019 y 2019-2023 es nula.
+El voto se mide en cada par de elecciones. Si la expansión generó apoyo, la asociación debería aparecer en los años de mayor crecimiento de las pensiones y no antes. En las elecciones de diputados aparece entre 2009 y 2013: **1,34 puntos de voto al FdT por cada punto de PNC** (p = 0,014), sin asociación en 2005-2009, 2013-2017 ni 2017-2021. En las presidenciales, la asociación de 2011-2015 es menor y está en el límite de la significación (0,42; p = 0,051); en 2007-2011, 2015-2019 y 2019-2023 es nula.
 
 Hay un desfase de tiempos que conviene tener presente. Las PNC por departamento solo se observan en los censos, así que se usa el aumento 2010-2022 como medida de cuánto se expandieron en cada lugar. Según los registros, la mayor parte de ese aumento ocurrió entre 2010 y 2015 (de 504.946 a 1.058.835 pensiones), y el mayor crecimiento anual, entre 2009 y 2013, justo el período en que aparece la asociación con el voto a diputados. Pero la medida incluye cambios posteriores a esas elecciones, y para 2015-2019 y 2019-2023 se compara el voto con una expansión que ya había ocurrido en su mayor parte. Los coeficientes no deben leerse como el efecto de las pensiones otorgadas antes de cada elección.
 
@@ -149,6 +149,7 @@ Hay un desfase de tiempos que conviene tener presente. Las PNC por departamento 
 | Diputados 2005 → 2009 (antes) | −0,03 | 0,942 | 458 |
 | Diputados 2009 → 2013 | 1,34 | 0,014 | 485 |
 | Diputados 2013 → 2017 | −0,33 | 0,343 | 499 |
+| Diputados 2017 → 2021 | −0,06 | 0,868 | 502 |
 
 **Tabla 2.** Variable dependiente: cambio del porcentaje de votos positivos del FdT (pp). Controles: voto inicial, PNC y empleo registrado de 2010 y controles de 2001. Efectos fijos de provincia, ponderado por votos positivos de 2011, errores agrupados por provincia.
 
@@ -187,7 +188,7 @@ En el empleo registrado, el signo negativo se repite en todas las columnas, con 
 
 - **Reparto:** es el resultado más claro. Las pensiones por invalidez crecieron donde había más pobreza, no donde había más discapacidad, y en algunos departamentos hay más pensionados que personas con discapacidad. Las regiones con más pensiones no tenían más discapacidad antes de la expansión, y la desviación se concentra en los adultos: en los menores, las pensiones siguen a la discapacidad de manera pareja. El reparto no siguió el criterio que fija la norma; los datos no permiten decir si en cada caso hubo irregularidades.
 - **Empleo:** donde más crecieron las PNC cayó más el empleo registrado, también comparando departamentos con la misma situación en 2001 y controlando por la tendencia previa. La magnitud es sensible a los controles, y el placebo, aunque no significativo, no descarta tendencias previas distintas.
-- **Voto:** hay una asociación positiva con el voto al FdT en los años de mayor expansión, nítida en diputados (2009-2013) y débil en las presidenciales (2011-2015). No aparece antes ni después, ni en 2023. La medida de expansión (2010-2022) no coincide exactamente con los períodos electorales.
+- **Voto:** hay una asociación positiva con el voto al FdT en los años de mayor expansión, nítida en diputados (2009-2013) y débil en las presidenciales (2011-2015). No aparece antes ni después, ni en 2021 ni en 2023. La medida de expansión (2010-2022) no coincide exactamente con los períodos electorales.
 - **Quién y por qué:** el exceso de pensiones no sigue la afinidad partidaria con el gobierno nacional. Es compatible con una gestión local del acceso a la pensión, pero los datos no permiten atribuirla.
 - **Límites:** son asociaciones, no efectos causales, porque no hay datos públicos que permitan aislar una variación de las PNC ajena a la evolución de cada departamento (sección 3); la PNC se mide entre 2010 y 2022, así que mezcla la expansión con los recortes de 2017 y lo ocurrido entre 2020 y 2022; y la discapacidad y la pensión del censo son autodeclaradas.
 
@@ -195,6 +196,7 @@ En el empleo registrado, el signo negativo se repite en todas las columnas, con 
 
 - Censos 2001, 2010 y 2022 (INDEC), microdatos en formato abierto: [github.com/pachadotdev/redatam-microdata (versión 2.0.2)](https://github.com/pachadotdev/redatam-microdata/releases/tag/2.0.2).
 - Elecciones presidenciales 2007-2019 y de diputados 2005-2017, resultados por mesa: [github.com/PoliticaArgentina/data_warehouse](https://github.com/PoliticaArgentina/data_warehouse/tree/master/electorAr/data/escrutinios_provisorios).
+- Elecciones legislativas 2021, resultados por mesa (Dirección Nacional Electoral): [datos.gob.ar/dataset/interior-resultados-provisionales-elecciones-2021](https://datos.gob.ar/dataset/interior-resultados-provisionales-elecciones-2021).
 - Elección presidencial 2023, resultados por mesa: [github.com/cnavarreteliz/atlas-elections-data](https://github.com/cnavarreteliz/atlas-elections-data/blob/main/data_output/Argentina/2023_first_round_polling_station.csv.gz).
 - Encuesta Nacional de Personas con Discapacidad 2002-2003 (INDEC, *Aquí se cuenta* 14): [indec.gob.ar/micro_sitios/webcenso/aquisecuenta/aqui14.pdf](https://www.indec.gob.ar/micro_sitios/webcenso/aquisecuenta/aqui14.pdf).
 - Estudio Nacional sobre el Perfil de las Personas con Discapacidad 2018 (INDEC): [indec.gob.ar/ftp/cuadros/poblacion/estudio_discapacidad_12_18.pdf](https://www.indec.gob.ar/ftp/cuadros/poblacion/estudio_discapacidad_12_18.pdf).

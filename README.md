@@ -40,6 +40,7 @@ Las encuestas de discapacidad de INDEC (2002-03 y 2018) muestran una discapacida
 | Voto al FdT a diputados 2005 → 2009 | −0,03 | 0,94 |
 | **Voto al FdT a diputados 2009 → 2013** | **+1,34** | **0,014** |
 | Voto al FdT a diputados 2013 → 2017 | −0,33 | 0,34 |
+| Voto al FdT a diputados 2017 → 2021 | −0,06 | 0,87 |
 
 En el empleo registrado el signo negativo se repite en todas las especificaciones de robustez (sin controles de 2001, solo NBI, NBI y educación, contando a todos los pensionados, double machine learning), con magnitudes entre −0,4 y −2,0; es significativo al 5% en todas salvo con NBI y educación (p = 0,057). El placebo no es significativo, lo que no prueba que no haya tendencias previas distintas. La de diputados 2009-2013 también (entre 1,0 y 1,7). La presidencial de 2011-2015 es frágil. Esta tabla sirve para comprobar que el dofile da lo mismo en cada computadora.
 
@@ -74,6 +75,8 @@ data/
   pnc_invalidez_provincias_2006.dta (y .csv)  PNC por invalidez por provincia, 2006 (Cuenta de Inversion 2006)
   votos_presidente_dpto_2007_2023.dta (y .csv)
   votos_diputados_dpto_2005_2017.dta (y .csv)
+  votos_diputados_dpto_2021.dta (y .csv)
+  elecciones/diputados_2021_seccion.csv  DINE 2021, votos a diputados por seccion y agrupacion
   listas_elegidas.csv                   lista del FdT usada en cada provincia y año (diputados)
   dpto2022.csv                          nombres y códigos de departamentos del INDEC
 do/
@@ -86,6 +89,7 @@ src/
   47_controles_2001.py                  controles de 2001 desde los microdatos censales
   48_ml_robustez.py                     crecimiento no explicado y double machine learning
   49_pnc_edades_censos.py               pensionados por edad (2010 y 2022) y discapacidad por edad (2010)
+  50_votos_diputados_2021.py            voto al FdT a diputados 2021 por departamento
 informe/
   PNC_empleo_y_voto.pdf
   PNC_empleo_y_voto.md
@@ -100,6 +104,7 @@ resultados/                             log de Stata y salidas de 48_ml_robustez
 - **Estudio Nacional sobre el Perfil de las Personas con Discapacidad 2018 (INDEC):** https://www.indec.gob.ar/ftp/cuadros/poblacion/estudio_discapacidad_12_18.pdf
 - **PNC por provincia 2006 (Cuenta de Inversión 2006, Ministerio de Desarrollo Social):** https://www.economia.gob.ar/hacienda/cgn/cuenta/2006/tomoii/16jur85.htm
 - **Elecciones presidenciales 2007-2019 y diputados 2005-2017 (DINE, provisorios por mesa):** https://github.com/PoliticaArgentina/data_warehouse/tree/master/electorAr/data/escrutinios_provisorios
+- **Elecciones legislativas 2021 (DINE, provisorios por mesa):** https://datos.gob.ar/dataset/interior-resultados-provisionales-elecciones-2021 (archivo https://www.argentina.gob.ar/sites/default/files/2021-provisorios_generales.zip)
 - **Elección presidencial 2023 (DINE, provisorios por mesa):** https://github.com/cnavarreteliz/atlas-elections-data/blob/main/data_output/Argentina/2023_first_round_polling_station.csv.gz
 
 ## Referencias
