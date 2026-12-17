@@ -67,11 +67,11 @@ En Stata (versión 16 o posterior), con la carpeta raíz del repositorio como di
 
 ```stata
 do do/pnc_empleo_voto.do    // entrega: una etapa por pregunta (reparto, empleo, voto nacional)
-do do/pnc_robustez.do       // opcional: todas las verificaciones del informe
+do do/pnc_robustez.do       // el resto del informe: reparto, verificaciones del empleo, mecanismos y gobernador
 do do/graficos.do           // figuras en figuras/
 ```
 
-`pnc_empleo_voto.do` usa `data/base_modelos.dta`; `pnc_robustez.do` usa además `data/panel_gobernador.dta`. Ambas están en el repositorio. Para reconstruirlas desde las bases de origen: `do do/00_construir_bases.do` (la base de modelos) y `python src/66_base_modelos.py` (el panel de gobernador). El dofile de modelos usa los comandos `boottest` (Roodman y otros, 2019) y `rlasso` (lassopack; Ahrens, Hansen y Schaffer, 2020); si no están instalados, los instala con `ssc install`. La salida queda en `resultados/pnc_empleo_voto.log` (y `resultados/pnc_robustez.log`). Las figuras de `figuras/` y del informe se hicieron en Python con el mismo diseño; `graficos.do` las reemplaza por las de Stata.
+`pnc_empleo_voto.do` usa `data/base_modelos.dta`; `pnc_robustez.do` usa además `data/panel_gobernador.dta`, `data/captura_censal_provincias.csv`, `data/gobernadores_candidato.csv`, los salarios de `data/salarios/` y las celdas del censo 2010 de `data/censo/censo2010_hogar_pnc_celdas.csv`. Ambas están en el repositorio. Para reconstruirlas desde las bases de origen: `do do/00_construir_bases.do` (la base de modelos) y `python src/66_base_modelos.py` (el panel de gobernador). El dofile de modelos usa los comandos `boottest` (Roodman y otros, 2019) y `rlasso` (lassopack; Ahrens, Hansen y Schaffer, 2020); si no están instalados, los instala con `ssc install`. La salida queda en `resultados/pnc_empleo_voto.log` (y `resultados/pnc_robustez.log`). Las figuras de `figuras/` y del informe se hicieron en Python con el mismo diseño; `graficos.do` las reemplaza por las de Stata.
 
 Los complementos están en Python (requieren pandas, numpy, scipy y scikit-learn; las verificaciones adicionales y los mecanismos):
 
@@ -119,7 +119,7 @@ data/
 do/
   00_construir_bases.do                 construye base_analisis.dta, base_modelos.dta y regiones.dta
   pnc_empleo_voto.do                    dofile de la entrega: 3 etapas, especificación principal y verificaciones clave
-  pnc_robustez.do                       verificaciones complementarias (proporcionalidad, educación, gobernador, controles fijos)
+  pnc_robustez.do                       todo lo que no está en el dofile principal: tablas 2 y 3, filas 5 a 9 de la tabla 4, captura censal, mecanismos (tabla 6) y gobernador (tabla 8)
   graficos.do                           figuras 1 a 5
 src/
   44_votos_departamento.py              voto presidencial por departamento desde los datos por mesa
