@@ -78,21 +78,24 @@ program define modelo, rclass
         keep if _m == 0
     }
     local part ""
+    local ip ""
     local fe ""
     local vce "vce(robust)"
     if "`nofe'" == "" {
         quietly tab prov, gen(_ip)
         quietly drop _ip1
-        local part "partial(_ip*)"
+        unab ip : _ip*
+        local part "partial(`ip')"
         local fe "i.prov"
         local vce "vce(cluster prov)"
     }
     local sel ""
     foreach v in `varlist' `trat' `otros' {
-        quietly rlasso `v' `cand' [aw = `w'], `part' robust
+        quietly rlasso `v' `cand' `ip' [aw = `w'], `part' robust
         local sel `sel' `e(selected)'
     }
     local sel : list uniq sel
+    local sel : list sel - ip
     display as text _n "{hline 78}" _n "`nombre': `varlist' sobre `trat' `otros'" _n "Controles elegidos: `sel'"
     regress `varlist' `trat' `otros' `sel' `fe' [aw = `w'], `vce'
     return scalar b  = _b[`trat']
