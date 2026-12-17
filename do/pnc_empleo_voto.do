@@ -23,8 +23,8 @@
 *
 * Base: data/base_modelos.dta (se construye con do/00_construir_bases.do).
 * Requiere boottest y lassopack (se instalan abajo si faltan).
-* Los R# son los resultados en Python (src/71, src/83, src/82, src/65); Stata puede
-* elegir algun control distinto y mover algo el coeficiente.
+* Los R# son los resultados de este dofile (Stata, resultados/pnc_empleo_voto.log),
+* los que se informan en el trabajo.
 *
 * Uso: desde la carpeta raiz del repositorio, do do/pnc_empleo_voto.do
 * ==============================================================================
@@ -112,17 +112,18 @@ modelo pnc_2022, trat(z_dif_sinpen) otros(z_nbi01) cand($C01) w(pob_2010) nombre
 modelo pnc_2022, trat(z_nbi01) otros(z_dif_sinpen) cand($C01) w(pob_2010)
 modelo d_pnc, trat(z_dif_sinpen) otros(z_nbi01) cand($C01 pnc_2010 sq_pnc_2010) w(pob_2010) nombre(e1_aumento)
 modelo d_pnc, trat(z_nbi01) otros(z_dif_sinpen) cand($C01 pnc_2010 sq_pnc_2010) w(pob_2010)
-* R2. Controles elegidos. Nivel: dificultades +0,12 (wild 0,59), pobreza +0,47
-*     (0,37). Aumento: dificultades +0,10 (0,59), pobreza +0,46 (0,059).
+* R2. Controles elegidos. Nivel: dificultades +0,25 (wild 0,37), pobreza +0,75
+*     (0,12). Aumento 2010-2022: dificultades +0,29 (0,11), pobreza +0,52 (0,008).
 
 * Comparacion: controles fijos de 2001
 reg pnc_2022 z_dif_sinpen z_nbi01 edu01 agro01 pub01 rural01 formal_2001 log_pob i.prov [aw = pob_2010], vce(cluster prov)
 estimates store e1_nivel_fijos
 boottest z_nbi01, $B
-* R3. Controles fijos: dificultades +0,04 (0,90), pobreza +1,23 (0,004). La
+* R3. Controles fijos: dificultades +0,04 (0,87), pobreza +1,23 (0,003). La
 *     pobreza (requisito de la pension) es positiva en todas las
-*     especificaciones, pero con los controles elegidos, que incluyen el empleo
-*     registrado de 2001 (otra cara de la pobreza), deja de ser significativa.
+*     especificaciones. En el nivel, con los controles elegidos (que incluyen el
+*     empleo registrado de 2001, otra cara de la pobreza) deja de ser
+*     significativa; en el aumento 2010-2022 resiste.
 
 count if ratio > 1 & !missing(ratio)
 * R4. 14 departamentos con mas pensionados en 2022 que personas con alguna
@@ -136,21 +137,21 @@ count if ratio > 1 & !missing(ratio)
 * poblacion, no sobre los ocupados, para captar tambien a quien deja de trabajar.
 * d_formal: cambio 2010-2022, en puntos.
 modelo d_formal, trat(d_pnc) cand($CANDE) w(pob_2010) nombre(e2_principal)
-* R5. Principal: -0,60 (wild < 0,001).
+* R5. Principal: -0,63 (wild < 0,001).
 
 modelo pre_formal, trat(d_pnc) cand($C01 nbi01 sq_nbi01 disc_2010 sq_disc_2010 ocup_2001 sq_ocup_2001 informal_2001 sq_informal_2001) ///
     w(pob_2010) nombre(e2_placebo)
 * R6. Placebo, empleo registrado 2001-2010 (solo candidatos previos a 2010):
-*     +0,64 (wild 0,37).
+*     +0,68 (wild 0,22).
 
 modelo d_formal, trat(d_pnc) cand($CANDE pre_formal sq_pre_formal) w(pob_2010) nombre(e2_tendencia)
 modelo d_formal, trat(d_pnc) cand($CANDE bart_formal_pp sq_bart_formal_pp bart_ocup_pp sq_bart_ocup_pp) w(pob_2010) nombre(e2_bartik)
-* R7. Con la tendencia 2001-2010 como candidata: -0,60 (wild < 0,001). Con el
-*     shock de demanda censal (Bartik): -0,59 (< 0,001). Sin el empleo total ni
+* R7. Con la tendencia 2001-2010 como candidata: -0,70 (wild < 0,001). Con el
+*     shock de demanda censal (Bartik): -0,64 (< 0,001). Sin el empleo total ni
 *     el no registrado de 2010 entre los candidatos el coeficiente es -1,42:
 *     mas de un empleo por pensionado, que no puede ser solo desincentivo. Sin
 *     las provincias donde la captura censal de las PNC cambio mas de 15% entre
-*     2010 y 2022 (src/84): -1,49 (0,015), 13 provincias.
+*     2010 y 2022 (src/84): -1,49 (0,015), 13 provincias. (Estos dos, en Python.)
 
 * ---- ¿Dejar de trabajar o trabajar sin registro? Registrado = total - no registrado.
 * Para que las partes sumen exacto, las tres regresiones usan los mismos
@@ -185,9 +186,9 @@ end
 descomp, trat(d_pnc) cand($CANDE) pre(d_) nombre(e2_desc)
 descomp, trat(d_pnc) cand($C01 nbi01 sq_nbi01 ocup_2001 sq_ocup_2001 informal_2001 sq_informal_2001) ///
     pre(pre_) nombre(e2_desc_pre)
-* R8. 2010-2022: registrado -0,66 (wild < 0,001) = total -0,37 (0,004) - no
-*     registrado +0,30 (0,107). Placebo 2001-2010: registrado +0,62 (0,44),
-*     total -0,83 (0,006), no registrado -1,45 (0,011). El empleo total ya caia
+* R8. 2010-2022: registrado -0,65 (wild 0,002) = total -0,41 (0,003) - no
+*     registrado +0,24 (0,29). Placebo 2001-2010: registrado +0,65 (0,26),
+*     total -0,53 (< 0,001), no registrado -1,18 (0,015). El empleo total ya caia
 *     antes de la expansion; lo nuevo es el giro hacia el empleo no registrado.
 *     (Mecanismos con salarios locales y microdatos del censo 2010, y prueba del
 *     cambio de la pregunta del censo 2022: src/75 a src/84 del repositorio.)
@@ -208,15 +209,15 @@ foreach p in 2005_2009 2009_2013 2013_2017 2017_2021 {
     local a = substr("`p'", 1, 4)
     modelo dd_`p', trat(g_`p') cand($CV dip_k_`a' sq_dip_k_`a') w(positivos_2011) nombre(dip_`p')
 }
-* R9. Presidente: 2003-07 (placebo) +0,60 (wild 0,68); 2007-11 +0,34 (0,52);
-*     2011-15 +0,43 (0,23); 2015-19 -1,50 (0,40); 2019-23 -0,50 (0,69).
-*     Diputados: 2005-09 -1,38 (0,42); 2009-13 +1,30 (0,015); 2013-17 -1,51
-*     (0,34); 2017-21 -1,73 (0,48). Solo 2009-13, los anios de mayor expansion,
-*     es significativo; con siete comparaciones posteriores a la expansion y
-*     Bonferroni (0,05/7) ninguna lo es. Evidencia debil.
+* R9. Presidente: 2003-07 (placebo) +0,35 (wild 0,81); 2007-11 +0,59 (0,35);
+*     2011-15 +0,45 (0,24); 2015-19 -2,01 (0,10); 2019-23 +0,03 (0,98).
+*     Diputados: 2005-09 -1,20 (0,61); 2009-13 +1,20 (0,053); 2013-17 -0,60
+*     (0,55); 2017-21 -2,38 (0,31). Ninguno es significativo al 5%; el mas
+*     cercano es 2009-13, los anios de mayor expansion.
 *     (Elecciones a gobernador por provincia y eleccion: do/pnc_robustez.do.)
 
-* ---- Tablas resumen
+* ---- Tablas resumen (el p-valor de estas tablas es el convencional por
+*      cluster; el que se informa es el de wild bootstrap, Prob>|t| de boottest)
 estimates table e1_nivel e1_aumento e1_nivel_fijos, keep(z_dif_sinpen z_nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table e2_principal e2_placebo e2_tendencia e2_bartik, keep(d_pnc) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table e2_desc_formal e2_desc_ocup e2_desc_informal e2_desc_pre_formal e2_desc_pre_ocup e2_desc_pre_informal, ///

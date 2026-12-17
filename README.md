@@ -25,42 +25,39 @@ Las pensiones no contributivas (PNC) por invalidez laboral exigen una incapacida
 
 ## Resultados
 
-**1. Reparto: las pensiones siguen a la pobreza, no a las personas con dificultades.** El censo 2010 pregunta por *alguna* dificultad o limitación permanente (no por la incapacidad del 76% que exige la pensión), y quienes ya cobraban la pensión declaran la dificultad: la proporción total contiene a los propios pensionados. Por eso se usa la proporción de 18 a 59 años con alguna dificultad **y sin jubilación ni pensión** (`dif_sinpen`, `src/71`). Coeficientes por desvío estándar (p de wild bootstrap), con las dos variables juntas:
+**1. Reparto: las pensiones crecieron donde había más pobreza, no donde había más personas con dificultades.** El censo 2010 pregunta por *alguna* dificultad o limitación permanente (no por la incapacidad del 76% que exige la pensión), y quienes ya cobraban la pensión declaran la dificultad: la proporción total contiene a los propios pensionados. Por eso se usa la proporción de 18 a 59 años con alguna dificultad **y sin jubilación ni pensión** (`dif_sinpen`, `src/71`). Coeficientes por desvío estándar (p de wild bootstrap), con las dos variables juntas:
 
 | Especificación | Nivel 2022: dificultades | Nivel 2022: pobreza | Aumento: dificultades | Aumento: pobreza |
 |---|---|---|---|---|
-| Controles elegidos (LASSO) | +0,12 (0,592) | +0,47 (0,373) | +0,10 (0,586) | +0,46 (0,059) |
-| Controles fijos de 2001 | +0,04 (0,896) | +1,23 (0,004) | +0,20 (0,320) | +0,68 (0,003) |
+| Controles elegidos (LASSO) | +0,25 (0,372) | +0,75 (0,124) | +0,29 (0,112) | +0,52 (0,008) |
+| Controles fijos de 2001 | +0,04 (0,896) | +1,23 (0,003) | +0,20 (0,320) | +0,68 (0,003) |
 | Sin controles | −0,77 (0,044) | +2,85 (< 0,001) | −0,37 (0,009) | +1,40 (< 0,001) |
 
-La pobreza es positiva en todas las especificaciones; con los controles elegidos pierde significatividad porque el algoritmo elige el empleo registrado de 2001, otra cara de la pobreza. Con la medida sin corregir, el nivel parecía seguir a las dificultades (+1,60): era el efecto de los pensionados dentro de la medida. En 14 departamentos los pensionados de 2022 superan a todas las personas de 18 a 59 años con alguna dificultad declarada en 2010.
+La pobreza es positiva en todas las especificaciones. En el nivel, con los controles elegidos pierde significatividad porque el algoritmo elige el empleo registrado de 2001, otra cara de la pobreza; en el aumento 2010-2022 resiste (+0,52, p = 0,008). La fila de controles elegidos y el nivel con controles fijos son del dofile de Stata; el resto, de Python. Con la medida sin corregir, el nivel parecía seguir a las dificultades (+1,60): era el efecto de los pensionados dentro de la medida. En 14 departamentos los pensionados de 2022 superan a todas las personas de 18 a 59 años con alguna dificultad declarada en 2010.
 
-**2 y 3. Empleo registrado y voto** (controles elegidos por el algoritmo). FdT: Frente para la Victoria (2003-2015), Frente de Todos (2019 y 2021) y Unión por la Patria (2023). En el voto, la explicativa es el crecimiento de las PNC en el mismo período que cada elección.
+**2 y 3. Empleo registrado y voto** (controles elegidos por el algoritmo; resultados del dofile de Stata, `resultados/pnc_empleo_voto.log`). FdT: Frente para la Victoria (2003-2015), Frente de Todos (2019 y 2021) y Unión por la Patria (2023). En el voto, la explicativa es el crecimiento de las PNC en el mismo período que cada elección.
 
 | Resultado | Coeficiente de ΔPNC | p | p (wild bootstrap) |
 |---|---|---|---|
-| Empleo registrado 2010-2022 | −0,60 | < 0,001 | < 0,001 |
-| Placebo: empleo registrado 2001-2010 | +0,64 | 0,273 | 0,369 |
-| Empleo registrado, con tendencia previa | −0,60 | 0,001 | < 0,001 |
-| Empleo registrado, con shock de demanda (Bartik) | −0,59 | < 0,001 | < 0,001 |
-| Empleo registrado, con todos los pensionados | −0,34 | 0,015 | 0,006 |
-| Empleo registrado, pensiones a menores como exposición | −0,44 | 0,047 | 0,020 |
-| Empleo registrado, sin empleo total ni no registrado de 2010 entre los candidatos | −1,42 | 0,004 | 0,001 |
-| Empleo total 2010-2022 (controles comunes) | −0,37 | 0,001 | 0,004 |
-| Empleo no registrado 2010-2022 (controles comunes) | +0,30 | 0,095 | 0,107 |
-| Empleo total placebo 2001-2010 (controles comunes) | −0,83 | 0,001 | 0,006 |
-| Empleo no registrado placebo 2001-2010 (controles comunes) | −1,45 | 0,045 | 0,011 |
-| Voto presidencial al FdT 2003 → 2007 (placebo) | +0,60 | 0,667 | 0,678 |
-| Voto presidencial al FdT 2007 → 2011 | +0,34 | 0,512 | 0,523 |
-| Voto presidencial al FdT 2011 → 2015 | +0,43 | 0,218 | 0,234 |
-| Voto presidencial al FdT 2015 → 2019 | −1,50 | 0,009 | 0,404 |
-| Voto presidencial al FdT 2019 → 2023 | −0,50 | 0,681 | 0,690 |
-| Voto al FdT a diputados 2005 → 2009 | −1,38 | 0,290 | 0,418 |
-| Voto al FdT a diputados 2009 → 2013 | +1,30 | 0,013 | 0,015 |
-| Voto al FdT a diputados 2013 → 2017 | −1,51 | 0,324 | 0,335 |
-| Voto al FdT a diputados 2017 → 2021 | −1,73 | 0,435 | 0,481 |
+| Empleo registrado 2010-2022 | −0,63 | 0,001 | < 0,001 |
+| Placebo: empleo registrado 2001-2010 | +0,68 | 0,212 | 0,215 |
+| Empleo registrado, con tendencia previa | −0,70 | 0,001 | < 0,001 |
+| Empleo registrado, con shock de demanda (Bartik) | −0,64 | 0,001 | < 0,001 |
+| Empleo total 2010-2022 (controles comunes) | −0,41 | < 0,001 | 0,003 |
+| Empleo no registrado 2010-2022 (controles comunes) | +0,24 | 0,194 | 0,292 |
+| Empleo total placebo 2001-2010 (controles comunes) | −0,53 | 0,002 | < 0,001 |
+| Empleo no registrado placebo 2001-2010 (controles comunes) | −1,18 | 0,046 | 0,015 |
+| Voto presidencial al FdT 2003 → 2007 (placebo) | +0,35 | 0,807 | 0,811 |
+| Voto presidencial al FdT 2007 → 2011 | +0,59 | 0,331 | 0,349 |
+| Voto presidencial al FdT 2011 → 2015 | +0,45 | 0,217 | 0,239 |
+| Voto presidencial al FdT 2015 → 2019 | −2,01 | < 0,001 | 0,105 |
+| Voto presidencial al FdT 2019 → 2023 | +0,03 | 0,976 | 0,976 |
+| Voto al FdT a diputados 2005 → 2009 | −1,20 | 0,362 | 0,605 |
+| Voto al FdT a diputados 2009 → 2013 | +1,20 | 0,054 | 0,053 |
+| Voto al FdT a diputados 2013 → 2017 | −0,60 | 0,560 | 0,555 |
+| Voto al FdT a diputados 2017 → 2021 | −2,38 | 0,225 | 0,306 |
 
-En el empleo registrado el signo negativo se repite en todas las verificaciones, entre −0,34 y −0,76. Sin el empleo total y no registrado de 2010 entre los candidatos el coeficiente es −1,42, más de un empleo por pensionado, que no puede ser solo desincentivo. La caída se descompone en empleo total (que ya caía antes de la expansión) y paso al empleo no registrado (que cambió de signo). Los mecanismos (efecto ingreso con salarios locales del SIPA y microdatos del censo 2010) están en `src/75` a `src/81`. La relación puede ir en los dos sentidos. En el voto nacional, solo diputados 2009-2013 es significativo con wild bootstrap y no resiste la corrección por comparaciones múltiples. En el voto a gobernador, con una regresión por provincia y elección, el crecimiento de las PNC se asocia positivamente con el voto al oficialismo donde gobernaba el peronismo o el FpV (16 de 16 estimaciones con el modelo simple, 12 de 16 con los controles elegidos; media +1,73, p = 0,001) y no donde no (−0,69, p = 0,63). Antes de 2010 el crecimiento y el stock de cada departamento no se pueden separar. Esta tabla sirve para comprobar que el dofile da lo mismo en cada computadora; Stata puede elegir algún control distinto del de Python (`src/83`, `src/82` y `src/65`).
+En el empleo registrado el signo negativo se repite en todas las verificaciones: además de las de la tabla, con todos los pensionados no contributivos (−0,34), con las pensiones a menores como exposición (−0,44) y con controles fijos (−0,76), estimadas en Python (`src/83`). Sin el empleo total y no registrado de 2010 entre los candidatos el coeficiente es −1,42, más de un empleo por pensionado, que no puede ser solo desincentivo. La caída se descompone en empleo total (que ya caía antes de la expansión) y paso al empleo no registrado (que cambió de signo). Los mecanismos (efecto ingreso con salarios locales del SIPA y microdatos del censo 2010) están en `src/75` a `src/81`. La relación puede ir en los dos sentidos. En el voto nacional ningún período es significativo al 5%; el más cercano es diputados 2009-2013 (+1,20, p = 0,053). En el voto a gobernador, con una regresión por provincia y elección, el crecimiento de las PNC se asocia positivamente con el voto al oficialismo donde gobernaba el peronismo o el FpV (16 de 16 estimaciones con el modelo simple, 12 de 16 con los controles elegidos; media +1,73, p = 0,001) y no donde no (−0,69, p = 0,63). Antes de 2010 el crecimiento y el stock de cada departamento no se pueden separar. Los scripts de Python (`src/83`, `src/82` y `src/65`) aplican el mismo procedimiento; su LASSO elige controles algo distintos, y los coeficientes difieren en uno o dos décimos sin cambios de signo ni de significatividad en el empleo.
 
 El informe completo está en [`informe/PNC_empleo_y_voto.pdf`](informe/PNC_empleo_y_voto.pdf).
 
@@ -76,7 +73,7 @@ do do/graficos.do           // figuras en figuras/
 
 `pnc_empleo_voto.do` usa `data/base_modelos.dta`; `pnc_robustez.do` usa además `data/panel_gobernador.dta`. Ambas están en el repositorio. Para reconstruirlas desde las bases de origen: `do do/00_construir_bases.do` (la base de modelos) y `python src/66_base_modelos.py` (el panel de gobernador). El dofile de modelos usa los comandos `boottest` (Roodman y otros, 2019) y `rlasso` (lassopack; Ahrens, Hansen y Schaffer, 2020); si no están instalados, los instala con `ssc install`. La salida queda en `resultados/pnc_empleo_voto.log` (y `resultados/pnc_robustez.log`). Las figuras de `figuras/` y del informe se hicieron en Python con el mismo diseño; `graficos.do` las reemplaza por las de Stata.
 
-Los complementos están en Python (requieren pandas, numpy, scipy y scikit-learn; el LASSO y los resultados de referencia de los números R# del dofile):
+Los complementos están en Python (requieren pandas, numpy, scipy y scikit-learn; las verificaciones adicionales y los mecanismos):
 
 ```
 python src/48_ml_robustez.py                          # crecimiento no explicado y double machine learning

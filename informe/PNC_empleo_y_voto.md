@@ -74,6 +74,8 @@ $\Delta Y_d$ es el cambio del empleo entre 2010 y 2022, o del voto entre dos ele
 
 **La inferencia.** Las regresiones se ponderan por la población de 2010 (empleo) o los votos positivos de 2011 (voto). Los errores se agrupan por provincia y, como solo hay 23, los p-valores se calculan con *wild cluster bootstrap* restringido, 9.999 repeticiones y pesos de Webb (Cameron, Gelbach y Miller, 2008; Webb, 2023; Roodman y otros, 2019).
 
+**Software.** Las estimaciones principales (tablas 2, 4, 5 y 7) salen del dofile de Stata que acompaña el trabajo, con rlasso (lassopack) y boottest. Las verificaciones adicionales usan scripts de Python del repositorio que aplican el mismo procedimiento; como el LASSO de cada programa elige controles algo distintos, los coeficientes pueden diferir en uno o dos décimos, sin cambios de signo ni de significatividad en el empleo.
+
 **Lo que este diseño puede y no puede decir.** Identificar un efecto causal exigiría una variación de las pensiones ajena a la evolución de cada departamento, como la apertura de oficinas o cambios de criterio de otorgamiento. No hay datos públicos por departamento de altas, bajas ni oficinas, y la norma es nacional. La relación con el empleo puede además ir en los dos sentidos: si cae el empleo registrado, más personas se vuelven elegibles. Por eso los resultados se presentan como asociaciones, y el trabajo se apoya en pruebas que acotan las explicaciones alternativas: placebos con el período anterior, tendencias previas y, para los mecanismos, la comparación de personas dentro de un mismo departamento.
 
 ## 4. ¿Siguieron las pensiones a las dificultades o a la pobreza?
@@ -84,13 +86,13 @@ La pensión exige dos condiciones: una incapacidad severa y la falta de recursos
 
 | Especificación | Nivel 2022: dificultades | Nivel 2022: pobreza | Aumento 2010-22: dificultades | Aumento 2010-22: pobreza |
 |---|---|---|---|---|
-| Controles elegidos (LASSO) | 0,12 (0,592) | 0,47 (0,373) | 0,10 (0,586) | 0,46 (0,059) |
-| Controles fijos de 2001 | 0,04 (0,896) | 1,23 (0,004) | 0,20 (0,320) | 0,68 (0,003) |
+| Controles elegidos (LASSO) | 0,25 (0,372) | 0,75 (0,124) | 0,29 (0,112) | 0,52 (0,008) |
+| Controles fijos de 2001 | 0,04 (0,896) | 1,23 (0,003) | 0,20 (0,320) | 0,68 (0,003) |
 | Sin controles | −0,77 (0,044) | 2,85 (< 0,001) | −0,37 (0,009) | 1,40 (< 0,001) |
 
-**Tabla 2.** Puntos de PNC por desvío estándar de cada variable, con las dos variables juntas; p-valor de wild cluster bootstrap entre paréntesis. Dificultades: 18 a 59 años con alguna dificultad y sin jubilación ni pensión (2010). Pobreza: NBI 2001. Efectos fijos de provincia, ponderado por población de 2010, 504 departamentos. Controles fijos: educación, sector agropecuario, empleo público, ruralidad, empleo registrado de 2001 y población, y la PNC de 2010 en el aumento.
+**Tabla 2.** Puntos de PNC por desvío estándar de cada variable, con las dos variables juntas; p-valor de wild cluster bootstrap entre paréntesis. Dificultades: 18 a 59 años con alguna dificultad y sin jubilación ni pensión (2010). Pobreza: NBI 2001. Efectos fijos de provincia, ponderado por población de 2010, 504 departamentos. Controles fijos: educación, sector agropecuario, empleo público, ruralidad, empleo registrado de 2001 y población, y la PNC de 2010 en el aumento. La fila de controles elegidos y el nivel con controles fijos salen del dofile de Stata; el resto, de los scripts de Python del repositorio.
 
-Las dificultades no se asocian con las pensiones en ninguna especificación. La pobreza tiene signo positivo en todas, pero su significatividad depende de los controles: con los fijos de 2001, un desvío estándar más de NBI se asocia con 1,2 puntos más de PNC en 2022; con los que elige el algoritmo, el coeficiente baja a 0,5 y deja de ser significativo. El algoritmo elige el empleo registrado y la estructura productiva de 2001, que miden también la pobreza: los datos no permiten separar la pobreza de la informalidad.
+Las dificultades no se asocian con las pensiones en ninguna especificación con controles. La pobreza tiene signo positivo en todas, y su significatividad depende de los controles y de qué se mire. Con los controles fijos de 2001, un desvío estándar más de NBI se asocia con 1,2 puntos más de PNC en 2022. Con los que elige el algoritmo, el coeficiente del nivel baja a 0,75 y deja de ser significativo, porque el algoritmo elige el empleo registrado y la estructura productiva de 2001, que miden también la pobreza: en el nivel, los datos no permiten separar la pobreza de la informalidad. En el aumento de 2010 a 2022, en cambio, la pobreza resiste los controles elegidos: un desvío estándar más de NBI se asocia con 0,52 puntos más de crecimiento de las pensiones (p = 0,008). La expansión de la última década se concentró donde había más pobreza.
 
 La tabla 3 pone a prueba la proporcionalidad. El grupo elegible se aproxima como el producto de la proporción con dificultades y la proporción con NBI, lo que supone que ambas se distribuyen en forma independiente dentro del departamento.
 
@@ -114,33 +116,33 @@ La distancia con la norma también se ve en cantidades. En 14 departamentos, cas
 
 **Figura 2.** Pensionados (2022) y personas con alguna dificultad (2010) de 18 a 59 años, por departamento. Los puntos por encima de la línea tienen más pensionados que personas con alguna dificultad. Color: terciles de pobreza de 2001.
 
-**En síntesis:** dentro de cada provincia, las pensiones se ordenan por pobreza, que es requisito de la norma, pero de forma débil y sin resistir los controles elegidos; las dificultades declaradas no explican el reparto; y la desproporción grande está entre provincias, donde este diseño no puede explicarla.
+**En síntesis:** dentro de cada provincia, las pensiones se ordenan por pobreza, que es requisito de la norma: de forma débil en el nivel, pero con claridad en su crecimiento entre 2010 y 2022; las dificultades declaradas no explican el reparto; y la desproporción grande está entre provincias, donde este diseño no puede explicarla.
 
 ## 5. Pensiones y empleo
 
 ### 5.1 El resultado principal
 
-Comparando departamentos de la misma provincia, donde más crecieron las pensiones cayó más el empleo registrado: **−0,60 puntos por cada punto de PNC** (wild p < 0,001; figura 3). La tabla 4 muestra que el resultado es estable.
+Comparando departamentos de la misma provincia, donde más crecieron las pensiones cayó más el empleo registrado: **−0,63 puntos por cada punto de PNC** (wild p < 0,001; figura 3). La tabla 4 muestra que el resultado es estable.
 
 | Análisis | Coeficiente | p (wild) |
 |---|---|---|
-| Principal, 2010-2022 | −0,60 | < 0,001 |
-| Placebo: empleo registrado 2001-2010 | 0,64 | 0,369 |
-| Con la tendencia 2001-2010 como candidata | −0,60 | < 0,001 |
-| Con el shock de demanda censal (Bartik) como candidato | −0,59 | < 0,001 |
+| Principal, 2010-2022 | −0,63 | < 0,001 |
+| Placebo: empleo registrado 2001-2010 | 0,68 | 0,215 |
+| Con la tendencia 2001-2010 como candidata | −0,70 | < 0,001 |
+| Con el shock de demanda censal (Bartik) como candidato | −0,64 | < 0,001 |
 | Con todos los pensionados no contributivos | −0,34 | 0,006 |
 | Pensiones a menores (6-17) como exposición | −0,44 | 0,020 |
 | Con las dificultades sin pensión entre los candidatos | −0,53 | 0,001 |
 | Controles fijos (2001 y niveles de empleo de 2010) | −0,76 | 0,001 |
 | Sin el empleo total ni el no registrado de 2010 entre los candidatos | −1,42 | 0,001 |
 
-**Tabla 4.** Coeficiente de ΔPNC sobre el cambio del empleo registrado 2010-2022 (pp de la población de 18 a 64). Efectos fijos de provincia, ponderado por población de 2010, 504 departamentos.
+**Tabla 4.** Coeficiente de ΔPNC sobre el cambio del empleo registrado 2010-2022 (pp de la población de 18 a 64). Efectos fijos de provincia, ponderado por población de 2010, 505 departamentos. Filas 1 a 4: dofile de Stata. Filas 5 a 9: la misma especificación en Python (src/83), que da −0,60 en la fila 1.
 
 ![Figura 3](../figuras/fig3_empleo.png)
 
 **Figura 3.** Cambio del empleo registrado (2010-2022) y cambio de las PNC, descontados los efectos fijos de provincia y los controles elegidos. Cada punto agrupa un 5% de la población.
 
-El coeficiente se mantiene entre −0,34 y −0,76 en todas las variantes. La tendencia previa y el shock de demanda (la composición sectorial de 2010 ponderada por el crecimiento nacional de cada sector; Goldsmith-Pinkham, Sorkin y Swift, 2020) no lo mueven, y el placebo no encuentra asociación entre el crecimiento posterior de las pensiones y el empleo registrado de 2001 a 2010. Las pensiones a menores, que no están alcanzadas por la incompatibilidad, sirven como medida de la intensidad local de otorgamiento y se asocian igual con la caída del empleo de los adultos.
+El coeficiente se mantiene entre −0,34 y −0,76 en todas las variantes. La tendencia previa y el shock de demanda (la composición sectorial de 2010 ponderada por el crecimiento nacional de cada sector; Goldsmith-Pinkham, Sorkin y Swift, 2020) apenas lo mueven, y el placebo no encuentra asociación entre el crecimiento posterior de las pensiones y el empleo registrado de 2001 a 2010. Las pensiones a menores, que no están alcanzadas por la incompatibilidad, sirven como medida de la intensidad local de otorgamiento y se asocian igual con la caída del empleo de los adultos.
 
 La última fila requiere una aclaración. En una primera especificación, entre los candidatos estaba el empleo registrado de 2010, pero no el empleo total ni el no registrado del mismo año, aunque cumplen el mismo criterio: son el punto de partida del mercado de trabajo. Con esa omisión el coeficiente es −1,42. Esa magnitud no es creíble como desincentivo: implicaría que por cada pensionado más se perdió casi un empleo y medio, cuando cada pensionado deja a lo sumo uno. La diferencia se explica porque los departamentos donde más crecieron las pensiones partían de mercados de trabajo distintos, y sin esa información el coeficiente mezcla la caída del empleo registrado con la del empleo en general. Se informan las dos estimaciones para que el lector juzgue; la principal es la que aplica el criterio de manera completa.
 
@@ -154,17 +156,17 @@ Que caiga el empleo registrado es compatible con dos historias muy distintas. En
 
 | Cambio del empleo (pp de la población de 18 a 64) | 2010-2022 | Placebo 2001-2010 |
 |---|---|---|
-| Registrado | −0,66 (< 0,001) | 0,62 (0,436) |
-| Total | −0,37 (0,004) | −0,83 (0,006) |
-| No registrado | 0,30 (0,107) | −1,45 (0,011) |
+| Registrado | −0,65 (0,002) | 0,65 (0,261) |
+| Total | −0,41 (0,003) | −0,53 (< 0,001) |
+| No registrado | 0,24 (0,292) | −1,18 (0,015) |
 
-**Tabla 5.** Coeficiente de ΔPNC; p-valor de wild bootstrap entre paréntesis. Mismos controles en las tres filas de cada columna, efectos fijos de provincia, 504 departamentos. Registrado = total − no registrado.
+**Tabla 5.** Coeficiente de ΔPNC; p-valor de wild bootstrap entre paréntesis. Mismos controles en las tres filas de cada columna, efectos fijos de provincia, 505 departamentos. Registrado = total − no registrado. Dofile de Stata.
 
 ![Figura 4](../figuras/fig7_mecanismos.png)
 
-**Figura 4.** A: descomposición de la tabla 5, con intervalos del 95%. B: cuánto cambia la brecha de empleo no registrado entre pensionados y personas con dificultad sin pensión por cada desvío estándar del peso de la pensión frente al salario local (tabla 6), con tres medidas de salario, sin y con la interacción con el NBI.
+**Figura 4.** A: descomposición de la tabla 5, con intervalos del 95% de wild bootstrap. B: cuánto cambia la brecha de empleo no registrado entre pensionados y personas con dificultad sin pensión por cada desvío estándar del peso de la pensión frente al salario local (tabla 6), con tres medidas de salario, sin y con la interacción con el NBI.
 
-Algo más de la mitad de la caída del empleo registrado es caída del empleo total y el resto es paso al empleo no registrado. Pero el placebo obliga a leer las dos partes de manera distinta. El empleo total de esos departamentos ya venía cayendo en términos relativos antes de la expansión, con una magnitud parecida: esa parte no es nueva. El empleo no registrado, en cambio, cambió de signo: venía cayendo en esos departamentos entre 2001 y 2010 y pasó a crecer, aunque sin significatividad estadística, justo con la expansión de las pensiones. El empleo registrado no tenía tendencia previa. Lo nuevo del período 2010-2022 es, entonces, la caída del empleo registrado acompañada de un giro hacia el empleo no registrado, que es lo que predice el efecto sustitución.
+Casi dos tercios de la caída del empleo registrado son caída del empleo total y el resto es paso al empleo no registrado. Pero el placebo obliga a leer las dos partes de manera distinta. El empleo total de esos departamentos ya venía cayendo en términos relativos antes de la expansión, con una magnitud parecida (−0,53 entre 2001 y 2010, frente a −0,41 después): esa parte no es nueva. El empleo no registrado, en cambio, cambió de signo: venía cayendo en esos departamentos entre 2001 y 2010 y pasó a crecer, aunque sin significatividad estadística, justo con la expansión de las pensiones. El empleo registrado no tenía tendencia previa. Lo nuevo del período 2010-2022 es, entonces, la caída del empleo registrado acompañada de un giro hacia el empleo no registrado, que es lo que predice el efecto sustitución.
 
 **¿Hay también efecto ingreso?** Si la pensión vuelve innecesario trabajar, el efecto debería ser mayor donde la pensión pesa más frente al salario local. A nivel de departamento, el empleo total cae más donde la pensión pesa más (−0,16 puntos por desvío estándar del peso, wild p = 0,023, con el salario retropolado a 2008), pero ese patrón no resiste el control por la tendencia previa de cada departamento (−0,07, p = 0,177), y lo mismo ocurre con las otras medidas de salario. El motivo es que los departamentos de salarios bajos venían recuperando más empleo a la salida de la crisis de 2001, y una caída posterior puede ser una vuelta a su nivel. Con datos por departamento, el efecto ingreso sobre el empleo total no se distingue de esa reversión. Con el empleo no registrado el patrón es más firme: el giro hacia la informalidad asociado a las pensiones es menor donde la pensión pesa más (−0,26 por desvío estándar, p = 0,006, ya controlada la tendencia previa), aunque se debilita cuando se permite que el efecto varíe también con la pobreza (−0,13, p = 0,054).
 
@@ -200,23 +202,23 @@ Por eso los períodos 2003-2007 y 2005-2009 no prueban el crecimiento, sino el s
 
 | Cambio del voto al FdT | Coeficiente | p (wild) | N |
 |---|---|---|---|
-| Presidente 2003 → 2007 (placebo) | 0,60 | 0,678 | 503 |
-| Presidente 2007 → 2011 | 0,34 | 0,523 | 504 |
-| Presidente 2011 → 2015 | 0,43 | 0,234 | 504 |
-| Presidente 2015 → 2019 | −1,50 | 0,404 | 505 |
-| Presidente 2019 → 2023 | −0,50 | 0,690 | 505 |
-| Diputados 2005 → 2009 | −1,38 | 0,418 | 458 |
-| Diputados 2009 → 2013 | 1,30 | 0,015 | 485 |
-| Diputados 2013 → 2017 | −1,51 | 0,335 | 499 |
-| Diputados 2017 → 2021 | −1,73 | 0,481 | 502 |
+| Presidente 2003 → 2007 (placebo) | 0,35 | 0,811 | 503 |
+| Presidente 2007 → 2011 | 0,59 | 0,349 | 504 |
+| Presidente 2011 → 2015 | 0,45 | 0,239 | 504 |
+| Presidente 2015 → 2019 | −2,01 | 0,105 | 504 |
+| Presidente 2019 → 2023 | 0,03 | 0,976 | 504 |
+| Diputados 2005 → 2009 | −1,20 | 0,605 | 458 |
+| Diputados 2009 → 2013 | 1,20 | 0,053 | 485 |
+| Diputados 2013 → 2017 | −0,60 | 0,555 | 499 |
+| Diputados 2017 → 2021 | −2,38 | 0,306 | 502 |
 
-**Tabla 7.** Cambio del porcentaje de votos positivos del FdT (pp) sobre el crecimiento de las PNC entre las dos elecciones. Controles elegidos por doble selección, efectos fijos de provincia, ponderado por votos positivos de 2011.
+**Tabla 7.** Cambio del porcentaje de votos positivos del FdT (pp) sobre el crecimiento de las PNC entre las dos elecciones. Controles elegidos por doble selección, efectos fijos de provincia, ponderado por votos positivos de 2011. Dofile de Stata.
 
 ![Figura 5](../figuras/fig5_coeficientes.png)
 
-**Figura 5.** Coeficiente de ΔPNC e intervalo de confianza del 95%, con controles elegidos. A: empleo registrado (tabla 4). B: voto presidencial al FdT. C: voto al FdT a diputados.
+**Figura 5.** Coeficiente de ΔPNC e intervalo de confianza del 95% de wild bootstrap, con controles elegidos (dofile de Stata). A: empleo registrado (tabla 4, filas 1 a 4). B: voto presidencial al FdT. C: voto al FdT a diputados.
 
-Solo un período es significativo: diputados 2009-2013, que coincide con los años de mayor expansión (de 372.715 a 917.394 pensiones), con 1,30 puntos de voto al FdT por cada punto de PNC. Las presidenciales no muestran asociación en ningún período. Con siete comparaciones posteriores al inicio de la expansión, la probabilidad de encontrar por azar al menos un p-valor menor a 0,05 es de alrededor del 30%, y con la corrección de Bonferroni (0,05/7 ≈ 0,007) ningún resultado es significativo. La evidencia nacional es débil.
+Ningún período es significativo al 5%. El más cercano es diputados 2009-2013, que coincide con los años de mayor expansión (de 372.715 a 917.394 pensiones): 1,20 puntos de voto al FdT por cada punto de PNC, con p = 0,053. Las presidenciales no muestran asociación en ningún período. Con siete comparaciones posteriores al inicio de la expansión, aun un p-valor algo menor a 0,05 podría aparecer por azar (la corrección de Bonferroni exige 0,05/7 ≈ 0,007). La evidencia nacional no muestra que la expansión haya mejorado el voto al FdT.
 
 ### Elecciones a gobernador
 
@@ -242,11 +244,11 @@ Donde gobernaba el peronismo o el FpV, las estimaciones son sistemáticamente po
 
 Las tres afirmaciones del debate público reciben respuestas distintas de los datos.
 
-**Reparto.** La afirmación se sostiene en parte, pero no como suele formularse. Dentro de cada provincia las pensiones se ordenan por pobreza, que es requisito de la norma, de forma débil y sin resistir los controles elegidos, y crecen menos que el grupo elegible estimado. Las dificultades declaradas no explican el reparto. La desproporción grande está entre provincias: con iguales dificultades y pobreza, las pensiones difieren en más del doble.
+**Reparto.** La afirmación se sostiene en parte, pero no como suele formularse. Dentro de cada provincia las pensiones se ordenan por pobreza, que es requisito de la norma: de forma débil en el nivel, con claridad en su crecimiento entre 2010 y 2022, y en todo caso menos que en proporción al grupo elegible estimado. Las dificultades declaradas no explican el reparto. La desproporción grande está entre provincias: con iguales dificultades y pobreza, las pensiones difieren en más del doble.
 
-**Empleo.** Es el resultado más sólido y el centro del trabajo. Donde más crecieron las pensiones cayó más el empleo registrado (−0,60 por punto de PNC), con una magnitud estable en todas las verificaciones y sin tendencia previa. Lo nuevo de la expansión es el giro hacia el empleo no registrado, en los pensionados y en sus hogares, compatible con el incentivo que creaba la incompatibilidad y con una evaluación que miraba al grupo familiar. Hay una señal de efecto ingreso en el margen informal de los propios pensionados, mayor donde la pensión pesa más frente al salario local, pero la caída del empleo total de los departamentos no se distingue de su evolución previa.
+**Empleo.** Es el resultado más sólido y el centro del trabajo. Donde más crecieron las pensiones cayó más el empleo registrado (−0,63 por punto de PNC), con una magnitud estable en todas las verificaciones y sin tendencia previa. Lo nuevo de la expansión es el giro hacia el empleo no registrado, en los pensionados y en sus hogares, compatible con el incentivo que creaba la incompatibilidad y con una evaluación que miraba al grupo familiar. Hay una señal de efecto ingreso en el margen informal de los propios pensionados, mayor donde la pensión pesa más frente al salario local, pero la caída del empleo total de los departamentos no se distingue de su evolución previa.
 
-**Voto.** Es la pregunta con menos respaldo, porque las pensiones por departamento y año se reconstruyen a partir de la serie provincial y, antes de 2010, solo reflejan el nivel de cada departamento. Con esa salvedad, en las elecciones nacionales no hay evidencia robusta, y en las elecciones a gobernador hay una asociación positiva donde gobernaba el peronismo o el FpV, que no depende de que el candidato sea el gobernador en ejercicio. Son resultados exploratorios.
+**Voto.** Es la pregunta con menos respaldo, porque las pensiones por departamento y año se reconstruyen a partir de la serie provincial y, antes de 2010, solo reflejan el nivel de cada departamento. Con esa salvedad, en las elecciones nacionales no hay ningún resultado significativo, y en las elecciones a gobernador hay una asociación positiva donde gobernaba el peronismo o el FpV, que no depende de que el candidato sea el gobernador en ejercicio. Son resultados exploratorios.
 
 **Límites.** Son asociaciones, no efectos causales. La medida de dificultades no mide incapacidad laboral; la categoría censal de la pensión cambió entre 2010 y 2022 (el signo del resultado del empleo resiste, pero no la magnitud); la serie departamental anual de pensiones es una aproximación a partir de la provincial; los controles se eligieron con los mismos datos; el salario local es el registrado, no el de quien trabaja sin registro; los mecanismos individuales son de 2010, a mitad de la expansión; y faltan Formosa, Santiago del Estero, Misiones y Catamarca en el voto a gobernador.
 
