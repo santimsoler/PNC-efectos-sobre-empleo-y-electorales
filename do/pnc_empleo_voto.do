@@ -6,7 +6,8 @@
 * votos? Tres preguntas, una por etapa:
 *   Etapa 1. ¿Las PNC son mas altas y crecieron mas donde habia mas personas con
 *            dificultades o donde habia mas pobreza?
-*   Etapa 2. ¿Donde mas crecieron, cayo mas el empleo registrado?
+*   Etapa 2. ¿Donde mas crecieron, cayo mas el empleo registrado? ¿Dejaron de
+*            trabajar o pasaron a trabajar sin registro?
 *   Etapa 3. ¿Donde mas crecieron, mejoro mas el voto del Frente para la Victoria,
 *            el Frente de Todos y Union por la Patria (en adelante, FdT)?
 *
@@ -22,7 +23,7 @@
 *
 * Base: data/base_modelos.dta (se construye con do/00_construir_bases.do).
 * Requiere boottest y lassopack (se instalan abajo si faltan).
-* Los R# son los resultados en Python (src/71, src/62, src/65); Stata puede
+* Los R# son los resultados en Python (src/71, src/83, src/82, src/65); Stata puede
 * elegir algun control distinto y mover algo el coeficiente.
 *
 * Uso: desde la carpeta raiz del repositorio, do do/pnc_empleo_voto.do
@@ -74,7 +75,7 @@ end
 * Candidatos a control: niveles de 2001 y 2010, poblacion y sus cuadrados
 use "$raiz/data/base_modelos.dta", clear
 foreach v in nbi01 edu01 agro01 pub01 rural01 formal_2001 formal_2010 pnc_2010 disc_2010 log_pob ///
-    pre_formal bart_formal_pp bart_ocup_pp voto_k_2003 voto_k_2007 voto_k_2011 voto_k_2015 voto_k_2019 ///
+    ocup_2001 informal_2001 ocup_2010 informal_2010 pre_formal bart_formal_pp bart_ocup_pp voto_k_2003 voto_k_2007 voto_k_2011 voto_k_2015 voto_k_2019 ///
     dip_k_2005 dip_k_2009 dip_k_2013 dip_k_2017 {
     gen sq_`v' = `v'^2
 }
@@ -83,6 +84,9 @@ foreach v in edu01 agro01 pub01 rural01 formal_2001 log_pob {
     global C01 "$C01 `v' sq_`v'"
 }
 global CAND "$C01 nbi01 sq_nbi01 formal_2010 sq_formal_2010 pnc_2010 sq_pnc_2010 disc_2010 sq_disc_2010"
+* En la etapa 2 se suman el empleo total y en negro de 2010: los departamentos
+* donde mas crecieron las PNC partian de mercados de trabajo distintos.
+global CANDE "$CAND ocup_2010 sq_ocup_2010 informal_2010 sq_informal_2010"
 
 * ==============================================================================
 * ETAPA 1. ¿Siguieron las PNC a las dificultades o a la pobreza?
@@ -125,21 +129,61 @@ count if ratio > 1 & !missing(ratio)
 * ETAPA 2. ¿Donde mas crecieron las PNC, cayo mas el empleo registrado?
 * ==============================================================================
 * Empleo registrado: asalariados con descuento jubilatorio y cuentapropistas con
-* aportes / poblacion de 18 a 64 (Garganta y Gasparini, 2015). d_formal: cambio
-* 2010-2022, en puntos.
-modelo d_formal, trat(d_pnc) cand($CAND) w(pob_2010) nombre(e2_principal)
-* R5. Principal: -1,42 (wild 0,001).
+* aportes / poblacion de 18 a 64 (Garganta y Gasparini, 2015). Se mide sobre la
+* poblacion, no sobre los ocupados, para captar tambien a quien deja de trabajar.
+* d_formal: cambio 2010-2022, en puntos.
+modelo d_formal, trat(d_pnc) cand($CANDE) w(pob_2010) nombre(e2_principal)
+* R5. Principal: -0,60 (wild < 0,001).
 
-modelo pre_formal, trat(d_pnc) cand($C01 nbi01 sq_nbi01 disc_2010 sq_disc_2010) w(pob_2010) nombre(e2_placebo)
-* R6. Placebo, empleo 2001-2010 (solo candidatos previos a 2010): +0,64 (wild 0,37).
+modelo pre_formal, trat(d_pnc) cand($C01 nbi01 sq_nbi01 disc_2010 sq_disc_2010 ocup_2001 sq_ocup_2001 informal_2001 sq_informal_2001) ///
+    w(pob_2010) nombre(e2_placebo)
+* R6. Placebo, empleo registrado 2001-2010 (solo candidatos previos a 2010):
+*     +0,64 (wild 0,37).
 
-modelo d_formal, trat(d_pnc) cand($CAND pre_formal sq_pre_formal) w(pob_2010) nombre(e2_tendencia)
-modelo d_formal, trat(d_pnc) cand($CAND bart_formal_pp sq_bart_formal_pp bart_ocup_pp sq_bart_ocup_pp) w(pob_2010) nombre(e2_bartik)
-* R7. Con la tendencia 2001-2010 como candidata: -0,66 (wild < 0,001). Con el
-*     shock de demanda censal (Bartik): -0,88 (wild 0,002). Un coeficiente mayor
-*     que 1 en valor absoluto (principal) no puede ser solo desincentivo: cada
-*     pensionado deja a lo sumo un empleo. Indica causalidad inversa o shocks
-*     comunes; las versiones con tendencia o Bartik son mas creibles.
+modelo d_formal, trat(d_pnc) cand($CANDE pre_formal sq_pre_formal) w(pob_2010) nombre(e2_tendencia)
+modelo d_formal, trat(d_pnc) cand($CANDE bart_formal_pp sq_bart_formal_pp bart_ocup_pp sq_bart_ocup_pp) w(pob_2010) nombre(e2_bartik)
+* R7. Con la tendencia 2001-2010 como candidata: -0,60 (wild < 0,001). Con el
+*     shock de demanda censal (Bartik): -0,59 (0,001). Sin el empleo total y en
+*     negro de 2010 entre los candidatos el coeficiente es -1,42: mas de un empleo
+*     por pensionado, que no puede ser solo desincentivo.
+
+* ---- ¿Dejar de trabajar o trabajar sin registro? Registrado = total - en negro.
+* Para que las partes sumen exacto, las tres regresiones usan los mismos
+* controles: la union de los que elige el LASSO para cada resultado y para d_pnc.
+capture program drop descomp
+program define descomp
+    syntax, Trat(varname numeric) Cand(varlist numeric) Pre(name) Nombre(name)
+    preserve
+    quietly {
+        egen byte _m = rowmiss(`pre'formal `pre'ocup `pre'informal `trat' `cand' pob_2010)
+        keep if _m == 0
+        tab prov, gen(_ip)
+        drop _ip1
+    }
+    local sel ""
+    foreach v in `pre'formal `pre'ocup `pre'informal `trat' {
+        quietly rlasso `v' `cand' [aw = pob_2010], partial(_ip*) robust
+        local sel `sel' `e(selected)'
+    }
+    local sel : list uniq sel
+    display as text _n "{hline 78}" _n "`nombre'. Controles comunes: `sel'"
+    foreach v in formal ocup informal {
+        quietly regress `pre'`v' `trat' `sel' i.prov [aw = pob_2010], vce(cluster prov)
+        estimates store `nombre'_`v'
+        display as text _n "`pre'`v': b = " %6.3f _b[`trat']
+        boottest `trat', $B
+    }
+    restore
+end
+descomp, trat(d_pnc) cand($CANDE) pre(d_) nombre(e2_desc)
+descomp, trat(d_pnc) cand($C01 nbi01 sq_nbi01 ocup_2001 sq_ocup_2001 informal_2001 sq_informal_2001) ///
+    pre(pre_) nombre(e2_desc_pre)
+* R8. 2010-2022: registrado -0,66 (wild < 0,001) = total -0,37 (0,004) - en
+*     negro +0,30 (0,107). Placebo 2001-2010: registrado +0,62 (0,44), total
+*     -0,83 (0,006), en negro -1,45 (0,011). El empleo total ya caia en esos
+*     departamentos antes de la expansion; lo nuevo es el giro hacia el trabajo
+*     en negro. (Efecto ingreso con salarios locales y microdatos del censo
+*     2010: src/75 a src/81 del repositorio.)
 
 * ==============================================================================
 * ETAPA 3. ¿Donde mas crecieron las PNC, mejoro mas el voto al FdT?
@@ -157,7 +201,7 @@ foreach p in 2005_2009 2009_2013 2013_2017 2017_2021 {
     local a = substr("`p'", 1, 4)
     modelo dd_`p', trat(g_`p') cand($CV dip_k_`a' sq_dip_k_`a') w(positivos_2011) nombre(dip_`p')
 }
-* R8. Presidente: 2003-07 (placebo) +0,60 (wild 0,68); 2007-11 +0,34 (0,52);
+* R9. Presidente: 2003-07 (placebo) +0,60 (wild 0,68); 2007-11 +0,34 (0,52);
 *     2011-15 +0,43 (0,23); 2015-19 -1,50 (0,40); 2019-23 -0,50 (0,69).
 *     Diputados: 2005-09 -1,38 (0,42); 2009-13 +1,30 (0,015); 2013-17 -1,51
 *     (0,34); 2017-21 -1,73 (0,48). Solo 2009-13, los anios de mayor expansion,
@@ -168,6 +212,8 @@ foreach p in 2005_2009 2009_2013 2013_2017 2017_2021 {
 * ---- Tablas resumen
 estimates table e1_nivel e1_aumento e1_nivel_fijos, keep(z_dif_sinpen z_nbi01) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table e2_principal e2_placebo e2_tendencia e2_bartik, keep(d_pnc) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
+estimates table e2_desc_formal e2_desc_ocup e2_desc_informal e2_desc_pre_formal e2_desc_pre_ocup e2_desc_pre_informal, ///
+    keep(d_pnc) b(%9.3f) se(%9.3f) p(%9.3f) stats(N)
 estimates table pres_2003_2007 pres_2007_2011 pres_2011_2015 pres_2015_2019 pres_2019_2023 ///
     dip_2005_2009 dip_2009_2013 dip_2013_2017 dip_2017_2021, ///
     keep(g_2003_2007 g_2007_2011 g_2011_2015 g_2015_2019 g_2019_2023 g_2005_2009 g_2009_2013 g_2013_2017 g_2017_2021) ///

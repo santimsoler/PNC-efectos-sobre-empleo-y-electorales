@@ -35,11 +35,16 @@ def binscatter(d, y, x, cand, w, fname, xlab, ylab, b):
     fig.tight_layout(); fig.savefig(O + fname, dpi=200); plt.close()
 
 R = pd.read_csv("data/resultados_especificacion_principal.csv")
-E = pd.read_csv("data/resultados_empleo_controles_seleccionados.csv")
+E = pd.read_csv("data/resultados_empleo_candidatos_ampliados.csv")       # especificación principal del empleo (src/83)
+for a in (2010,):                                                          # empleo total e informal de 2010 (candidatos)
+    c = pd.read_stata(f"data/censo{a}_dpto_aglo.dta"); c["dpto"] = c.dpto.astype(int)
+    g = c.groupby("dpto")[["pob18_64", "ocup18_64", "formal18_64"]].sum()
+    g[f"ocup_{a}"] = 100 * g.ocup18_64 / g.pob18_64; g[f"informal_{a}"] = 100 * (g.ocup18_64 - g.formal18_64) / g.pob18_64
+    B["dpto"] = B.dpto.astype(int); B = B.merge(g[[f"ocup_{a}", f"informal_{a}"]].reset_index(), on="dpto", how="left")
 b_emp = float(E.loc[E.analisis == "1. Principal 2010-2022", "b"].iloc[0])
 b_dip = float(R.loc[R.regresor == "diputados 2009-2013", "b"].iloc[0])
 B["log_pob"] = np.log(B.pob_2010)
-binscatter(B, "d_formal", "d_pnc", BASE, "pob_2010", "fig3_empleo.png",
+binscatter(B, "d_formal", "d_pnc", BASE + ["ocup_2010", "informal_2010"], "pob_2010", "fig3_empleo.png",
            "Cambio de PNC 2010-2022 (residuo, pp)", "Cambio del empleo registrado 2010-2022\n(residuo, pp)", b_emp)
 d = B.assign(y=B.dip_k_2013 - B.dip_k_2009, base=B.dip_k_2009, crec=B.dpto.map(PA[2013] - PA[2009]), w=B.positivos_2011)
 binscatter(d, "y", "crec", [c for c in BASE if c != "pnc_2010"] + ["base"], "w", "fig4_voto.png",
@@ -57,7 +62,7 @@ def panel(ax, filas, titulo):
     ax.invert_yaxis(); ax.set_title(titulo, fontsize=9.5, loc="left"); ax.grid(axis="y", visible=False)
 e = {k: E[E.analisis.str.startswith(k)].iloc[0] for k in ["1.", "2.", "3.", "4.", "5.", "6."]}
 panel(axs[0], [("Principal 2010-22", e["1."], NAVY), ("Placebo 2001-10", e["2."], "#888"), ("Con tendencia previa", e["3."], NAVY),
-               ("Todos los pensionados", e["4."], NAVY), ("Con Bartik", e["5."], NAVY), ("Pensiones a menores", e["6."], NAVY)],
+               ("Con Bartik", e["4."], NAVY), ("Todos los pensionados", e["5."], NAVY), ("Pensiones a menores", e["6."], NAVY)],
       "A. Empleo registrado")
 pr = [(f"{a0}-{a1}", R[R.regresor == f"presidente {a0}-{a1}"].iloc[0], "#888" if a0 == 2003 else NAVY)
       for a0, a1 in [(2003, 2007), (2007, 2011), (2011, 2015), (2015, 2019), (2019, 2023)]]
@@ -83,3 +88,26 @@ ax.plot([], [], "o", color=NAVY, label="Gobernador PJ-FpV"); ax.plot([], [], "o"
 ax.legend(frameon=False, loc="lower right", fontsize=8)
 fig.tight_layout(); fig.savefig(O + "fig6_gobernador.png", dpi=200); plt.close()
 print("ok", b_emp, b_dip, len(G))
+
+
+# ---- fig7: mecanismos del empleo
+Dm = pd.read_csv("data/resultados_descomposicion_empleo.csv")
+H = pd.read_csv("data/resultados_efecto_ingreso_hogar.csv")
+fig, axs = plt.subplots(1, 2, figsize=(10.2, 3.9), gridspec_kw={"width_ratios": [5, 4]})
+lab = {"formal": "Registrado", "ocup": "Total", "informal": "En negro"}
+filas = []
+for per, pre, col in [("2010-2022", "d_", NAVY), ("placebo 2001-2010", "pre_", "#888")]:
+    for v in ["formal", "ocup", "informal"]:
+        r = Dm[(Dm.periodo == per) & (Dm.y == pre + v)].iloc[0]
+        filas.append((f"{lab[v]}, {'2010-22' if pre == 'd_' else '2001-10 (placebo)'}", r, col))
+panel(axs[0], filas, "A. Empleo y crecimiento de las PNC, por departamento")
+axs[0].set_xlabel("Puntos de empleo por punto de PNC", fontsize=8.5)
+h = H[H.opcion.str.startswith("2")]
+filas = []
+for z, nom in [("z_ret08", "salario 2008"), ("z_c01", "composición 2001"), ("z_obs14", "salario 2014")]:
+    for sfx, extra, col in [("", "", MAR), (" +NBI", ", con NBI", NAVY)]:
+        r = h[(h.prueba == f"gradiente {z}{sfx}") & (h.y == "t_inf")].iloc[0]
+        filas.append((f"{nom}{extra}", r, col))
+panel(axs[1], filas, "B. Pensionados: brecha de trabajo en negro\npor desvío estándar del peso de la pensión")
+axs[1].set_xlabel("Puntos porcentuales", fontsize=8.5)
+fig.tight_layout(); fig.savefig(O + "fig7_mecanismos.png", dpi=200); plt.close()

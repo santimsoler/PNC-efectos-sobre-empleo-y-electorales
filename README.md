@@ -39,14 +39,17 @@ La pobreza es positiva en todas las especificaciones; con los controles elegidos
 
 | Resultado | Coeficiente de ΔPNC | p | p (wild bootstrap) |
 |---|---|---|---|
-| Empleo registrado 2010-2022 | −1,42 | 0,004 | 0,001 |
-| Placebo: empleo registrado 2001-2010 | +0,64 | 0,274 | 0,370 |
-| Empleo registrado, con tendencia previa | −0,66 | < 0,001 | < 0,001 |
-| Empleo registrado, con todos los pensionados | −0,68 | 0,019 | 0,004 |
-| Empleo registrado, con shock de demanda (Bartik) | −0,88 | 0,001 | 0,002 |
-| Empleo registrado, pensiones a menores como exposición | −1,51 | < 0,001 | 0,010 |
-| Empleo registrado, universitarios | −0,73 | 0,030 | 0,049 |
-| Brecha baja educación − universitarios (sobre ocupados) | −1,03 | 0,235 | 0,396 |
+| Empleo registrado 2010-2022 | −0,60 | < 0,001 | < 0,001 |
+| Placebo: empleo registrado 2001-2010 | +0,64 | 0,273 | 0,369 |
+| Empleo registrado, con tendencia previa | −0,60 | 0,001 | < 0,001 |
+| Empleo registrado, con shock de demanda (Bartik) | −0,59 | < 0,001 | < 0,001 |
+| Empleo registrado, con todos los pensionados | −0,34 | 0,015 | 0,006 |
+| Empleo registrado, pensiones a menores como exposición | −0,44 | 0,047 | 0,020 |
+| Empleo registrado, sin empleo total ni en negro de 2010 entre los candidatos | −1,42 | 0,004 | 0,001 |
+| Empleo total 2010-2022 (controles comunes) | −0,37 | 0,001 | 0,004 |
+| Empleo en negro 2010-2022 (controles comunes) | +0,30 | 0,095 | 0,107 |
+| Empleo total placebo 2001-2010 (controles comunes) | −0,83 | 0,001 | 0,006 |
+| Empleo en negro placebo 2001-2010 (controles comunes) | −1,45 | 0,045 | 0,011 |
 | Voto presidencial al FdT 2003 → 2007 (placebo) | +0,60 | 0,667 | 0,678 |
 | Voto presidencial al FdT 2007 → 2011 | +0,34 | 0,512 | 0,523 |
 | Voto presidencial al FdT 2011 → 2015 | +0,43 | 0,218 | 0,234 |
@@ -57,7 +60,7 @@ La pobreza es positiva en todas las especificaciones; con los controles elegidos
 | Voto al FdT a diputados 2013 → 2017 | −1,51 | 0,324 | 0,335 |
 | Voto al FdT a diputados 2017 → 2021 | −1,73 | 0,435 | 0,481 |
 
-En el empleo registrado el signo negativo se repite en todas las verificaciones y en la especificación anterior (−0,98, con cinco controles fijos de 2001), con magnitudes entre −0,4 y −2,0. La falsación por nivel educativo tiene poca potencia (168 de 505 departamentos tienen menos de 200 universitarios): no confirma el desincentivo ni lo descarta. La relación puede ir en los dos sentidos. En el voto nacional, solo diputados 2009-2013 es significativo con wild bootstrap y no resiste la corrección por comparaciones múltiples. En el voto a gobernador, con una regresión por provincia y elección, el crecimiento de las PNC se asocia positivamente con el voto al oficialismo donde gobernaba el peronismo o el FpV (16 de 16 estimaciones con el modelo simple, 12 de 16 con los controles elegidos; media +1,73, p = 0,001) y no donde no (−0,69, p = 0,63). Antes de 2010 el crecimiento y el stock de cada departamento no se pueden separar. Esta tabla sirve para comprobar que el dofile da lo mismo en cada computadora; Stata puede elegir algún control distinto del de Python (`src/62` y `src/65`).
+En el empleo registrado el signo negativo se repite en todas las verificaciones, entre −0,34 y −0,76. Sin el empleo total y en negro de 2010 entre los candidatos el coeficiente es −1,42, más de un empleo por pensionado, que no puede ser solo desincentivo. La caída se descompone en empleo total (que ya caía antes de la expansión) y paso al trabajo en negro (que cambió de signo). Los mecanismos (efecto ingreso con salarios locales del SIPA y microdatos del censo 2010) están en `src/75` a `src/81`. La relación puede ir en los dos sentidos. En el voto nacional, solo diputados 2009-2013 es significativo con wild bootstrap y no resiste la corrección por comparaciones múltiples. En el voto a gobernador, con una regresión por provincia y elección, el crecimiento de las PNC se asocia positivamente con el voto al oficialismo donde gobernaba el peronismo o el FpV (16 de 16 estimaciones con el modelo simple, 12 de 16 con los controles elegidos; media +1,73, p = 0,001) y no donde no (−0,69, p = 0,63). Antes de 2010 el crecimiento y el stock de cada departamento no se pueden separar. Esta tabla sirve para comprobar que el dofile da lo mismo en cada computadora; Stata puede elegir algún control distinto del de Python (`src/83`, `src/82` y `src/65`).
 
 El informe completo está en [`informe/PNC_empleo_y_voto.pdf`](informe/PNC_empleo_y_voto.pdf).
 
@@ -80,6 +83,9 @@ python src/48_ml_robustez.py                          # crecimiento no explicado
 python src/62_empleo_controles_seleccionados.py       # empleo: principal, placebo, Bartik, educacion
 python src/65_especificacion_principal.py             # voto nacional con controles elegidos
 python src/71_q1_dificultad_sin_pension.py           # reparto (dificultades sin pensionados y pobreza)
+python src/83_empleo_candidatos_ampliados.py         # empleo registrado, especificación principal
+python src/82_descomposicion_empleo.py               # empleo total y en negro con controles comunes
+python src/81_efecto_ingreso_hogar.py                # mecanismos con microdatos del censo 2010 (~16 min)
 python src/64_diagnostico_y_gobernador_por_eleccion.py  # gobernador por provincia y eleccion; diferencias con la especificacion anterior
 python src/63_voto_stock_crecimiento_completo.py      # stock y crecimiento (exploratorio)
 python src/68_construir_informe.py                    # informe en PDF desde el .md (pandoc y wkhtmltopdf)

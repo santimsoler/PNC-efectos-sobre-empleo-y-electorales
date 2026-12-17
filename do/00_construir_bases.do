@@ -52,12 +52,14 @@ foreach a in 2001 2010 2022 {
     capture confirm variable pnc_inv_formal
     if _rc gen pnc_inv_formal = 0
     gen pnc_noreg = pnc_inv18_59 - pnc_inv_formal         // sin los que declaran empleo registrado
-    collapse (sum) pob18_59 pnc_noreg pnc_inv18_59 pob18_64 formal18_64, by(dpto)
+    collapse (sum) pob18_59 pnc_noreg pnc_inv18_59 pob18_64 formal18_64 ocup18_64, by(dpto)
     gen pnc_`a'    = 100 * pnc_noreg / pob18_59           // PNC cada 100 personas de 18-59
     gen pnct_`a'   = 100 * pnc_inv18_59 / pob18_59        // robustez: todos los pensionados
     gen formal_`a' = 100 * formal18_64 / pob18_64         // empleo registrado / poblacion 18-64
+    gen ocup_`a'   = 100 * ocup18_64 / pob18_64           // empleo total / poblacion 18-64
+    gen informal_`a' = ocup_`a' - formal_`a'              // empleo en negro = total - registrado
     rename pob18_64 pob_`a'
-    keep dpto pnc_`a' pnct_`a' formal_`a' pob_`a'
+    keep dpto pnc_`a' pnct_`a' formal_`a' ocup_`a' informal_`a' pob_`a'
     tempfile c`a'
     save `c`a''
 }
@@ -97,6 +99,10 @@ gen d_pnc      = pnc_2022 - pnc_2010
 gen d_pnct     = pnct_2022 - pnct_2010
 gen d_formal   = formal_2022 - formal_2010
 gen pre_formal = formal_2010 - formal_2001
+foreach v in ocup informal {
+    gen d_`v'   = `v'_2022 - `v'_2010
+    gen pre_`v' = `v'_2010 - `v'_2001
+}
 gen dk_2003_2007 = voto_k_2007 - voto_k_2003             // placebo: casi toda la expansion es posterior
 gen dk_2007_2011 = voto_k_2011 - voto_k_2007
 gen dk_2011_2015 = voto_k_2015 - voto_k_2011
@@ -121,7 +127,7 @@ label var ratio "Pensionados 2022 / personas con discapacidad 2010 (18-59)"
 label var r617  "Pensionados 2022 / personas con discapacidad 2010 (6-17)"
 
 keep dpto prov pnc_* pnct_* formal_* pob_2010 disc_2010 elig_2010 dif_sinpen nbi01 edu01 agro01 ///
-    pub01 rural01 d_pnc d_pnct d_formal pre_formal voto_k_* positivos_2003 positivos_2011 ///
+    pub01 rural01 d_pnc d_pnct d_formal pre_formal ocup_* informal_* d_ocup d_informal pre_ocup pre_informal voto_k_* positivos_2003 positivos_2011 ///
     dip_k_* dk_* dd_* ratio ratio_elig pnc617_10 pnc617_22 disc617 d617 r617 gap pob6_17_2010
 compress
 save "$datos/base_analisis.dta", replace

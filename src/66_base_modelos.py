@@ -68,3 +68,16 @@ P["grupo"] = P.prov * 10000 + P.a1
 P.to_stata("data/panel_gobernador.dta", write_index=False, version=118)
 P.to_csv("data/panel_gobernador.csv", index=False)
 print("panel_gobernador:", P.shape, P.grupo.nunique(), "elecciones;", P.prov.nunique(), "provincias")
+
+# Empleo total y en negro por departamento (2001, 2010, 2022), para la etapa 2 del dofile
+B0 = pd.read_stata("data/base_modelos.dta"); B0["dpto"] = B0.dpto.astype(int)
+for a in (2001, 2010, 2022):
+    c = pd.read_stata(f"data/censo{a}_dpto_aglo.dta"); c = c[c.dpto > 0].copy(); c["dpto"] = c.dpto.astype(int)
+    c.loc[c.dpto // 1000 == 2, "dpto"] = 2000
+    g = c.groupby("dpto")[["pob18_64", "ocup18_64", "formal18_64"]].sum()
+    g[f"ocup_{a}"] = 100 * g.ocup18_64 / g.pob18_64; g[f"informal_{a}"] = g[f"ocup_{a}"] - 100 * g.formal18_64 / g.pob18_64
+    B0 = B0.drop(columns=[x for x in (f"ocup_{a}", f"informal_{a}") if x in B0]).merge(
+        g[[f"ocup_{a}", f"informal_{a}"]].reset_index(), on="dpto", how="left")
+for v in ("ocup", "informal"):
+    B0[f"d_{v}"] = B0[f"{v}_2022"] - B0[f"{v}_2010"]; B0[f"pre_{v}"] = B0[f"{v}_2010"] - B0[f"{v}_2001"]
+B0.to_stata("data/base_modelos.dta", write_index=False, version=118)
