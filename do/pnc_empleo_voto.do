@@ -84,8 +84,9 @@ foreach v in edu01 agro01 pub01 rural01 formal_2001 log_pob {
     global C01 "$C01 `v' sq_`v'"
 }
 global CAND "$C01 nbi01 sq_nbi01 formal_2010 sq_formal_2010 pnc_2010 sq_pnc_2010 disc_2010 sq_disc_2010"
-* En la etapa 2 se suman el empleo total y en negro de 2010: los departamentos
-* donde mas crecieron las PNC partian de mercados de trabajo distintos.
+* Criterio de candidatos: describir el punto de partida y no poder ser
+* consecuencia de la expansion. Por eso en la etapa 2 entran el empleo total y
+* el no registrado de 2010, igual que el registrado.
 global CANDE "$CAND ocup_2010 sq_ocup_2010 informal_2010 sq_informal_2010"
 
 * ==============================================================================
@@ -143,11 +144,13 @@ modelo pre_formal, trat(d_pnc) cand($C01 nbi01 sq_nbi01 disc_2010 sq_disc_2010 o
 modelo d_formal, trat(d_pnc) cand($CANDE pre_formal sq_pre_formal) w(pob_2010) nombre(e2_tendencia)
 modelo d_formal, trat(d_pnc) cand($CANDE bart_formal_pp sq_bart_formal_pp bart_ocup_pp sq_bart_ocup_pp) w(pob_2010) nombre(e2_bartik)
 * R7. Con la tendencia 2001-2010 como candidata: -0,60 (wild < 0,001). Con el
-*     shock de demanda censal (Bartik): -0,59 (< 0,001). Sin el empleo total y en
-*     negro de 2010 entre los candidatos el coeficiente es -1,42: mas de un empleo
-*     por pensionado, que no puede ser solo desincentivo.
+*     shock de demanda censal (Bartik): -0,59 (< 0,001). Sin el empleo total ni
+*     el no registrado de 2010 entre los candidatos el coeficiente es -1,42:
+*     mas de un empleo por pensionado, que no puede ser solo desincentivo. Sin
+*     las provincias donde la captura censal de las PNC cambio mas de 15% entre
+*     2010 y 2022 (src/84): -1,49 (0,015), 13 provincias.
 
-* ---- ¿Dejar de trabajar o trabajar sin registro? Registrado = total - en negro.
+* ---- ¿Dejar de trabajar o trabajar sin registro? Registrado = total - no registrado.
 * Para que las partes sumen exacto, las tres regresiones usan los mismos
 * controles: la union de los que elige el LASSO para cada resultado y para d_pnc.
 capture program drop descomp
@@ -178,12 +181,12 @@ end
 descomp, trat(d_pnc) cand($CANDE) pre(d_) nombre(e2_desc)
 descomp, trat(d_pnc) cand($C01 nbi01 sq_nbi01 ocup_2001 sq_ocup_2001 informal_2001 sq_informal_2001) ///
     pre(pre_) nombre(e2_desc_pre)
-* R8. 2010-2022: registrado -0,66 (wild < 0,001) = total -0,37 (0,004) - en
-*     negro +0,30 (0,107). Placebo 2001-2010: registrado +0,62 (0,44), total
-*     -0,83 (0,006), en negro -1,45 (0,011). El empleo total ya caia en esos
-*     departamentos antes de la expansion; lo nuevo es el giro hacia el trabajo
-*     en negro. (Efecto ingreso con salarios locales y microdatos del censo
-*     2010: src/75 a src/81 del repositorio.)
+* R8. 2010-2022: registrado -0,66 (wild < 0,001) = total -0,37 (0,004) - no
+*     registrado +0,30 (0,107). Placebo 2001-2010: registrado +0,62 (0,44),
+*     total -0,83 (0,006), no registrado -1,45 (0,011). El empleo total ya caia
+*     antes de la expansion; lo nuevo es el giro hacia el empleo no registrado.
+*     (Mecanismos con salarios locales y microdatos del censo 2010, y prueba del
+*     cambio de la pregunta del censo 2022: src/75 a src/84 del repositorio.)
 
 * ==============================================================================
 * ETAPA 3. ¿Donde mas crecieron las PNC, mejoro mas el voto al FdT?

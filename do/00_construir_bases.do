@@ -57,7 +57,7 @@ foreach a in 2001 2010 2022 {
     gen pnct_`a'   = 100 * pnc_inv18_59 / pob18_59        // robustez: todos los pensionados
     gen formal_`a' = 100 * formal18_64 / pob18_64         // empleo registrado / poblacion 18-64
     gen ocup_`a'   = 100 * ocup18_64 / pob18_64           // empleo total / poblacion 18-64
-    gen informal_`a' = ocup_`a' - formal_`a'              // empleo en negro = total - registrado
+    gen informal_`a' = ocup_`a' - formal_`a'              // empleo no registrado = total - registrado
     rename pob18_64 pob_`a'
     keep dpto pnc_`a' pnct_`a' formal_`a' ocup_`a' informal_`a' pob_`a'
     tempfile c`a'

@@ -94,7 +94,7 @@ print("ok", b_emp, b_dip, len(G))
 Dm = pd.read_csv("data/resultados_descomposicion_empleo.csv")
 H = pd.read_csv("data/resultados_efecto_ingreso_hogar.csv")
 fig, axs = plt.subplots(1, 2, figsize=(10.2, 3.9), gridspec_kw={"width_ratios": [5, 4]})
-lab = {"formal": "Registrado", "ocup": "Total", "informal": "En negro"}
+lab = {"formal": "Registrado", "ocup": "Total", "informal": "No registrado"}
 filas = []
 for per, pre, col in [("2010-2022", "d_", NAVY), ("placebo 2001-2010", "pre_", "#888")]:
     for v in ["formal", "ocup", "informal"]:
@@ -108,6 +108,6 @@ for z, nom in [("z_ret08", "salario 2008"), ("z_c01", "composición 2001"), ("z_
     for sfx, extra, col in [("", "", MAR), (" +NBI", ", con NBI", NAVY)]:
         r = h[(h.prueba == f"gradiente {z}{sfx}") & (h.y == "t_inf")].iloc[0]
         filas.append((f"{nom}{extra}", r, col))
-panel(axs[1], filas, "B. Pensionados: brecha de trabajo en negro\npor desvío estándar del peso de la pensión")
+panel(axs[1], filas, "B. Pensionados: brecha de empleo no registrado\npor desvío estándar del peso de la pensión")
 axs[1].set_xlabel("Puntos porcentuales", fontsize=8.5)
 fig.tight_layout(); fig.savefig(O + "fig7_mecanismos.png", dpi=200); plt.close()
