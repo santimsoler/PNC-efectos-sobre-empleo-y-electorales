@@ -143,7 +143,7 @@ modelo pre_formal, trat(d_pnc) cand($C01 nbi01 sq_nbi01 disc_2010 sq_disc_2010 o
 modelo d_formal, trat(d_pnc) cand($CANDE pre_formal sq_pre_formal) w(pob_2010) nombre(e2_tendencia)
 modelo d_formal, trat(d_pnc) cand($CANDE bart_formal_pp sq_bart_formal_pp bart_ocup_pp sq_bart_ocup_pp) w(pob_2010) nombre(e2_bartik)
 * R7. Con la tendencia 2001-2010 como candidata: -0,60 (wild < 0,001). Con el
-*     shock de demanda censal (Bartik): -0,59 (0,001). Sin el empleo total y en
+*     shock de demanda censal (Bartik): -0,59 (< 0,001). Sin el empleo total y en
 *     negro de 2010 entre los candidatos el coeficiente es -1,42: mas de un empleo
 *     por pensionado, que no puede ser solo desincentivo.
 

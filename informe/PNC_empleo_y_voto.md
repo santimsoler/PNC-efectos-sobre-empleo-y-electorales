@@ -121,7 +121,7 @@ Comparando departamentos de la misma provincia, donde más crecieron las pension
 | Principal, 2010-2022 | −0,60 | < 0,001 |
 | Placebo: empleo registrado 2001-2010 | 0,64 | 0,369 |
 | Con la tendencia 2001-2010 como candidata | −0,60 | < 0,001 |
-| Con el shock de demanda censal (Bartik) como candidato | −0,59 | 0,001 |
+| Con el shock de demanda censal (Bartik) como candidato | −0,59 | < 0,001 |
 | Con todos los pensionados no contributivos | −0,34 | 0,006 |
 | Pensiones a menores (6-17) como exposición | −0,44 | 0,020 |
 | Con las dificultades sin pensión entre los candidatos | −0,53 | 0,001 |
