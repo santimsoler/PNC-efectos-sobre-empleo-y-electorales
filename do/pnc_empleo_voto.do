@@ -44,7 +44,7 @@ global B "reps(9999) weighttype(webb) seed(12345) nograph"
 * ------------------------------------------------------------------------------
 * modelo y, trat(x) cand(candidatos) w(peso) [otros(...) nombre(n)]
 *   doble seleccion: rlasso de y, de x y de otros sobre los candidatos, con los
-*   efectos fijos de provincia sacados antes; regresion con la union de los
+*   efectos fijos de provincia como regresores no penalizados (partial); regresion con la union de los
 *   controles elegidos, efectos fijos de provincia, errores por provincia y
 *   wild cluster bootstrap restringido (Webb, 9.999 repeticiones).
 * ------------------------------------------------------------------------------
@@ -58,13 +58,15 @@ program define modelo
         keep if _m == 0
         tab prov, gen(_ip)
         drop _ip1
+        unab ip : _ip*
     }
     local sel ""
     foreach v in `varlist' `trat' `otros' {
-        quietly rlasso `v' `cand' [aw = `w'], partial(_ip*) robust
+        quietly rlasso `v' `cand' `ip' [aw = `w'], partial(`ip') robust
         local sel `sel' `e(selected)'
     }
     local sel : list uniq sel
+    local sel : list sel - ip
     display as text _n "{hline 78}" _n "`nombre': `varlist' sobre `trat' `otros'" _n "Controles elegidos: `sel'"
     regress `varlist' `trat' `otros' `sel' i.prov [aw = `w'], vce(cluster prov)
     if "`nombre'" != "" estimates store `nombre'
@@ -162,13 +164,15 @@ program define descomp
         keep if _m == 0
         tab prov, gen(_ip)
         drop _ip1
+        unab ip : _ip*
     }
     local sel ""
     foreach v in `pre'formal `pre'ocup `pre'informal `trat' {
-        quietly rlasso `v' `cand' [aw = pob_2010], partial(_ip*) robust
+        quietly rlasso `v' `cand' `ip' [aw = pob_2010], partial(`ip') robust
         local sel `sel' `e(selected)'
     }
     local sel : list uniq sel
+    local sel : list sel - ip
     display as text _n "{hline 78}" _n "`nombre'. Controles comunes: `sel'"
     foreach v in formal ocup informal {
         quietly regress `pre'`v' `trat' `sel' i.prov [aw = pob_2010], vce(cluster prov)
