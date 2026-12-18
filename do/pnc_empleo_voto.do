@@ -149,9 +149,9 @@ modelo d_formal, trat(d_pnc) cand($CANDE bart_formal_pp sq_bart_formal_pp bart_o
 * R7. Con la tendencia 2001-2010 como candidata: -0,70 (wild < 0,001). Con el
 *     shock de demanda censal (Bartik): -0,64 (< 0,001). Sin el empleo total ni
 *     el no registrado de 2010 entre los candidatos el coeficiente es -1,42:
-*     mas de un empleo por pensionado, que no puede ser solo desincentivo. Sin
-*     las provincias donde la captura censal de las PNC cambio mas de 15% entre
-*     2010 y 2022 (src/84): -1,49 (0,015), 13 provincias. (Estos dos, en Python.)
+*     mas de un empleo por pensionado, que no puede ser solo desincentivo.
+*     Sin las provincias donde la captura censal de las PNC cambio mas de 15%
+*     entre 2010 y 2022: -0,59 (0,002). (Estos dos, en do/pnc_robustez.do.)
 
 * ---- ¿Dejar de trabajar o trabajar sin registro? Registrado = total - no registrado.
 * Para que las partes sumen exacto, las tres regresiones usan los mismos
@@ -191,7 +191,7 @@ descomp, trat(d_pnc) cand($C01 nbi01 sq_nbi01 ocup_2001 sq_ocup_2001 informal_20
 *     total -0,53 (< 0,001), no registrado -1,18 (0,015). El empleo total ya caia
 *     antes de la expansion; lo nuevo es el giro hacia el empleo no registrado.
 *     (Mecanismos con salarios locales y microdatos del censo 2010, y prueba del
-*     cambio de la pregunta del censo 2022: src/75 a src/84 del repositorio.)
+*     cambio de la pregunta del censo 2022: do/pnc_robustez.do.)
 
 * ==============================================================================
 * ETAPA 3. ¿Donde mas crecieron las PNC, mejoro mas el voto al FdT?

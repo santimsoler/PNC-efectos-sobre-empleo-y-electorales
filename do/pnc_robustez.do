@@ -174,17 +174,18 @@ fijos pnc_2022 z_dif_sinpen z_nbi01, w(pob_2010)
 fijos pnc_2022 z_nbi01 z_dif_sinpen, w(pob_2010)
 fijos d_pnc z_dif_sinpen z_nbi01, w(pob_2010)
 fijos d_pnc z_nbi01 z_dif_sinpen, w(pob_2010)
-* R-A1. Python: fijos nivel +0,04 / +1,23; aumento +0,20 / +0,68. Sin controles:
-*       nivel -0,77 / +2,85; aumento -0,37 / +1,40.
+* R-A1. Fijos: nivel +0,04 (0,90) / +1,23 (0,003); aumento +0,20 (0,32) /
+*       +0,68 (0,003). Sin controles: nivel -0,77 (0,048) / +2,85 (< 0,001);
+*       aumento -0,37 (0,008) / +1,40 (< 0,001).
 
 * A2. Medida sin corregir (incluye a los pensionados de 2010)
 modelo pnc_2022, trat(z_disc_2010) otros(z_nbi01) cand($C01) w(pob_2010) nombre(a2_orig)
-* R-A2. Python: dificultades +1,60, pobreza +0,26.
+* R-A2. Dificultades +1,53 (< 0,001), pobreza +0,51 (no significativa).
 
 * A3. Menores de 6 a 17: la pension es casi con seguridad por invalidez
 fijos pnc617_22 z_disc617 z_nbi01 $F01, w(pob_2010)
 fijos pnc617_22 z_nbi01 z_disc617 $F01, w(pob_2010)
-* R-A3. Python: dificultades +0,25, pobreza +0,20.
+* R-A3. Dificultades +0,25 (0,073), pobreza +0,20 (0,038).
 
 * A4. Proporcionalidad (tabla 3). Grupo elegible: dificultades x pobreza.
 gen zdzn  = z_dif_sinpen * z_nbi01
@@ -193,15 +194,15 @@ fijos pnc_2022 zdzn z_dif_sinpen z_nbi01 $F01, w(pob_2010)
 fijos pnc_2022 zdzn0 z_disc_2010 z_nbi01 $F01, w(pob_2010)
 modelo pnc_2022, trat(zdzn) otros(z_dif_sinpen z_nbi01) cand($C01) w(pob_2010) nombre(a4_int)
 modelo pnc_2022, trat(zdzn0) otros(z_disc_2010 z_nbi01) cand($C01) w(pob_2010) nombre(a4_int0)
-* R-A4a. Python: interaccion, controles fijos +0,20 (0,29); medida total +0,61
-*        (0,030). Controles elegidos -0,16 (0,40) y +0,32 (0,40).
+* R-A4a. Interaccion, controles fijos +0,20 (0,29); medida total +0,61
+*        (0,027). Controles elegidos -0,17 (0,36) y +0,32 (0,39).
 gen l_pnc22 = ln(pnc_2022)
 gen l_elig  = ln(dif_sinpen * nbi01 / 100)
 fijos l_pnc22 l_elig, w(pob_2010)
 fijos l_pnc22 l_elig $F01, w(pob_2010)
 modelo l_pnc22, trat(l_elig) cand($C01) w(pob_2010) nombre(a4_elast)
-* R-A4b. Python: elasticidad sin controles 0,37 (0,12); fijos 0,08 (0,28);
-*        controles elegidos 0,02 (0,84). Bajo proporcionalidad, cercana a 1.
+* R-A4b. Elasticidad sin controles 0,37 (0,12); fijos 0,08 (0,28);
+*        controles elegidos 0,09 (0,30). Bajo proporcionalidad, cercana a 1.
 
 * PNC por elegible estimado, por decil de NBI
 preserve
@@ -212,7 +213,7 @@ collapse (mean) nbi01 dif_sinpen pnc_2022 elig [aw = pob_2010], by(dec)
 gen pnc_por_elegible = pnc_2022 / elig
 list dec nbi01 pnc_2022 elig pnc_por_elegible, noobs sep(0)
 restore
-* R-A4c. Python: 5,2 en el decil de menor NBI y 2,4 en el de mayor (minimo 2,0).
+* R-A4c. 5,2 en el decil de menor NBI y 2,3 en el de mayor (minimo 2,0).
 
 * Pares de departamentos de la misma provincia con NBI y dificultades parecidas
 preserve
@@ -229,7 +230,7 @@ count
 count if razon >= 2
 count if razon >= 3
 restore
-* R-A4d. Python: 2.609 pares; el doble o mas en 6,5%; el triple o mas en 0,3% (9).
+* R-A4d. 2.609 pares; el doble o mas en 6,5%; el triple o mas en 0,3% (9).
 
 * Entre provincias: pensiones observadas / esperadas por dificultades y pobreza
 gen l_dif = ln(dif_sinpen)
@@ -244,8 +245,8 @@ list prov exceso, noobs sep(0)
 restore
 regress l_pnc22 i.prov [aw = pob_2010]
 display as text "Parte de la varianza del log de las PNC entre provincias: " %5.3f e(r2)
-* R-A4e. Python: de 0,72 (Neuquen, 58) a 1,73 (Santiago del Estero, 86); 56%
-*        de la varianza entre provincias.
+* R-A4e. De 0,72 (Neuquen, 58) a 1,73 (Santiago del Estero, 86); 70% de la
+*        varianza entre provincias.
 
 count if ratio > 1 & !missing(ratio)
 * R-A5. 14 departamentos con mas pensionados en 2022 que personas con alguna
@@ -260,16 +261,16 @@ local c_pnct : subinstr global CANDE "pnc_2010 sq_pnc_2010" "pnct_2010 sq_pnct_2
 local c_dsp  : subinstr global CANDE "disc_2010 sq_disc_2010" "dif_sinpen sq_dif_sinpen"
 
 modelo d_formal, trat(d_pnct) cand(`c_pnct') w(pob_2010) nombre(b1_todos)
-* R-B1. Python: todos los pensionados no contributivos -0,34 (wild 0,006).
+* R-B1. Todos los pensionados no contributivos -0,42 (wild < 0,001).
 modelo d_formal, trat(d_men) cand($CANDE) w(pob_2010) nombre(b2_menores)
-* R-B2. Python: pensiones a menores (6-17) como exposicion -0,44 (0,020).
+* R-B2. Pensiones a menores (6-17) como exposicion -0,18 (0,45).
 modelo d_formal, trat(d_pnc) cand(`c_dsp') w(pob_2010) nombre(b3_difsp)
-* R-B3. Python: dificultades sin pension entre los candidatos -0,53 (0,001).
+* R-B3. Dificultades sin pension entre los candidatos -0,54 (< 0,001).
 fijos d_formal d_pnc nbi01 edu01 agro01 pub01 rural01 formal_2010 ocup_2010 informal_2010, w(pob_2010)
-* R-B4. Python: controles fijos (2001 y niveles de empleo de 2010) -0,76 (0,001).
+* R-B4. Controles fijos (2001 y niveles de empleo de 2010) -0,76 (< 0,001).
 modelo d_formal, trat(d_pnc) cand($CAND) w(pob_2010) nombre(b5_sinocup)
-* R-B5. Python: sin el empleo total ni el no registrado de 2010 entre los
-*       candidatos, -1,42 (0,001): mas de un empleo por pensionado.
+* R-B5. Sin el empleo total ni el no registrado de 2010 entre los
+*       candidatos, -1,42 (0,002): mas de un empleo por pensionado.
 
 * Captura censal: participacion de cada provincia en las PNC del censo /
 * participacion en las PNC de la ejecucion presupuestaria, 2022 frente a 2010
@@ -282,8 +283,8 @@ restore
 merge m:1 prov using `cap', keep(master match) nogenerate
 summarize cambio_captura
 modelo d_formal, trat(d_pnc) cand($CANDE) w(pob_2010) si(inrange(cambio_captura, 0.85, 1.15)) nombre(b6_captura)
-* R-B6. Python: cociente con media 1,04 y desvio 0,19; sin las provincias
-*       donde cambio mas de 15%, -1,49 (0,015), 13 provincias.
+* R-B6. Por provincia, cociente con media 1,04 y desvio 0,19; sin las
+*       provincias donde cambio mas de 15%, -0,59 (0,002), 14 jurisdicciones.
 
 * ==============================================================================
 * C. MECANISMOS: efecto ingreso
@@ -328,9 +329,9 @@ foreach z in obs14 ret08 c01 {
         fijos d_`y' pnc_x_`z' pnc_x_nbi d_pnc z_`z' pre_`y' pre_x_`z'_`y' $CT, w(pob_2010)
     }
 }
-* R-C1. Python (salario 2008): empleo total -0,16 (0,023) sin tendencia previa,
-*       -0,07 (0,18) con ella. No registrado, con tendencia: -0,26 (0,006); con
-*       la interaccion con el NBI, -0,13 (0,054). Con las otras medidas, igual.
+* R-C1. Salario 2008: empleo total -0,16 (0,022) sin tendencia previa, -0,07
+*       (0,18) con ella. No registrado, con tendencia: -0,26 (0,007); con la
+*       interaccion con el NBI, -0,13 (0,050). Con las otras medidas, igual.
 
 * C2. Microdatos del censo 2010 (celdas: departamento x pension propia x otra
 * PNC en el hogar x dificultad x sexo x edad x educacion x tamanio del hogar;
@@ -369,10 +370,10 @@ foreach y in ocup reg inf {
     }
 }
 restore
-* R-C2. Python: brecha media trabaja -29,5, registrado -19,7, no registrado
+* R-C2. Brecha media trabaja -29,5, registrado -19,7, no registrado
 *       -9,8. Gradiente del no registrado por desvio del peso: salario 2008
-*       -1,7 (0,006), con NBI -1,1 (0,041); composicion 2001 -1,8 (0,002), con
-*       NBI -1,5 (0,003); salario 2014 -1,8 (0,006), con NBI -1,2 (0,044).
+*       -1,7 (0,007), con NBI -1,1 (0,038); composicion 2001 -1,7 (0,003), con
+*       NBI -1,5 (0,003); salario 2014 -1,8 (0,005), con NBI -1,2 (0,040).
 
 * Opcion 1: adultos de 18 a 64 sin pension, segun haya otro miembro con PNC
 preserve
@@ -392,7 +393,7 @@ foreach y in ocup reg inf {
     }
 }
 restore
-* R-C3. Python: trabaja -0,95 (0,002), registrado -5,1, no registrado +4,1
+* R-C3. Trabaja -0,95 (0,002), registrado -5,1, no registrado +4,1
 *       (ambos < 0,001); sin gradiente por salario que resista el NBI.
 
 * ==============================================================================
@@ -447,10 +448,10 @@ foreach m in 1 2 {
     meta if mod == `m' & fpv == 1 & rep == 0
     display "Diferencia repite - cambia: " %6.3f m1 - r(m) "  p = " %6.3f 2*normal(-abs((m1 - r(m))/sqrt(s1^2 + r(se)^2)))
 }
-* R-D. Python. Simple: PJ-FpV 3,18 (< 0,001), 16 de 16 positivas; sin Buenos
-*      Aires 3,24; sin PJ-FpV 0,81 (0,29); repite 1,99 (0,037); cambia 4,22
-*      (0,002); diferencia p = 0,18. Controles elegidos: 1,73 (0,001), 12 de
-*      16; sin Buenos Aires 1,95; sin PJ-FpV -0,69 (0,63); repite 1,32 (0,26);
-*      cambia 1,78 (0,080); diferencia p = 0,77.
+* R-D. Simple: PJ-FpV 3,18 (< 0,001), 16 de 16 positivas; sin Buenos Aires
+*      3,24; sin PJ-FpV 0,81 (0,29); repite 1,99 (0,037); cambia 4,22 (0,002);
+*      diferencia p = 0,18. Controles elegidos: 0,93 (0,14), 12 de 16; sin
+*      Buenos Aires 1,00 (0,14); sin PJ-FpV -0,98 (0,19); repite 0,47 (0,72);
+*      cambia 1,07 (0,13); diferencia p = 0,69.
 
 log close

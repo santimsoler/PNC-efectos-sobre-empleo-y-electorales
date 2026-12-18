@@ -79,9 +79,8 @@ for ax in axs: ax.set_xlabel("Coeficiente de PNC (pp)", fontsize=8.5)
 fig.tight_layout(); fig.savefig(O + "fig5_coeficientes.png", dpi=200); plt.close()
 
 # ---- fig6: gobernador por provincia y elección
-G = pd.read_csv("data/elecciones_provinciales/gobernador_por_eleccion.csv")
-G = G[(G.regresor == "crec") & G.modelo.str.startswith("B")].copy()
-G["t"] = G.b / G.se; G = G.sort_values(["pjfpv", "provincia", "a1"], ascending=[False, True, True]).reset_index(drop=True)
+G = pd.read_csv("data/resultados_stata_gobernador.csv").rename(columns={"provincia": "_p", "nombre": "provincia"})   # do/pnc_robustez.do, sección D
+G = G.sort_values(["pjfpv", "provincia", "a1"], ascending=[False, True, True]).reset_index(drop=True)
 fig, ax = plt.subplots(figsize=(6.6, 7.0))
 for i, r in G.iterrows():
     ax.plot(r.t, i, "o", color=NAVY if r.pjfpv else "#999999", ms=5)
@@ -108,11 +107,11 @@ for per, pre, col in [("2010-2022", "d_", NAVY), ("placebo 2001-2010", "pre_", "
         filas.append((f"{lab[v]}, {'2010-22' if pre == 'd_' else '2001-10 (placebo)'}", r, col))
 panel(axs[0], filas, "A. Empleo y crecimiento de las PNC, por departamento")
 axs[0].set_xlabel("Puntos de empleo por punto de PNC", fontsize=8.5)
-h = H[H.opcion.str.startswith("2")]
+SM = pd.read_csv("data/resultados_stata_mecanismos.csv").set_index("analisis")   # do/pnc_robustez.do, sección C2
 filas = []
 for z, nom in [("z_ret08", "salario 2008"), ("z_c01", "composición 2001"), ("z_obs14", "salario 2014")]:
     for sfx, extra, col in [("", "", MAR), (" +NBI", ", con NBI", NAVY)]:
-        r = h[(h.prueba == f"gradiente {z}{sfx}") & (h.y == "t_inf")].iloc[0]
+        r = SM.loc[f"gradiente {z}{sfx}"]
         filas.append((f"{nom}{extra}", r, col))
 panel(axs[1], filas, "B. Pensionados: brecha de empleo\nno registrado por desvío estándar\ndel peso de la pensión")
 axs[1].set_xlabel("Puntos porcentuales", fontsize=8.5)
