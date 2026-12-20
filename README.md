@@ -179,3 +179,20 @@ resultados/                             log de Stata y salidas de 48_ml_robustez
 - Cameron, A. C., Gelbach, J. B. y Miller, D. L. (2008). Bootstrap-based improvements for inference with clustered errors. *The Review of Economics and Statistics*, 90(3), 414-427.
 - Roodman, D., Nielsen, M. Ø., MacKinnon, J. G. y Webb, M. D. (2019). Fast and wild: Bootstrap inference in Stata using boottest. *The Stata Journal*, 19(1), 4-60.
 - Webb, M. D. (2023). Reworking wild bootstrap-based inference for clustered errors. *Canadian Journal of Economics*, 56(3), 839-858.
+
+## Estudio de caso: Goya por circuito electoral (`src/85`)
+
+Baja el diseño a los circuitos de un departamento de Corrientes, el de Goya, donde las PNC pesan mucho. Es descriptivo: hay 7 unidades comparables entre 2011 y 2023 (en 2011 no existía el 12C, que salió del 12A, y el 13A cambió mucho de tamaño), y la PNC de 2010 sale de la muestra del cuestionario ampliado.
+
+- **PNC:** misma definición que el resto del trabajo (18 a 59 años, solo PNC, sin madres de 7 hijos ni empleo registrado).
+- **Circuitos:** límites 2025 de [tartagalensis/circuitos_electorales_AR](https://github.com/tartagalensis/circuitos_electorales_AR) (mapa electoral de la DINE). Los radios se reparten entre las construcciones detectadas por satélite (Overture Maps) y cada construcción cae en un circuito. En la ciudad, electores 2023 sobre población 2022 da 0,66 a 0,80; en los rurales el ajuste es peor (13+13A: 1,43; 15: 0,48).
+- **Voto:** FdT sobre votos positivos, presidente, 2007-2023 (escrutinios provisorios por mesa).
+
+| Unidad | PNC 2010 | PNC 2022 | Cambio PNC | FdT 2011 | FdT 2023 | Cambio FdT 2011-2023 |
+|---|---|---|---|---|---|---|
+| 12 | 3,9 | 7,5 | 3,6 | 56,4 | 28,1 | -28,3 |\n| 12A+12C | 6,7 | 12,0 | 5,3 | 70,9 | 43,5 | -27,4 |\n| 12B | 9,6 | 15,4 | 5,8 | 82,2 | 56,4 | -25,9 |\n| 13+13A | 9,2 | 14,1 | 4,9 | 81,5 | 45,7 | -35,9 |\n| 14 | 8,1 | 16,2 | 8,2 | 75,6 | 62,2 | -13,4 |\n| 15 | 10,0 | 15,3 | 5,3 | 81,3 | 63,7 | -17,6 |\n| 16 | 13,0 | 21,1 | 8,1 | 84,3 | 63,1 | -21,3 |\n
+- **Nivel:** donde hay más PNC se vota más al FdT (correlación 0,94 entre circuitos, ponderada por electores). Es la misma geografía de la pobreza y de lo rural, no un efecto.
+- **Cambio:** el FdT cayó en todos los circuitos entre 2011 y 2023, pero menos donde más crecieron las PNC (correlación 0,60; 2,4 puntos de voto por punto de PNC). Lo arrastran dos circuitos rurales (14 y 16) y no aparece entre 2019 y 2023. Con 7 unidades no se puede separar de la ruralidad: es coherente con el resultado nacional, que en el voto presidencial no es significativo.
+- La AUH no se puede medir con el censo (no pregunta por ella), así que el caso se limita a las PNC.
+
+![Goya](figuras/goya_circuitos_pnc_voto.png)
