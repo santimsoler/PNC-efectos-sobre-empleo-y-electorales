@@ -196,3 +196,11 @@ Baja el diseño a los circuitos de un departamento de Corrientes, el de Goya, do
 - La AUH no se puede medir con el censo (no pregunta por ella), así que el caso se limita a las PNC.
 
 ![Goya](figuras/goya_circuitos_pnc_voto.png)
+
+## Corrientes: departamentos y circuitos (`src/86_provincia_circuitos_pnc_voto.py`)
+
+Extiende el caso de Goya a toda la provincia, con la misma definición de PNC (la que declara el censo, subdeclarada). Las unidades comparables de circuitos y el voto por circuito vienen del repositorio [Analisis-electoral-a-nivel-cirucito-del-fpv](https://github.com/santimsoler/Analisis-electoral-a-nivel-cirucito-del-fpv). Los radios se reparten entre circuitos por superficie, hasta tener las construcciones de toda la provincia. Por ahora el voto por circuito llega a 2019; 2023 entra con la descarga de la DINE.
+
+- **25 departamentos:** la PNC de 18 a 59 va de 4,5% en Capital a 22,7% en San Roque (2022). La correlación con el voto a UxP 2023 es +0,57. La del cambio de la PNC 2010-2022 con el cambio del voto 2011-2023 es +0,23.
+- **Circuitos (91 con padrón coherente, ponderados por electores):** la correlación de la PNC 2022 con el voto al FdT 2019 es +0,77. La del cambio de la PNC 2010-2022 con el cambio del voto 2011-2019 es +0,52, con una pendiente de 1,44 puntos de voto por punto de PNC.
+- **Datos:** `data/provincias/18/pnc_voto_departamentos.csv` y `pnc_voto_circuitos.csv`. **Figura:** `figuras/corrientes_pnc_voto.png`.
